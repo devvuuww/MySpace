@@ -1,0 +1,79 @@
+﻿
+  GET|HEAD  / ............................................................................... home › routes/web.php:28
+  GET|HEAD  admin/semesters ................................... admin.semesters.index › Admin\SemesterController@index
+  POST      admin/semesters ................................... admin.semesters.store › Admin\SemesterController@store
+  PUT       admin/semesters/{semester} ...................... admin.semesters.update › Admin\SemesterController@update
+  DELETE    admin/semesters/{semester} .................... admin.semesters.destroy › Admin\SemesterController@destroy
+  GET|HEAD  admin/users ........................................... admin.users.index › Admin\UserRoleController@index
+  DELETE    admin/users/{user} ................................ admin.users.destroy › Admin\UserRoleController@destroy
+  PATCH     admin/users/{user}/deactivate ............... admin.users.deactivate › Admin\UserRoleController@deactivate
+  PATCH     admin/users/{user}/reactivate ............... admin.users.reactivate › Admin\UserRoleController@reactivate
+  PUT       admin/users/{user}/role ........................... admin.users.role › Admin\UserRoleController@updateRole
+  GET|HEAD  auth/google/callback ............................... auth.google.callback › Auth\GoogleController@callback
+  GET|HEAD  auth/google/redirect ............................... auth.google.redirect › Auth\GoogleController@redirect
+  GET|HEAD  banners ................................................. banners.index › Requester\BannerController@index
+  POST      banners ................................................. banners.store › Requester\BannerController@store
+  GET|HEAD  banners/create ........................................ banners.create › Requester\BannerController@create
+  GET|HEAD  banners/{banner} .......................................... banners.show › Requester\BannerController@show
+  GET|HEAD  banners/{banner}/documents/{document}/download banners.documents.download › Requester\BannerController@do…
+  GET|HEAD  blacklist-status ................................... blacklist.index › Requester\BlacklistController@index
+  GET|HEAD  bookings .............................................. bookings.index › Requester\BookingController@index
+  POST      bookings .............................................. bookings.store › Requester\BookingController@store
+  POST      bookings/draft-documents bookings.draft-documents.store › Requester\BookingController@uploadDraftDocument
+  POST      bookings/validate-step ................. bookings.validate-step › Requester\BookingController@validateStep
+  GET|HEAD  bookings/{booking} ...................................... bookings.show › Requester\BookingController@show
+  POST      bookings/{booking}/cancel ........................... bookings.cancel › Requester\BookingController@cancel
+  GET|HEAD  bookings/{booking}/documents/{document}/download bookings.documents.download › Requester\BookingControlle…
+  GET|HEAD  bookings/{booking}/setup .............................. bookings.setup › Requester\BookingController@setup
+  POST      bookings/{booking}/setup ................. bookings.setup.store › Requester\BookingController@respondSetup
+  GET|HEAD  check-in ................................................. checkin.scan › Requester\CheckInController@scan
+  POST      check-in ............................................... checkin.store › Requester\CheckInController@store
+  GET|HEAD  dev-login/{email} ............................................. dev.login › Auth\GoogleController@devLogin
+  GET|HEAD  documents/{document}/download ................... documents.download › DocumentDownloadController@download
+  GET|HEAD  ga/availability .................................. ga.availability.index › GA\AvailabilityController@index
+  GET|HEAD  ga/availability/{room} ............................. ga.availability.show › GA\AvailabilityController@show
+  GET|HEAD  ga/banners/{banner} ................................... ga.banners.review › GA\BannerReviewController@show
+  POST      ga/banners/{banner}/status .................... ga.banners.status › GA\BannerReviewController@updateStatus
+  GET|HEAD  ga/bookings/{booking} ............................... ga.bookings.review › GA\BookingReviewController@show
+  POST      ga/bookings/{booking}/propose-setup .. ga.bookings.propose-setup › GA\BookingReviewController@proposeSetup
+  POST      ga/bookings/{booking}/status ................ ga.bookings.status › GA\BookingReviewController@updateStatus
+  GET|HEAD  ga/compare/{booking} ................................... ga.compare › GA\ConflictCompareController@compare
+  GET|HEAD  ga/dashboard ................................................. ga.dashboard › GA\DashboardController@index
+  GET|HEAD  ga/decision-history ....................... ga.decision-history.index › GA\DecisionHistoryController@index
+  GET|HEAD  ga/decision-history/{request} ............... ga.decision-history.show › GA\DecisionHistoryController@show
+  GET|HEAD  ga/equipment ........................................... ga.equipment.index › GA\EquipmentController@index
+  POST      ga/equipment ........................................... ga.equipment.store › GA\EquipmentController@store
+  GET|HEAD  ga/equipment/create .................................. ga.equipment.create › GA\EquipmentController@create
+  PUT       ga/equipment/{item} .................................. ga.equipment.update › GA\EquipmentController@update
+  POST      ga/equipment/{item}/deactivate ............... ga.equipment.deactivate › GA\EquipmentController@deactivate
+  GET|HEAD  ga/equipment/{item}/edit ................................. ga.equipment.edit › GA\EquipmentController@edit
+  GET|HEAD  ga/penalties ............................................. ga.penalties.index › GA\PenaltyController@index
+  GET|HEAD  ga/rooms ........................................................ ga.rooms.index › GA\RoomController@index
+  POST      ga/rooms ........................................................ ga.rooms.store › GA\RoomController@store
+  GET|HEAD  ga/rooms/create ............................................... ga.rooms.create › GA\RoomController@create
+  PUT       ga/rooms/{room} ............................................... ga.rooms.update › GA\RoomController@update
+  POST      ga/rooms/{room}/deactivate ............................ ga.rooms.deactivate › GA\RoomController@deactivate
+  GET|HEAD  ga/rooms/{room}/edit .............................................. ga.rooms.edit › GA\RoomController@edit
+  GET|HEAD  ga/rooms/{room}/qr .................................................... ga.rooms.qr › GA\RoomController@qr
+  GET|HEAD  ga/templates ........................................ ga.templates.index › GA\FormTemplateController@index
+  POST      ga/templates ........................................ ga.templates.store › GA\FormTemplateController@store
+  PUT       ga/templates/{template} ........................... ga.templates.update › GA\FormTemplateController@update
+  GET|HEAD  ga/verification .................................. ga.verification.index › GA\VerificationController@index
+  POST      ga/verification/{booking} ...................... ga.verification.verify › GA\VerificationController@verify
+  GET|HEAD  login ............................................................ login › Auth\GoogleController@showLogin
+  POST      logout ............................................................. logout › Auth\GoogleController@logout
+  GET|HEAD  profile .................................................. profile.edit › Requester\ProfileController@edit
+  PUT       profile .............................................. profile.update › Requester\ProfileController@update
+  GET|HEAD  profile/complete ................................. profile.complete › Requester\ProfileController@complete
+  GET|HEAD  rooms ....................................................... rooms.index › Requester\RoomController@index
+  GET|HEAD  rooms/{room} .................................................. rooms.show › Requester\RoomController@show
+  GET|HEAD  rooms/{room}/book ................................... bookings.create › Requester\BookingController@create
+  GET|HEAD  rooms/{room}/calendar ................................. rooms.calendar › Requester\RoomController@calendar
+  GET|HEAD  rooms/{room}/day ................................................ rooms.day › Requester\RoomController@day
+  GET|HEAD  storage/{path} storage.local › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvid…
+  PUT       storage/{path} storage.local.upload › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServic…
+  GET|HEAD  templates/{template}/download ......... templates.download › Requester\TemplateDownloadController@download
+  GET|HEAD  up ........... vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php:219
+
+                                                                                                   Showing [75] routes
+

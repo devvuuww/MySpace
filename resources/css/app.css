@@ -1,0 +1,184 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+    --sidebar: #1F0B3D;
+    --sidebar-hover: #2D1259;
+    --sidebar-active: #3B1878;
+    --primary: #5B2BD6;
+    --primary-hover: #4A20B8;
+    --primary-light: #F3EEFF;
+    --primary-heading: #1F0B3D;
+    --accent: #FF6B1A;
+    --accent-hover: #E85A0C;
+    --accent-light: #FFF3EC;
+    --page-bg: #F6F7FB;
+    --surface: #FFFFFF;
+    --surface-border: #E6E8F0;
+    --surface-radius: 14px;
+    --muted: #6B7280;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--page-bg);
+    color: #1F0B3D;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Visible focus ring for every button, input, select, textarea, link */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Hatched amber pattern for Pending schedule segments & slots */
+.bg-hatched-amber {
+    background-color: #FEF3C7;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.35),
+        rgba(245, 158, 11, 0.35) 5px,
+        transparent 5px,
+        transparent 10px
+    );
+    border: 1px solid #F59E0B;
+}
+
+/* QR Scanner laser animation */
+@keyframes qrScanLine {
+    0% { top: 12%; opacity: 0.9; }
+    50% { top: 86%; opacity: 1; }
+    100% { top: 12%; opacity: 0.9; }
+}
+
+.qr-laser-line {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: #FF6B1A;
+    box-shadow: 0 0 10px 2px rgba(255, 107, 26, 0.85);
+    animation: qrScanLine 2.4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Legacy / Placeholder utility classes for GA Staff & ITD Admin views */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--surface-radius);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+.table th {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    background: #F9FAFB;
+    border-bottom: 1px solid var(--surface-border);
+}
+.table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #F1F2F6;
+    vertical-align: middle;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 13.5px;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 7px; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); color: #fff; }
+.btn-orange { background: var(--accent); color: #fff; }
+.btn-orange:hover { background: var(--accent-hover); color: #fff; }
+.btn-secondary { background: #fff; color: #374151; border-color: #D1D5DB; }
+.btn-secondary:hover { background: #F9FAFB; }
+.btn-danger { background: #DC2626; color: #fff; }
+.btn-danger:hover { background: #B91C1C; }
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.badge-approved { background: #E0F2FE; color: #0369A1; }
+.badge-pending { background: #FEF3C7; color: #B45309; }
+.badge-rejected { background: #FEE2E2; color: #B91C1C; }
+.badge-cancelled { background: #F3F4F6; color: #4B5563; }
+.badge-released { background: #F3E8FF; color: #6D28D9; }
+
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-size: 13.5px;
+}
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--surface-border); margin-bottom: 20px; }
+.tab { padding: 10px 16px; font-size: 13.5px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
+.tab.active { color: var(--primary-heading); border-bottom-color: var(--accent); }
+
+.ti.ti-arrow-left {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    font-style: normal;
+    line-height: 1;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5'/%3E%3Cpath d='M12 19l-7-7 7-7'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5'/%3E%3Cpath d='M12 19l-7-7 7-7'/%3E%3C/svg%3E") no-repeat center / contain;
+    flex-shrink: 0;
+}
+a:has(> .ti-arrow-left) {
+    text-decoration: none;
+    margin-bottom: 1rem;
+}

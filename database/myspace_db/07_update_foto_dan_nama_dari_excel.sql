@@ -1,0 +1,113 @@
+-- =====================================================================
+-- 07_update_foto_dan_nama_dari_excel.sql
+-- Set rooms.photo and update equipment_items (standard_name, detail, photo)
+-- from Current_Database_Space_Booking_UPH_-_Group_1.xlsx
+-- Matched by the three-digit number in the Excel Photo column (001..101 -> id 1..101)
+-- =====================================================================
+SET NAMES utf8mb4;
+
+-- 1. Rooms photo path
+UPDATE rooms SET photo = CONCAT('assets/img/rooms/', LOWER(code), '.jpg');
+
+-- 2. Equipment items from Excel Equipment sheet (matched by 3-digit photo number -> id)
+UPDATE equipment_items SET standard_name = 'Roundtable Putih Diameter 120-150 cm', detail = 'White, Diameter: 120–150 cm', photo = 'assets/img/equipment/001-roundtable-putih-diameter-120-150-cm.jpg' WHERE id = 1;
+UPDATE equipment_items SET standard_name = 'Meja Plastik Putih', detail = 'White, L: 150 cm, W: 75 cm, H: 74 cm', photo = 'assets/img/equipment/002-meja-plastik-putih.jpg' WHERE id = 2;
+UPDATE equipment_items SET standard_name = 'Kursi Futura', detail = NULL, photo = 'assets/img/equipment/003-kursi-futura.jpg' WHERE id = 3;
+UPDATE equipment_items SET standard_name = 'Kursi Sebel', detail = 'Green, Plastic', photo = 'assets/img/equipment/004-kursi-sebel.jpg' WHERE id = 4;
+UPDATE equipment_items SET standard_name = 'Heater 20 L', detail = '20 L', photo = 'assets/img/equipment/005-heater-20-l.jpg' WHERE id = 5;
+UPDATE equipment_items SET standard_name = 'Partisi Kayu Hitam', detail = 'Black', photo = 'assets/img/equipment/006-partisi-kayu-hitam.jpg' WHERE id = 6;
+UPDATE equipment_items SET standard_name = 'Flip Chart', detail = NULL, photo = 'assets/img/equipment/007-flip-chart.jpg' WHERE id = 7;
+UPDATE equipment_items SET standard_name = 'Cermin 160x60', detail = 'H: 160 cm, W: 60 cm', photo = 'assets/img/equipment/008-cermin-160x60.jpg' WHERE id = 8;
+UPDATE equipment_items SET standard_name = 'Tiang Pembatas', detail = 'H: 90 cm, Strap L: 19 cm', photo = 'assets/img/equipment/009-tiang-pembatas.jpg' WHERE id = 9;
+UPDATE equipment_items SET standard_name = 'Mini Garden', detail = 'L: 5 m', photo = 'assets/img/equipment/010-mini-garden.jpg' WHERE id = 10;
+UPDATE equipment_items SET standard_name = 'Meja Kayu', detail = 'L: 180 cm, W: 60 cm', photo = 'assets/img/equipment/011-meja-kayu.jpg' WHERE id = 11;
+UPDATE equipment_items SET standard_name = 'Kursi Tiffany Putih', detail = 'H: 90 cm, W: 50 cm', photo = 'assets/img/equipment/012-kursi-tiffany-putih.jpg' WHERE id = 12;
+UPDATE equipment_items SET standard_name = 'Dispenser', detail = 'Black', photo = 'assets/img/equipment/013-dispenser.jpg' WHERE id = 13;
+UPDATE equipment_items SET standard_name = 'Acrylic Scan', detail = 'Clear / Transparent', photo = 'assets/img/equipment/014-acrylic-scan.jpg' WHERE id = 14;
+UPDATE equipment_items SET standard_name = 'Papan Nama Table Segitiga Bening', detail = 'H: 7 cm, L: 25 cm', photo = 'assets/img/equipment/015-papan-nama-table-segitiga-bening.jpg' WHERE id = 15;
+UPDATE equipment_items SET standard_name = 'Kabel Extension Hitam Kotak', detail = 'L: 3 m, Black, Square', photo = 'assets/img/equipment/016-kabel-extension-hitam-kotak.jpg' WHERE id = 16;
+UPDATE equipment_items SET standard_name = 'Kabel Extension Akreditasi Putih', detail = 'L: 1.5 m, White', photo = 'assets/img/equipment/017-kabel-extension-akreditasi-putih.jpg' WHERE id = 17;
+UPDATE equipment_items SET standard_name = 'Karpet Abu-Abu', detail = 'W: 2 m', photo = 'assets/img/equipment/018-karpet-abu-abu.jpg' WHERE id = 18;
+UPDATE equipment_items SET standard_name = 'Terpal Biru', detail = NULL, photo = 'assets/img/equipment/019-terpal-biru.jpg' WHERE id = 19;
+UPDATE equipment_items SET standard_name = 'Taplak Roundtable Biru', detail = 'L: 260 cm, W: 160 cm', photo = 'assets/img/equipment/020-taplak-roundtable-biru.jpg' WHERE id = 20;
+UPDATE equipment_items SET standard_name = 'Taplak Meja Roundtable Biru', detail = 'L: 160 cm, W: 160 cm', photo = 'assets/img/equipment/021-taplak-meja-roundtable-biru.jpg' WHERE id = 21;
+UPDATE equipment_items SET standard_name = 'Taplak Meja Logo UPH Biru', detail = 'L: 3 m, W: 170 cm', photo = 'assets/img/equipment/022-taplak-meja-logo-uph-biru.jpg' WHERE id = 22;
+UPDATE equipment_items SET standard_name = 'Taplak Meja Panjang Biru', detail = 'L: 250 cm, W: 100 cm', photo = 'assets/img/equipment/023-taplak-meja-panjang-biru.jpg' WHERE id = 23;
+UPDATE equipment_items SET standard_name = 'Placemat Hitam', detail = '28 cm', photo = 'assets/img/equipment/024-placemat-hitam.jpg' WHERE id = 24;
+UPDATE equipment_items SET standard_name = 'Placemat Panjang Hitam', detail = '45 cm', photo = 'assets/img/equipment/025-placemat-panjang-hitam.jpg' WHERE id = 25;
+UPDATE equipment_items SET standard_name = 'Placemat Coklat', detail = '45 cm', photo = 'assets/img/equipment/026-placemat-coklat.jpg' WHERE id = 26;
+UPDATE equipment_items SET standard_name = 'Napkin Putih 47cm', detail = '47 cm', photo = 'assets/img/equipment/027-napkin-putih-47cm.jpg' WHERE id = 27;
+UPDATE equipment_items SET standard_name = 'Kain Merah', detail = NULL, photo = 'assets/img/equipment/028-kain-merah.jpg' WHERE id = 28;
+UPDATE equipment_items SET standard_name = 'Napkin Putih 60x60cm', detail = 'L: 60 cm, W: 60 cm', photo = 'assets/img/equipment/029-napkin-putih-60x60cm.jpg' WHERE id = 29;
+UPDATE equipment_items SET standard_name = 'Napkin Merah 50cm', detail = '50 cm', photo = 'assets/img/equipment/030-napkin-merah-50cm.jpg' WHERE id = 30;
+UPDATE equipment_items SET standard_name = 'Kain Putih', detail = NULL, photo = 'assets/img/equipment/031-kain-putih.jpg' WHERE id = 31;
+UPDATE equipment_items SET standard_name = 'Napkin Hijau', detail = 'L: 55 cm, W: 55 cm', photo = 'assets/img/equipment/032-napkin-hijau.jpg' WHERE id = 32;
+UPDATE equipment_items SET standard_name = 'Napkin Biru 50cm', detail = '50 cm', photo = 'assets/img/equipment/033-napkin-biru-50cm.jpg' WHERE id = 33;
+UPDATE equipment_items SET standard_name = 'Placemat Panjang Merah', detail = 'L: 40 cm, W: 30 cm', photo = 'assets/img/equipment/034-placemat-panjang-merah.jpg' WHERE id = 34;
+UPDATE equipment_items SET standard_name = 'Cover Kursi Putih', detail = NULL, photo = 'assets/img/equipment/035-cover-kursi-putih.jpg' WHERE id = 35;
+UPDATE equipment_items SET standard_name = 'Besek Bambu Anyaman', detail = NULL, photo = 'assets/img/equipment/036-besek-bambu-anyaman.jpg' WHERE id = 36;
+UPDATE equipment_items SET standard_name = 'Skirting Cream 275x75cm', detail = 'L: 275 cm, W: 75 cm', photo = 'assets/img/equipment/037-skirting-cream-275x75cm.jpg' WHERE id = 37;
+UPDATE equipment_items SET standard_name = 'Skirting Cream 415x74cm', detail = 'L: 415 cm, W: 74 cm', photo = 'assets/img/equipment/038-skirting-cream-415x74cm.jpg' WHERE id = 38;
+UPDATE equipment_items SET standard_name = 'Skirting putih', detail = NULL, photo = 'assets/img/equipment/039-skirting-putih.jpg' WHERE id = 39;
+UPDATE equipment_items SET standard_name = 'Skirting Merah 530x73cm', detail = 'L: 530 cm, W: 73 cm', photo = 'assets/img/equipment/040-skirting-merah-530x73cm.jpg' WHERE id = 40;
+UPDATE equipment_items SET standard_name = 'Taplak Putih Skirting 2m', detail = '2 m', photo = 'assets/img/equipment/041-taplak-putih-skirting-2m.jpg' WHERE id = 41;
+UPDATE equipment_items SET standard_name = 'Skirting Gold Glossy 485x74', detail = 'L: 485 cm, W: 74 cm', photo = 'assets/img/equipment/042-skirting-gold-glossy-485x74.jpg' WHERE id = 42;
+UPDATE equipment_items SET standard_name = 'Tiang Signage Hitam 195cm', detail = 'H: 195 cm', photo = 'assets/img/equipment/043-tiang-signage-hitam-195cm.jpg' WHERE id = 43;
+UPDATE equipment_items SET standard_name = 'Level Panggung Merah 120x80cm', detail = 'L: 120 cm, W: 80 cm', photo = 'assets/img/equipment/044-level-panggung-merah-120x80cm.jpg' WHERE id = 44;
+UPDATE equipment_items SET standard_name = 'Karpet Hijau', detail = NULL, photo = 'assets/img/equipment/045-karpet-hijau.jpg' WHERE id = 45;
+UPDATE equipment_items SET standard_name = 'Stand Flower Hitam 120cm', detail = 'H: 120 cm', photo = 'assets/img/equipment/046-stand-flower-hitam-120cm.jpg' WHERE id = 46;
+UPDATE equipment_items SET standard_name = 'Teko Decanter Bening', detail = NULL, photo = 'assets/img/equipment/047-teko-decanter-bening.jpg' WHERE id = 47;
+UPDATE equipment_items SET standard_name = 'Taplak Skirting Cream 55x77 cm', detail = 'L: 55 cm, W: 77 cm', photo = 'assets/img/equipment/048-taplak-skirting-cream-55x77-cm.jpg' WHERE id = 48;
+UPDATE equipment_items SET standard_name = 'Kain Panjang Putih 8mx150cm', detail = 'L: 8 m, W: 150 cm', photo = 'assets/img/equipment/049-kain-panjang-putih-8mx150cm.jpg' WHERE id = 49;
+UPDATE equipment_items SET standard_name = 'Taplak Meja Roundtable Gold 167cm', detail = 'L: 167 cm, W: 167 cm', photo = 'assets/img/equipment/050-taplak-meja-roundtable-gold-167cm.jpg' WHERE id = 50;
+UPDATE equipment_items SET standard_name = 'Kain Tiang Tenda Cream', detail = NULL, photo = 'assets/img/equipment/051-kain-tiang-tenda-cream.jpg' WHERE id = 51;
+UPDATE equipment_items SET standard_name = 'Taplak Akreditasi Putih 205x150cm', detail = 'L: 205 cm, W: 150 cm', photo = 'assets/img/equipment/052-taplak-akreditasi-putih-205x150cm.jpg' WHERE id = 52;
+UPDATE equipment_items SET standard_name = 'Skirting Putih 525x72cm', detail = 'L: 525 cm, W: 72 cm', photo = 'assets/img/equipment/053-skirting-putih-525x72cm.jpg' WHERE id = 53;
+UPDATE equipment_items SET standard_name = 'Taplak Meja Panjang Merah 167cm', detail = 'L: 167 cm, W: 167 cm', photo = 'assets/img/equipment/054-taplak-meja-panjang-merah-167cm.jpg' WHERE id = 54;
+UPDATE equipment_items SET standard_name = 'Center Piece Batik 177x30cm', detail = 'L: 177 cm, W: 30 cm', photo = 'assets/img/equipment/055-center-piece-batik-177x30cm.jpg' WHERE id = 55;
+UPDATE equipment_items SET standard_name = 'Taplak Logo (MOU) Dongker 177x167cm', detail = 'L: 177 cm, W: 167 cm', photo = 'assets/img/equipment/056-taplak-logo-mou-dongker-177x167cm.jpg' WHERE id = 56;
+UPDATE equipment_items SET standard_name = 'Kain Biru', detail = NULL, photo = 'assets/img/equipment/057-kain-biru.jpg' WHERE id = 57;
+UPDATE equipment_items SET standard_name = 'Kain Runner Abu-Abu 150x31cm', detail = 'L: 150 cm, W: 31 cm', photo = 'assets/img/equipment/058-kain-runner-abu-abu-150x31cm.jpg' WHERE id = 58;
+UPDATE equipment_items SET standard_name = 'Kain Atasan Skirting Hitam Kotak 228x145cm', detail = 'L: 228 cm, W: 145 cm', photo = 'assets/img/equipment/059-kain-atasan-skirting-hitam-kotak-228x145cm.jpg' WHERE id = 59;
+UPDATE equipment_items SET standard_name = 'Skirting Pudar Satin Putih 590x75cm', detail = 'L: 590 cm, W: 75 cm', photo = 'assets/img/equipment/060-skirting-pudar-satin-putih-590x75cm.jpg' WHERE id = 60;
+UPDATE equipment_items SET standard_name = 'Taplak Meja Hitam 228x145cm', detail = 'L: 228 cm, W: 145 cm', photo = 'assets/img/equipment/061-taplak-meja-hitam-228x145cm.jpg' WHERE id = 61;
+UPDATE equipment_items SET standard_name = 'Skirting Hitam 5m', detail = '5 m', photo = 'assets/img/equipment/062-skirting-hitam-5m.jpg' WHERE id = 62;
+UPDATE equipment_items SET standard_name = 'Cover Kursi Merah', detail = NULL, photo = 'assets/img/equipment/063-cover-kursi-merah.jpg' WHERE id = 63;
+UPDATE equipment_items SET standard_name = 'Cover Kursi Broken White', detail = NULL, photo = 'assets/img/equipment/064-cover-kursi-broken-white.jpg' WHERE id = 64;
+UPDATE equipment_items SET standard_name = 'Runner Batik Coklat 172x40', detail = 'L: 172 cm, W: 40 cm', photo = 'assets/img/equipment/065-runner-batik-coklat-172x40.jpg' WHERE id = 65;
+UPDATE equipment_items SET standard_name = 'Cangkir Kopi Teh Putih', detail = '8 cm, H: 6 cm', photo = 'assets/img/equipment/066-cangkir-kopi-teh-putih.jpg' WHERE id = 66;
+UPDATE equipment_items SET standard_name = 'Mangkuk Mie Putih 14cm', detail = '14 cm', photo = 'assets/img/equipment/067-mangkuk-mie-putih-14cm.jpg' WHERE id = 67;
+UPDATE equipment_items SET standard_name = 'Gelas Soup Cup Putih', detail = '10 cm, H: 6 cm', photo = 'assets/img/equipment/068-gelas-soup-cup-putih.jpg' WHERE id = 68;
+UPDATE equipment_items SET standard_name = 'Piring Besar Putih', detail = NULL, photo = 'assets/img/equipment/069-piring-besar-putih.jpg' WHERE id = 69;
+UPDATE equipment_items SET standard_name = 'Piring Snack Putih', detail = '30 cm', photo = 'assets/img/equipment/070-piring-snack-putih.jpg' WHERE id = 70;
+UPDATE equipment_items SET standard_name = 'Piring Snack List Hitam 30cm', detail = '30 cm', photo = 'assets/img/equipment/071-piring-snack-list-hitam-30cm.jpg' WHERE id = 71;
+UPDATE equipment_items SET standard_name = 'Mangkuk Lebar Putih 18cm', detail = '18 cm', photo = 'assets/img/equipment/072-mangkuk-lebar-putih-18cm.jpg' WHERE id = 72;
+UPDATE equipment_items SET standard_name = 'Mangkuk Puding Putih', detail = NULL, photo = 'assets/img/equipment/073-mangkuk-puding-putih.jpg' WHERE id = 73;
+UPDATE equipment_items SET standard_name = 'Piring Makan Putih 28cm', detail = '28 cm', photo = 'assets/img/equipment/074-piring-makan-putih-28cm.jpg' WHERE id = 74;
+UPDATE equipment_items SET standard_name = 'Wadah Serbuk Bumbu Putih', detail = NULL, photo = 'assets/img/equipment/075-wadah-serbuk-bumbu-putih.jpg' WHERE id = 75;
+UPDATE equipment_items SET standard_name = 'Wadah Gula Putih 8cm', detail = '8 cm', photo = 'assets/img/equipment/076-wadah-gula-putih-8cm.jpg' WHERE id = 76;
+UPDATE equipment_items SET standard_name = 'Poci Tea Putih 16cm', detail = NULL, photo = 'assets/img/equipment/077-poci-tea-putih-16cm.jpg' WHERE id = 77;
+UPDATE equipment_items SET standard_name = 'Mangkuk Saus Kecil Bening 9cm', detail = '9 cm', photo = 'assets/img/equipment/078-mangkuk-saus-kecil-bening-9cm.jpg' WHERE id = 78;
+UPDATE equipment_items SET standard_name = 'Gelas Jus Silver', detail = 'H: 10 cm, W: 7 cm', photo = 'assets/img/equipment/079-gelas-jus-silver.jpg' WHERE id = 79;
+UPDATE equipment_items SET standard_name = 'Garpu Sendok Silver', detail = 'L: 20 cm, W: 20 cm', photo = 'assets/img/equipment/080-garpu-sendok-silver.jpg' WHERE id = 80;
+UPDATE equipment_items SET standard_name = 'Sendok Putih 20cm', detail = '20 cm', photo = 'assets/img/equipment/081-sendok-putih-20cm.jpg' WHERE id = 81;
+UPDATE equipment_items SET standard_name = 'Wadah Saus Hitam Bundar 10cm', detail = '10 cm', photo = 'assets/img/equipment/082-wadah-saus-hitam-bundar-10cm.jpg' WHERE id = 82;
+UPDATE equipment_items SET standard_name = 'Nampan Putih 35cm', detail = '35 cm', photo = 'assets/img/equipment/083-nampan-putih-35cm.jpg' WHERE id = 83;
+UPDATE equipment_items SET standard_name = 'Mangkuk Sop Bening', detail = NULL, photo = 'assets/img/equipment/084-mangkuk-sop-bening.jpg' WHERE id = 84;
+UPDATE equipment_items SET standard_name = 'Piring Bening 28cm', detail = '28 cm', photo = 'assets/img/equipment/085-piring-bening-28cm.jpg' WHERE id = 85;
+UPDATE equipment_items SET standard_name = 'Piring Snack Kotak Bening', detail = NULL, photo = 'assets/img/equipment/086-piring-snack-kotak-bening.jpg' WHERE id = 86;
+UPDATE equipment_items SET standard_name = 'Piring Pisin Bening', detail = NULL, photo = 'assets/img/equipment/087-piring-pisin-bening.jpg' WHERE id = 87;
+UPDATE equipment_items SET standard_name = 'Mangkuk Zupa Soup Putih', detail = NULL, photo = 'assets/img/equipment/088-mangkuk-zupa-soup-putih.jpg' WHERE id = 88;
+UPDATE equipment_items SET standard_name = 'Mangkuk Zupa Soup Bening', detail = NULL, photo = 'assets/img/equipment/089-mangkuk-zupa-soup-bening.jpg' WHERE id = 89;
+UPDATE equipment_items SET standard_name = 'Gelas Goblet Putih 15cm', detail = 'H: 15 cm, W: 7 cm', photo = 'assets/img/equipment/090-gelas-goblet-putih-15cm.jpg' WHERE id = 90;
+UPDATE equipment_items SET standard_name = 'BNB Plate Putih 16cm', detail = '16 cm', photo = 'assets/img/equipment/091-bnb-plate-putih-16cm.jpg' WHERE id = 91;
+UPDATE equipment_items SET standard_name = 'Paralon Panjang', detail = NULL, photo = 'assets/img/equipment/092-paralon-panjang.jpg' WHERE id = 92;
+UPDATE equipment_items SET standard_name = 'Box Tissue Cream', detail = NULL, photo = 'assets/img/equipment/093-box-tissue-cream.jpg' WHERE id = 93;
+UPDATE equipment_items SET standard_name = 'Bunga Bulat', detail = NULL, photo = 'assets/img/equipment/094-bunga-bulat.jpg' WHERE id = 94;
+UPDATE equipment_items SET standard_name = 'Bunga Panjang 40cm', detail = '40 cm', photo = 'assets/img/equipment/095-bunga-panjang-40cm.jpg' WHERE id = 95;
+UPDATE equipment_items SET standard_name = 'Bunga Panjang 60cm', detail = 'Plastic flower, 60 cm', photo = 'assets/img/equipment/096-bunga-panjang-60cm.jpg' WHERE id = 96;
+UPDATE equipment_items SET standard_name = 'Taplak Meja MOU Biru', detail = NULL, photo = 'assets/img/equipment/097-taplak-meja-mou-biru.jpg' WHERE id = 97;
+UPDATE equipment_items SET standard_name = 'Single Sofa', detail = 'Gray', photo = 'assets/img/equipment/098-single-sofa.jpg' WHERE id = 98;
+UPDATE equipment_items SET standard_name = 'Signage Outdoor Stainless', detail = 'Stainless steel', photo = 'assets/img/equipment/099-signage-outdoor-stainless.jpg' WHERE id = 99;
+UPDATE equipment_items SET standard_name = 'Mic', detail = 'This is an asset for Hybrid multimedia', photo = 'assets/img/equipment/100-mic.jpg' WHERE id = 100;
+UPDATE equipment_items SET standard_name = 'Cup Teh/Kopi Putih', detail = NULL, photo = 'assets/img/equipment/101-cup-teh-kopi-putih.jpg' WHERE id = 101;

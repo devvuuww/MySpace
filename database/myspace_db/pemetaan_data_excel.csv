@@ -1,0 +1,227 @@
+﻿Sheet,No,Nilai di Excel,Di database
+Faculties and Units,1,Faculty of Artificial Intelligence and Robotics (FAIR),code = AI_ROBOTICS_FAIR
+Faculties and Units,2,Faculty of Economics and Business,code = ECONOMICS_AND_BUSINESS
+Faculties and Units,3,Faculty of Education,code = EDUCATION
+Faculties and Units,4,Faculty of Hospitality and Tourism,code = HOSPITALITY_AND_TOURISM
+Faculties and Units,5,Faculty of Law,code = LAW
+Faculties and Units,6,Faculty of Liberal Arts,code = LIBERAL_ARTS
+Faculties and Units,7,Faculty of Medicine,code = MEDICINE
+Faculties and Units,8,Faculty of Nursing,code = NURSING
+Faculties and Units,9,Faculty of Psychology,code = PSYCHOLOGY
+Faculties and Units,10,Faculty of Science and Technology (FaST),code = SCIENCE_TECHNOLOGY_FAST
+Faculties and Units,11,Faculty of Social and Political Sciences,code = SOCIAL_AND_POLITICAL_SCIENCES
+Faculties and Units,12,School of Design,code = SCHOOL_OF_DESIGN
+Faculties and Units,13,Conservatory of Music,code = CONSERVATORY_OF_MUSIC
+Faculties and Units,14,Faculty of Allied Health Sciences,code = ALLIED_HEALTH_SCIENCES
+Faculties and Units,15,Graduate School of Education,code = GRADUATE_SCHOOL_OF_EDUCATION
+Faculties and Units,16,Executive Education Center,code = EXECUTIVE_EDUCATION_CENTER
+Faculties and Units,17,Rectorate,code = RECTORATE
+Faculties and Units,18,Academic Administration Directorate (Registry),code = ACADEMIC_ADMINISTRATION_REGISTRY
+Faculties and Units,19,Finance,code = FINANCE
+Faculties and Units,20,General Affairs and Facilities,code = GENERAL_AFFAIRS_AND_FACILITIES
+Faculties and Units,21,Global Partnerships and International Office,code = GLOBAL_PARTNERSHIPS_INTL_OFFICE
+Faculties and Units,22,Human Resources Directorate,code = HUMAN_RESOURCES_DIRECTORATE
+Faculties and Units,23,Information Technology Directorate,code = INFORMATION_TECHNOLOGY_DIRECTORATE
+Faculties and Units,24,Marketing and Admissions,code = MARKETING_AND_ADMISSIONS
+Faculties and Units,25,Student Life,code = STUDENT_LIFE
+Faculties and Units,26,University Spiritual Formation,code = UNIVERSITY_SPIRITUAL_FORMATION
+Faculties and Units,27,Library,code = LIBRARY
+Faculties and Units,28,Institute for Research and Community Service,code = RESEARCH_COMMUNITY_SERVICE_INSTITUTE
+Faculties and Units,29,Center for Teaching and Learning,code = TEACHING_LEARNING_CENTER
+Faculties and Units,30,Disability Services and Studies Unit,code = DISABILITY_SERVICES_UNIT
+Faculties and Units,31,UPH Professional Certification Institute,code = PROFESSIONAL_CERTIFICATION_INSTITUTE
+Event Types,1,Basketball Practice,code = BASKETBALL_PRACTICE
+Event Types,2,Basketball Scrimmage,code = BASKETBALL_SCRIMMAGE
+Event Types,3,Basketball Tournament,code = BASKETBALL_TOURNAMENT
+Event Types,4,Event,code = EVENT
+Event Types,5,Examination,code = EXAMINATION
+Event Types,6,Friday Night,code = FRIDAY_NIGHT
+Event Types,7,Gathering – Monthly Event,code = GATHERING_MONTHLY_EVENT
+Event Types,8,Gathering – Study Program Gathering,code = GATHERING_STUDY_PROGRAM
+Event Types,9,Gathering – Student Fellowship,code = GATHERING_STUDENT_FELLOWSHIP
+Event Types,10,CCK Activities,code = CCK_ACTIVITIES
+Event Types,11,External Activities,code = EXTERNAL_ACTIVITIES
+Event Types,12,GSRI Activities,code = GSRI_ACTIVITIES
+Event Types,13,KPC Activities,code = KPC_ACTIVITIES
+Event Types,14,Public Lecture,code = PUBLIC_LECTURE
+Event Types,15,Memorandum of Understanding (MoU),code = MOU
+Event Types,16,Psychology Laboratory Usage,code = PSYCHOLOGY_LAB_USAGE
+Event Types,17,Recital / Concert,code = RECITAL_CONCERT
+Event Types,18,Seminar / Talk Show – Internal,code = SEMINAR_TALK_SHOW_INTERNAL
+Event Types,19,Doctoral Defense,code = DOCTORAL_DEFENSE
+Event Types,20,Internal Training,code = INTERNAL_TRAINING
+Event Types,21,Graduation / Inauguration / Doctor's Oath / UPH Fest,code = GRADUATION_CEREMONY_UPH_FEST
+Event Activities,1,Assessment,code = ASSESSMENT
+Event Activities,2,Barbecue (BBQ),code = BARBECUE
+Event Activities,3,Bazaar,code = BAZAAR
+Event Activities,4,Campfire,code = CAMPFIRE
+Event Activities,5,Counseling,code = COUNSELING
+Event Activities,6,Eagles Basketball Practice,code = EAGLES_BASKETBALL_PRACTICE
+Event Activities,7,Eagles Club,code = EAGLES_CLUB
+Event Activities,8,Eating Boxed Meals / Buffet,code = BOXED_MEALS_BUFFET
+Event Activities,9,Eating Snacks,code = EATING_SNACKS
+Event Activities,10,Data Collection,code = DATA_COLLECTION
+Event Activities,11,Games,code = GAMES
+Event Activities,12,Interview,code = INTERVIEW
+Event Activities,13,ISL,code = ISL
+Event Activities,14,Layout Arrangement,code = LAYOUT_ARRANGEMENT
+Event Activities,15,Overnight Stay,code = OVERNIGHT_STAY
+Event Activities,16,Pengabdian Kepada Masyarakat / Community Service,code = COMMUNITY_SERVICE
+Event Activities,17,Performance,code = PERFORMANCE
+Event Activities,18,Practical Session,code = PRACTICAL_SESSION
+Event Activities,19,Presentation,code = PRESENTATION
+Event Activities,20,Research,code = RESEARCH
+Event Activities,21,Video Shooting / Photoshoot,code = VIDEO_SHOOTING_PHOTOSHOOT
+Event Activities,22,Worship Service,code = WORSHIP_SERVICE
+Room Categories,1,Auditorium,code = AUDITORIUM
+Room Categories,2,Classroom,code = CLASSROOM
+Room Categories,3,Computer Laboratory,code = COMPUTER_LABORATORY
+Room Categories,4,Hotel,code = HOTEL
+Room Categories,5,Lobby,code = LOBBY
+Room Categories,6,Meeting Room,code = MEETING_ROOM
+Room Categories,7,Outdoor Area,code = OUTDOOR_AREA
+Room Categories,8,Practical Classroom,code = PRACTICAL_CLASSROOM
+Room Categories,9,Sports Area,code = SPORTS_AREA
+Room Categories,10,Studio Classroom,code = STUDIO_CLASSROOM
+Room Categories,11,Working Space,code = WORKING_SPACE
+Room Categories,12,Laboratory,code = LABORATORY
+Banner Types & Locations,1,Giant Banner,code = GIANT_BANNER
+Banner Types & Locations,-,Building B,code = BUILDING_B
+Banner Types & Locations,2,X Banner,code = X_BANNER
+Banner Types & Locations,-,Lobby B (Even),code = LOBBY_B_EVEN
+Banner Types & Locations,-,Lobby B (Odd),code = LOBBY_B_ODD
+Banner Types & Locations,-,Lobby C2,code = LOBBY_C2
+Banner Types & Locations,-,Lobby D,code = LOBBY_D
+Banner Types & Locations,-,Lobby F,code = LOBBY_F
+Banner Types & Locations,-,In Front of Grand Chapel,code = FRONT_OF_GRAND_CHAPEL
+Banner Types & Locations,3,Lamp Banner,code = LAMP_BANNER
+Banner Types & Locations,-,Garden,code = GARDEN
+Banner Types & Locations,4,Banner Gate 2,code = BANNER_GATE_2
+Banner Types & Locations,-,Gate 2,code = GATE_2
+Rooms,1,B112 - PELITA HALL,code = B112; name = Pelita Hall; category = AUDITORIUM; building = Building B
+Rooms,2,B139,code = B139; name = Classroom B139; category = CLASSROOM; building = Building B
+Rooms,3,B210A - THEORY CLASSROOM,code = B210A; name = Theory Classroom B210A; category = CLASSROOM; building = Building B
+Rooms,4,B210B - THEORY CLASSROOM,code = B210B; name = Theory Classroom B210B; category = CLASSROOM; building = Building B
+Rooms,5,B210C - THEORY CLASSROOM,code = B210C; name = Theory Classroom B210C; category = CLASSROOM; building = Building B
+Rooms,6,B210D - THEORY CLASSROOM,code = B210D; name = Theory Classroom B210D; category = CLASSROOM; building = Building B
+Rooms,7,B210E - THEORY CLASSROOM,code = B210E; name = Theory Classroom B210E; category = CLASSROOM; building = Building B
+Rooms,8,B256 - THEORY CLASSROOM,code = B256; name = Theory Classroom B256; category = CLASSROOM; building = Building B
+Rooms,9,B301 - FINE ARTS LAB,code = B301; name = Fine Arts Lab; category = LABORATORY; building = Building B
+Rooms,10,B309 - THEORY CLASSROOM,code = B309; name = Theory Classroom B309; category = CLASSROOM; building = Building B
+Rooms,11,B325 - THEORY CLASSROOM,code = B325; name = Theory Classroom B325; category = CLASSROOM; building = Building B
+Rooms,12,B328 - THEORY CLASSROOM,code = B328; name = Theory Classroom B328; category = CLASSROOM; building = Building B
+Rooms,13,B332 - THEORY CLASSROOM,code = B332; name = Theory Classroom B332; category = CLASSROOM; building = Building B
+Rooms,14,B333A - THEORY CLASSROOM,code = B333A; name = Theory Classroom B333A; category = CLASSROOM; building = Building B
+Rooms,15,MYC MPR - MYC MPR,code = MYC-MPR; name = MYC Multi-Purpose Room; category = AUDITORIUM; building = Building C
+Rooms,16,GC61 - GRAND CHAPEL 6TH FLOOR,code = GC61; name = Grand Chapel 6th Floor; category = AUDITORIUM; building = Building C
+Rooms,17,D501 - CONCERT HALL,code = D501; name = Concert Hall; category = AUDITORIUM; building = Building D
+Rooms,18,D502 - SEMINAR HALL,code = D502; name = Seminar Hall; category = AUDITORIUM; building = Building D; lead_time_days = 7 (dari room rules)
+Rooms,19,D503 - BREAKOUT ROOM,code = D503; name = Breakout Room; category = MEETING_ROOM; building = Building D
+Rooms,20,HP201 - HOPE 2,code = HP201; name = HOPE 2; category = MEETING_ROOM; building = HOPE Building
+Rooms,21,HP401 - HOPE 4,code = HP401; name = HOPE 4; category = AUDITORIUM; building = HOPE Building
+Rooms,22,UPH Garden,code = UPH-GARDEN; name = UPH Garden; category = OUTDOOR_AREA; building = Outdoor
+Rooms,23,LOBBY B - Lobby B,code = LOBBY-B; name = Lobby B; category = LOBBY; building = Building B
+Rooms,24,LOBBY D - Lobby D,code = LOBBY-D; name = Lobby D; category = LOBBY; building = Building D
+Rooms,25,LOBBY F - Lobby F,code = LOBBY-F; name = Lobby F; category = LOBBY; building = Building F
+Rooms,26,B352 - Computer Laboratory,code = B352; name = Computer Laboratory B352; category = COMPUTER_LABORATORY; building = Building B
+Equipment,1,Roundtable Putih Diameter 120-150 cm,category = Furniture (diturunkan dari nama)
+Equipment,2,Meja Plastik Putih,category = Furniture (diturunkan dari nama)
+Equipment,3,Kursi Futura,category = Furniture (diturunkan dari nama)
+Equipment,4,Kursi Sebel,category = Furniture (diturunkan dari nama)
+Equipment,5,Heater 20 L,category = Electronics & Multimedia (diturunkan dari nama)
+Equipment,6,Partisi Kayu Hitam,category = Furniture (diturunkan dari nama)
+Equipment,7,Flip Chart,category = Signage & Display (diturunkan dari nama)
+Equipment,8,Cermin 160x60,category = Furniture (diturunkan dari nama)
+Equipment,9,Tiang Pembatas,category = Furniture (diturunkan dari nama)
+Equipment,10,Mini Garden,category = Decoration (diturunkan dari nama)
+Equipment,11,Meja Kayu,category = Furniture (diturunkan dari nama)
+Equipment,12,Kursi Tiffany Putih,category = Furniture (diturunkan dari nama)
+Equipment,13,Dispenser,category = Electronics & Multimedia (diturunkan dari nama)
+Equipment,14,Acrylic Scan,category = Signage & Display (diturunkan dari nama)
+Equipment,15,Papan Nama Table Segitiga Bening,category = Signage & Display (diturunkan dari nama)
+Equipment,16,Kabel Extension Hitam Kotak,category = Electronics & Multimedia (diturunkan dari nama)
+Equipment,17,Kabel Extension Akreditasi Putih,category = Electronics & Multimedia (diturunkan dari nama)
+Equipment,18,Karpet Abu-Abu,category = Furniture (diturunkan dari nama)
+Equipment,19,Terpal Biru,category = Furniture (diturunkan dari nama)
+Equipment,20,Taplak Roundtable Biru,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,21,Taplak Meja Roundtable Biru,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,22,Taplak Meja Logo UPH Biru,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,23,Taplak Meja Panjang Biru,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,24,Placemat Hitam,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,25,Placemat Panjang Hitam,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,26,Placemat Coklat,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,27,Napkin Putih 47cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,28,Kain Merah,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,29,Napkin Putih 60x60cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,30,Napkin Merah 50cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,31,Kain Putih,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,32,Napkin Hijau,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,33,Napkin Biru 50cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,34,Placemat Panjang Merah,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,35,Cover Kursi Putih,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,36,Besek Bambu Anyaman,category = Decoration (diturunkan dari nama)
+Equipment,37,Skirting Cream 275x75cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,38,Skirting Cream 415x74cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,39,Skirting putih,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,40,Skirting Merah 530x73cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,41,Taplak Putih Skirting 2m,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,42,Skirting Gold Glossy 485x74,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,43,Tiang Signage Hitam 195cm,category = Signage & Display (diturunkan dari nama)
+Equipment,44,Level Panggung Merah 120x80cm,category = Furniture (diturunkan dari nama)
+Equipment,45,Karpet Hijau,category = Furniture (diturunkan dari nama)
+Equipment,46,Stand Flower Hitam 120cm,category = Decoration (diturunkan dari nama)
+Equipment,47,Teko Decanter Bening,category = Tableware (diturunkan dari nama)
+Equipment,48,Taplak Skirting Cream 55x77 cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,49,Kain Panjang Putih 8mx150cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,50,Taplak Meja Roundtable Gold 167cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,51,Kain Tiang Tenda Cream,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,52,Taplak Akreditasi Putih 205x150cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,53,Skirting Putih 525x72cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,54,Taplak Meja Panjang Merah 167cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,55,Center Piece Batik 177x30cm,category = Decoration (diturunkan dari nama)
+Equipment,56,Taplak Logo (MOU) Dongker 177x167cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,57,Kain Biru,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,58,Kain Runner Abu-Abu 150x31cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,59,Kain Atasan Skirting Hitam Kotak 228x145cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,60,Skirting Pudar Satin Putih 590x75cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,61,Taplak Meja Hitam 228x145cm,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,62,Skirting Hitam 5m,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,63,Cover Kursi Merah,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,64,Cover Kursi Broken White,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,65,Runner Batik Coklat 172x40,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,66,Cangkir Kopi Teh Putih,category = Tableware (diturunkan dari nama)
+Equipment,67,Mangkuk Mie Putih 14cm,category = Tableware (diturunkan dari nama)
+Equipment,68,Gelas Soup Cup Putih,category = Tableware (diturunkan dari nama)
+Equipment,69,Piring Besar Putih,category = Tableware (diturunkan dari nama)
+Equipment,70,Piring Snack Putih,category = Tableware (diturunkan dari nama)
+Equipment,71,Piring Snack List Hitam 30cm,category = Tableware (diturunkan dari nama)
+Equipment,72,Mangkuk Lebar Putih 18cm,category = Tableware (diturunkan dari nama)
+Equipment,73,Mangkuk Puding Putih,category = Tableware (diturunkan dari nama)
+Equipment,74,Piring Makan Putih 28cm,category = Tableware (diturunkan dari nama)
+Equipment,75,Wadah Serbuk Bumbu Putih,category = Tableware (diturunkan dari nama)
+Equipment,76,Wadah Gula Putih 8cm,category = Tableware (diturunkan dari nama)
+Equipment,77,Poci Tea Putih 16cm,category = Tableware (diturunkan dari nama)
+Equipment,78,Mangkuk Saus Kecil Bening 9cm,category = Tableware (diturunkan dari nama)
+Equipment,79,Gelas Jus Silver,category = Tableware (diturunkan dari nama)
+Equipment,80,Garpu Sendok Silver,category = Tableware (diturunkan dari nama)
+Equipment,81,Sendok Putih 20cm,category = Tableware (diturunkan dari nama)
+Equipment,82,Wadah Saus Hitam Bundar 10cm,category = Tableware (diturunkan dari nama)
+Equipment,83,Nampan Putih 35cm,category = Tableware (diturunkan dari nama)
+Equipment,84,Mangkuk Sop Bening,category = Tableware (diturunkan dari nama)
+Equipment,85,Piring Bening 28cm,category = Tableware (diturunkan dari nama)
+Equipment,86,Piring Snack Kotak Bening,category = Tableware (diturunkan dari nama)
+Equipment,87,Piring Pisin Bening,category = Tableware (diturunkan dari nama)
+Equipment,88,Mangkuk Zupa Soup Putih,category = Tableware (diturunkan dari nama)
+Equipment,89,Mangkuk Zupa Soup Bening,category = Tableware (diturunkan dari nama)
+Equipment,90,Gelas Goblet Putih 15cm,category = Tableware (diturunkan dari nama)
+Equipment,91,BNB Plate Putih 16cm,category = Tableware (diturunkan dari nama)
+Equipment,92,Paralon Panjang,category = Others (diturunkan dari nama)
+Equipment,93,Box Tissue Cream,category = Tableware (diturunkan dari nama)
+Equipment,94,Bunga Bulat,category = Decoration (diturunkan dari nama)
+Equipment,95,Bunga Panjang 40cm,category = Decoration (diturunkan dari nama)
+Equipment,96,Bunga Panjang 60cm,category = Decoration (diturunkan dari nama)
+Equipment,97,Taplak Meja MOU Biru,category = Linen & Table Cloth (diturunkan dari nama)
+Equipment,98,Single Sofa,category = Furniture (diturunkan dari nama)
+Equipment,99,Signage Outdoor Stainless,category = Signage & Display (diturunkan dari nama)
+Equipment,100,Mic,category = Electronics & Multimedia (diturunkan dari nama)
+Equipment,101,Cup Teh/Kopi Putih,category = Tableware (diturunkan dari nama)

@@ -1,0 +1,27 @@
+﻿ID,Code,Room name,Category,Building,Photo file,Real photo?
+1,B112,Pelita Hall,AUDITORIUM,Building B,b112.jpg,Yes
+2,B139,Classroom B139,CLASSROOM,Building B,b139.jpg,No (placeholder)
+3,B210A,Theory Classroom B210A,CLASSROOM,Building B,b210a.jpg,No (placeholder)
+4,B210B,Theory Classroom B210B,CLASSROOM,Building B,b210b.jpg,No (placeholder)
+5,B210C,Theory Classroom B210C,CLASSROOM,Building B,b210c.jpg,No (placeholder)
+6,B210D,Theory Classroom B210D,CLASSROOM,Building B,b210d.jpg,No (placeholder)
+7,B210E,Theory Classroom B210E,CLASSROOM,Building B,b210e.jpg,No (placeholder)
+8,B256,Theory Classroom B256,CLASSROOM,Building B,b256.jpg,No (placeholder)
+9,B301,Fine Arts Lab,LABORATORY,Building B,b301.jpg,Yes
+10,B309,Theory Classroom B309,CLASSROOM,Building B,b309.jpg,Yes
+11,B325,Theory Classroom B325,CLASSROOM,Building B,b325.jpg,Yes
+12,B328,Theory Classroom B328,CLASSROOM,Building B,b328.jpg,Yes
+13,B332,Theory Classroom B332,CLASSROOM,Building B,b332.jpg,Yes
+14,B333A,Theory Classroom B333A,CLASSROOM,Building B,b333a.jpg,Yes
+15,MYC-MPR,MYC Multi-Purpose Room,AUDITORIUM,Building C,myc-mpr.jpg,Yes
+16,GC61,Grand Chapel 6th Floor,AUDITORIUM,Building C,gc61.jpg,Yes
+17,D501,Concert Hall,AUDITORIUM,Building D,d501.jpg,Yes
+18,D502,Seminar Hall,AUDITORIUM,Building D,d502.jpg,Yes
+19,D503,Breakout Room,MEETING_ROOM,Building D,d503.jpg,Yes
+20,HP201,HOPE 2,MEETING_ROOM,HOPE Building,hp201.jpg,No (placeholder)
+21,HP401,HOPE 4,AUDITORIUM,HOPE Building,hp401.jpg,Yes
+22,UPH-GARDEN,UPH Garden,OUTDOOR_AREA,Outdoor,uph-garden.jpg,Yes
+23,LOBBY-B,Lobby B,LOBBY,Building B,lobby-b.jpg,Yes
+24,LOBBY-D,Lobby D,LOBBY,Building D,lobby-d.jpg,Yes
+25,LOBBY-F,Lobby F,LOBBY,Building F,lobby-f.jpg,Yes
+26,B352,Computer Laboratory B352,COMPUTER_LABORATORY,Building B,b352.jpg,No (placeholder)

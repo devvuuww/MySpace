@@ -1,0 +1,3 @@
+Folder template form (privat, di luar public_html).
+File diunggah GA lewat halaman Manage Form Templates (UC-14); aplikasi menyimpan file di sini
+dan mengisi form_templates.file_name, mis. templates/room_permission_form.docx.
