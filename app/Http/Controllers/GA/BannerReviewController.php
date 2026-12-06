@@ -44,11 +44,17 @@ class BannerReviewController extends Controller
             $request->merge(['status' => strtoupper($request->input('status'))]);
         }
 
+        $isRejecting = $request->input('status') === RequestModel::REJECTED;
+
         $request->validate([
             'status' => ['required', Rule::in([RequestModel::APPROVED, RequestModel::REJECTED, RequestModel::PENDING])],
-            'rejection_reason' => ['required_if:status,' . RequestModel::REJECTED, 'nullable', 'string'],
+            'rejection_reason' => array_merge(
+                ['required_if:status,' . RequestModel::REJECTED, 'nullable', 'string'],
+                $isRejecting ? ['min:10'] : []
+            ),
         ], [
-            'rejection_reason.required_if' => 'A rejection reason is mandatory when rejecting a banner request.',
+            'rejection_reason.required_if' => __('errors_myspace.ga.rejection_reason_min'),
+            'rejection_reason.min' => __('errors_myspace.ga.rejection_reason_min'),
         ]);
 
         $newStatus = $request->input('status');

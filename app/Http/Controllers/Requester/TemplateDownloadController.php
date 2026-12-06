@@ -31,17 +31,19 @@ class TemplateDownloadController extends Controller
             return response('Template not yet available.', 404, ['Content-Type' => 'text/plain']);
         }
 
-        $ext = pathinfo((string) $templateModel->file_name, PATHINFO_EXTENSION) ?: 'pdf';
-        $safeBaseName = str_replace(['/', '\\'], '-', (string) ($templateModel->template_name ?: $templateModel->document_type));
+        $ext = strtolower(pathinfo((string) $templateModel->file_name, PATHINFO_EXTENSION) ?: 'pdf');
+        $safeBaseName = trim((string) preg_replace('/[\/\\\\:*?"<>|]+/', '-', (string) ($templateModel->template_name ?: $templateModel->document_type)));
         $downloadName = $safeBaseName . '.' . $ext;
+        $contentType = FormTemplate::DOWNLOAD_CONTENT_TYPES[$ext] ?? 'application/octet-stream';
+        $headers = ['Content-Type' => $contentType];
 
         if (Storage::disk('local')->exists($templateModel->file_name)) {
-            return Storage::disk('local')->download($templateModel->file_name, $downloadName);
+            return Storage::disk('local')->download($templateModel->file_name, $downloadName, $headers);
         }
 
         $demoPath = base_path('database/myspace_db/storage/' . ltrim((string) $templateModel->file_name, '/'));
         if (file_exists($demoPath)) {
-            return response()->download($demoPath, $downloadName);
+            return response()->download($demoPath, $downloadName, $headers);
         }
 
         return response('Template not yet available.', 404, ['Content-Type' => 'text/plain']);

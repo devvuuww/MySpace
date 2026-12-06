@@ -89,8 +89,12 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::middleware(['role:' . User::REQUESTER])->group(function () {
         Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
         Route::post('/bookings/draft-documents', [BookingController::class, 'uploadDraftDocument'])->name('bookings.draft-documents.store');
+        Route::get('/bookings/draft-documents/{room}/{docKey}', [BookingController::class, 'viewDraftDocument'])->name('bookings.draft-documents.show');
+        Route::delete('/bookings/draft-documents/{room}/{docKey}', [BookingController::class, 'removeDraftDocument'])->name('bookings.draft-documents.destroy');
         Route::post('/bookings/validate-step', [BookingController::class, 'validateStep'])->name('bookings.validate-step');
         Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
+        Route::post('/bookings/{booking}/documents/{document}/replace', [BookingController::class, 'replaceSubmittedDocument'])->name('bookings.documents.replace');
+        Route::delete('/bookings/{booking}/documents/{document}', [BookingController::class, 'removeSubmittedDocument'])->name('bookings.documents.destroy');
         Route::get('/rooms/{room}/book', [BookingController::class, 'create'])->name('bookings.create');
         Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
         Route::post('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
@@ -99,8 +103,13 @@ Route::middleware(['auth', 'active'])->group(function () {
 
         Route::get('/banners', [BannerController::class, 'index'])->name('banners.index');
         Route::get('/banners/create', [BannerController::class, 'create'])->name('banners.create');
+        Route::post('/banners/draft-documents', [BannerController::class, 'uploadDraftDocument'])->name('banners.draft-documents.store');
+        Route::get('/banners/draft-documents/{docKey}', [BannerController::class, 'viewDraftDocument'])->name('banners.draft-documents.show');
+        Route::delete('/banners/draft-documents/{docKey}', [BannerController::class, 'removeDraftDocument'])->name('banners.draft-documents.destroy');
         Route::post('/banners', [BannerController::class, 'store'])->name('banners.store');
         Route::get('/banners/{banner}', [BannerController::class, 'show'])->name('banners.show');
+        Route::post('/banners/{banner}/documents/{document}/replace', [BannerController::class, 'replaceSubmittedDocument'])->name('banners.documents.replace');
+        Route::delete('/banners/{banner}/documents/{document}', [BannerController::class, 'removeSubmittedDocument'])->name('banners.documents.destroy');
 
         Route::get('/blacklist-status', [BlacklistController::class, 'index'])->name('blacklist.index');
 

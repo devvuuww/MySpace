@@ -29,6 +29,7 @@ use App\Services\PenaltyService;
 use App\Services\ReferenceNumberService;
 use App\Services\SetupResponseService;
 use App\Support\BookingWindow;
+use App\Support\UploadedDocumentValidator;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
@@ -152,7 +153,7 @@ class BookingController extends Controller
             $endDate = $penaltyService->getBlacklistEndDate($user);
             $dateFormatted = $endDate ? $endDate->format('d M Y') : 'the end of semester';
 
-            return redirect()->route('blacklist.index')->with('error', "Blacklisted until {$dateFormatted}. Room booking is prohibited during this period.");
+            return redirect()->route('blacklist.index')->with('error', __('errors_myspace.event.blacklisted', ['date' => $dateFormatted]));
         }
 
         $user->load('facultyUnit');
@@ -160,7 +161,7 @@ class BookingController extends Controller
 
         // R20: Rooms with status UNDER_RENOVATION or CLOSED cannot be booked.
         if (! $rulesService->isRoomBookable($room)) {
-            return redirect()->route('rooms.index')->with('error', 'This room is currently inactive or under renovation and cannot be booked.');
+            return redirect()->route('rooms.index')->with('error', __('errors_myspace.event.room_unavailable'));
         }
 
         $earliestDate = $rulesService->getEarliestBookableDate($room);
@@ -216,10 +217,13 @@ class BookingController extends Controller
             if (! BookingWindow::isBookable($room, $parsedDate)) {
                 $leadDays = (int) $room->lead_time_days;
                 if ($parsedDate->lt($earliestDate)) {
-                    return $redirectBackToRoom("Not bookable until {$earliestDate->format('d M Y')} (minimum {$leadDays} days in advance).");
+                    return $redirectBackToRoom(__('errors_myspace.event.lead_time', [
+                        'days' => $leadDays,
+                        'date' => $earliestDate->format('d M Y'),
+                    ]));
                 }
 
-                return $redirectBackToRoom("Bookings can only be made up to 1 month in advance (latest date: {$latestDate->format('d M Y')}).");
+                return $redirectBackToRoom(__('errors_myspace.event.beyond_one_month'));
             }
 
             $timeError = $bookingTimeRules->validate($room, $rawStart, $rawEnd, null, $rawDate);
@@ -255,9 +259,14 @@ class BookingController extends Controller
         $draftDocs = [];
         if (is_array($rawDraftDocs)) {
             foreach ($rawDraftDocs as $dKey => $dEntry) {
-                if (is_array($dEntry) && ! empty($dEntry['path']) && Storage::disk('local')->exists($dEntry['path'])) {
-                    $draftDocs[$dKey] = $dEntry;
+                if (! is_array($dEntry) || empty($dEntry['path']) || ! Storage::disk('local')->exists($dEntry['path'])) {
+                    continue;
                 }
+                if (isset($dEntry['owner_id']) && (int) $dEntry['owner_id'] !== (int) $user->id) {
+                    continue;
+                }
+                $dEntry['view_url'] = route('bookings.draft-documents.show', ['room' => $room->id, 'docKey' => $dKey]);
+                $draftDocs[$dKey] = $dEntry;
             }
         }
 
@@ -281,8 +290,55 @@ class BookingController extends Controller
         ));
     }
 
+    protected function deleteDraftFilesFromStorage(?array $entry): void
+    {
+        if (! is_array($entry)) {
+            return;
+        }
+
+        $paths = [];
+        if (! empty($entry['path']) && is_string($entry['path'])) {
+            $paths[] = $entry['path'];
+        }
+        if (! empty($entry['items']) && is_array($entry['items'])) {
+            foreach ($entry['items'] as $it) {
+                if (! empty($it['path']) && is_string($it['path'])) {
+                    $paths[] = $it['path'];
+                }
+            }
+        }
+
+        foreach (array_unique($paths) as $p) {
+            if (Storage::disk('local')->exists($p)) {
+                Storage::disk('local')->delete($p);
+            }
+        }
+    }
+
     public function uploadDraftDocument(Request $request): JsonResponse
     {
+        $userId = (int) auth()->id();
+
+        // Check if caller passed an explicit owner_id or submitted booking_id / request_id
+        if ($request->filled('owner_id') && (int) $request->input('owner_id') !== $userId) {
+            abort(403, 'Only the owner of the request can change a file.');
+        }
+
+        $submittedBookingId = (int) $request->input('booking_id', $request->input('request_id', 0));
+        if ($submittedBookingId > 0) {
+            $existingBooking = RoomBooking::find($submittedBookingId);
+            if ($existingBooking) {
+                if ((int) $existingBooking->user_id !== $userId) {
+                    abort(403, 'Only the owner of the request can change a file.');
+                }
+
+                return response()->json([
+                    'ok' => false,
+                    'message' => 'Documents can only be changed while the request is still a draft.',
+                ], 422);
+            }
+        }
+
         $request->validate([
             'room_id' => ['required', 'integer', 'exists:rooms,id'],
             'doc_key' => ['required', 'string'],
@@ -297,73 +353,221 @@ class BookingController extends Controller
             return response()->json(['ok' => false, 'message' => 'Invalid document key.'], 422);
         }
 
-        $userId = (int) auth()->id();
-        $draftDir = "draft_documents/{$userId}/{$roomId}";
-
-        if ($canonicalKey === 'ktp' && $request->hasFile('files')) {
-            $request->validate([
-                'files' => ['required', 'array', 'min:1'],
-                'files.*' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-            ]);
-
-            $storedItems = [];
-            foreach ($request->file('files') as $kf) {
-                $ext = strtolower($kf->getClientOriginalExtension() ?: $kf->guessExtension() ?: 'pdf');
-                $size = (int) $kf->getSize();
-                $storedPath = $kf->store($draftDir, 'local');
-                $storedItems[] = [
-                    'path' => $storedPath,
-                    'name' => $kf->getClientOriginalName(),
-                    'ext' => substr($ext, 0, 10),
-                    'size' => $size,
-                ];
-            }
-
-            $first = $storedItems[0];
-            $entry = [
-                'items' => $storedItems,
-                'path' => $first['path'],
-                'name' => $first['name'],
-                'ext' => $first['ext'],
-                'size' => $first['size'],
-                'size_kb' => round($first['size'] / 1024, 1) . ' KB',
-                'count' => count($storedItems),
-            ];
-            $request->session()->put("booking_draft_docs.{$roomId}.ktp", $entry);
-
-            return response()->json(['ok' => true, 'key' => 'ktp', 'doc' => $entry]);
+        $existingEntry = $request->session()->get("booking_draft_docs.{$roomId}.{$canonicalKey}");
+        if (is_array($existingEntry) && isset($existingEntry['owner_id']) && (int) $existingEntry['owner_id'] !== $userId) {
+            abort(403, 'Only the owner of the request can change a file.');
         }
 
-        $request->validate([
-            'file' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-        ]);
+        $draftDir = "draft_documents/{$userId}/{$roomId}";
+        $wrongTypeMsg = __('errors_myspace.documents.wrong_file_type');
+        $tooLargeMsg = __('errors_myspace.documents.file_too_large');
+        $inputField = StoreBookingRequest::KEY_TO_INPUT[$canonicalKey] ?? 'file';
 
-        $file = $request->file('file');
-        $ext = strtolower($file->getClientOriginalExtension() ?: $file->guessExtension() ?: 'pdf');
-        $size = (int) $file->getSize();
-        $storedPath = $file->store($draftDir, 'local');
+        // Support single file or ktp array upload
+        $uploadedFiles = [];
+        if ($canonicalKey === 'ktp' && $request->hasFile('files') && is_array($request->file('files'))) {
+            $uploadedFiles = array_values(array_filter($request->file('files')));
+        } elseif ($request->hasFile('file')) {
+            $uploadedFiles = [$request->file('file')];
+        }
+
+        if (empty($uploadedFiles)) {
+            $reqMsg = match ($canonicalKey) {
+                'room_permission' => __('errors_myspace.documents.room_permission_required'),
+                'work_permit' => __('errors_myspace.documents.vendor_doc_required', ['document' => 'Work Permit Form']),
+                'jsa' => __('errors_myspace.documents.vendor_doc_required', ['document' => 'JSA']),
+                'ktp' => __('errors_myspace.documents.vendor_doc_required', ['document' => 'KTP per worker']),
+                'goods_in_out' => __('errors_myspace.documents.vendor_doc_required', ['document' => 'Goods In/Out Form']),
+                default => $wrongTypeMsg,
+            };
+
+            return response()->json([
+                'ok' => false,
+                'message' => $reqMsg,
+                'errors' => [
+                    'file' => [$reqMsg],
+                    $inputField => [$reqMsg],
+                ],
+            ], 422);
+        }
+
+        foreach ($uploadedFiles as $uf) {
+            $err = UploadedDocumentValidator::validate($uf, $wrongTypeMsg, $tooLargeMsg);
+            if ($err !== null) {
+                return response()->json([
+                    'ok' => false,
+                    'message' => $err,
+                    'errors' => [
+                        'file' => [$err],
+                        $inputField => [$err],
+                    ],
+                ], 422);
+            }
+        }
+
+        // Save new file(s) first, then delete the old file(s) from storage (Replace keeps one row)
+        $storedItems = [];
+        foreach ($uploadedFiles as $uf) {
+            $ext = strtolower((string) $uf->getClientOriginalExtension());
+            $size = (int) $uf->getSize();
+            $storedPath = $uf->storeAs($draftDir, bin2hex(random_bytes(16)) . '.' . $ext, 'local');
+            $storedItems[] = [
+                'path' => $storedPath,
+                'name' => $uf->getClientOriginalName(),
+                'ext' => substr($ext, 0, 10),
+                'size' => $size,
+            ];
+        }
+
+        if (is_array($existingEntry)) {
+            $this->deleteDraftFilesFromStorage($existingEntry);
+        }
+
+        $first = $storedItems[0];
+        $viewUrl = route('bookings.draft-documents.show', ['room' => $roomId, 'docKey' => $canonicalKey]);
 
         $entry = [
-            'path' => $storedPath,
-            'name' => $file->getClientOriginalName(),
-            'ext' => substr($ext, 0, 10),
-            'size' => $size,
-            'size_kb' => round($size / 1024, 1) . ' KB',
-            'count' => 1,
+            'owner_id' => $userId,
+            'path' => $first['path'],
+            'name' => $first['name'],
+            'ext' => $first['ext'],
+            'size' => $first['size'],
+            'size_kb' => UploadedDocumentValidator::formatSizeLabel((int) $first['size']),
+            'count' => count($storedItems),
+            'view_url' => $viewUrl,
         ];
 
         if ($canonicalKey === 'ktp') {
-            $entry['items'] = [[
-                'path' => $storedPath,
-                'name' => $file->getClientOriginalName(),
-                'ext' => substr($ext, 0, 10),
-                'size' => $size,
-            ]];
+            $entry['items'] = $storedItems;
         }
 
         $request->session()->put("booking_draft_docs.{$roomId}.{$canonicalKey}", $entry);
 
-        return response()->json(['ok' => true, 'key' => $canonicalKey, 'doc' => $entry]);
+        return response()->json([
+            'ok' => true,
+            'key' => $canonicalKey,
+            'doc' => $entry,
+        ]);
+    }
+
+    public function viewDraftDocument(Request $request, Room $room, string $docKey): Response
+    {
+        $userId = (int) auth()->id();
+        if ($request->filled('owner_id') && (int) $request->input('owner_id') !== $userId) {
+            abort(403, 'Only the owner of the request can access this draft file.');
+        }
+
+        $canonicalKey = StoreBookingRequest::DOC_KEY_MAP[$docKey] ?? $docKey;
+        $entry = $request->session()->get("booking_draft_docs.{$room->id}.{$canonicalKey}");
+
+        if (! is_array($entry)) {
+            abort(404, 'Draft document not found.');
+        }
+
+        if (isset($entry['owner_id']) && (int) $entry['owner_id'] !== $userId) {
+            abort(403, 'Only the owner of the request can access this draft file.');
+        }
+
+        $path = (string) ($entry['path'] ?? '');
+        if ($path === '' || ! Storage::disk('local')->exists($path)) {
+            abort(404, 'Draft document file not found.');
+        }
+
+        $ext = strtolower((string) ($entry['ext'] ?? pathinfo($path, PATHINFO_EXTENSION) ?: 'pdf'));
+        $contentType = FormTemplate::DOWNLOAD_CONTENT_TYPES[$ext] ?? 'application/octet-stream';
+        $downloadName = (string) ($entry['name'] ?? basename($path));
+
+        return Storage::disk('local')->download($path, $downloadName, ['Content-Type' => $contentType]);
+    }
+
+    public function removeDraftDocument(Request $request, Room $room, string $docKey): JsonResponse
+    {
+        $userId = (int) auth()->id();
+
+        if ($request->filled('owner_id') && (int) $request->input('owner_id') !== $userId) {
+            abort(403, 'Only the owner of the request can change a file.');
+        }
+
+        $submittedBookingId = (int) $request->input('booking_id', $request->input('request_id', 0));
+        if ($submittedBookingId > 0) {
+            $existingBooking = RoomBooking::find($submittedBookingId);
+            if ($existingBooking) {
+                if ((int) $existingBooking->user_id !== $userId) {
+                    abort(403, 'Only the owner of the request can change a file.');
+                }
+
+                return response()->json([
+                    'ok' => false,
+                    'message' => 'Documents can only be changed while the request is still a draft.',
+                ], 422);
+            }
+        }
+
+        $canonicalKey = StoreBookingRequest::DOC_KEY_MAP[$docKey] ?? $docKey;
+        $validKeys = ['room_permission', 'event_layout', 'event_rundown', 'work_permit', 'jsa', 'ktp', 'goods_in_out'];
+        if (! in_array($canonicalKey, $validKeys, true)) {
+            return response()->json(['ok' => false, 'message' => 'Invalid document key.'], 422);
+        }
+
+        $entry = $request->session()->get("booking_draft_docs.{$room->id}.{$canonicalKey}");
+        if (is_array($entry) && isset($entry['owner_id']) && (int) $entry['owner_id'] !== $userId) {
+            abort(403, 'Only the owner of the request can change a file.');
+        }
+
+        if (is_array($entry)) {
+            $this->deleteDraftFilesFromStorage($entry);
+
+            // Also delete from documents table if a draft document_id was ever associated
+            if (! empty($entry['document_id'])) {
+                Document::where('id', (int) $entry['document_id'])->delete();
+            }
+        }
+
+        $request->session()->forget("booking_draft_docs.{$room->id}.{$canonicalKey}");
+
+        return response()->json([
+            'ok' => true,
+            'key' => $canonicalKey,
+            'status' => 'missing',
+        ]);
+    }
+
+    public function replaceSubmittedDocument(Request $request, RoomBooking $booking, Document $document): Response
+    {
+        $user = auth()->user();
+        if ((int) $booking->user_id !== (int) $user->id) {
+            abort(403, 'Only the owner of the request can change a file.');
+        }
+
+        if ((int) $document->request_id !== (int) $booking->request_id) {
+            abort(404);
+        }
+
+        $msg = 'Documents can only be changed while the request is still a draft.';
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => false, 'message' => $msg], 422);
+        }
+
+        return redirect()->route('bookings.show', $booking)->with('error', $msg);
+    }
+
+    public function removeSubmittedDocument(Request $request, RoomBooking $booking, Document $document): Response
+    {
+        $user = auth()->user();
+        if ((int) $booking->user_id !== (int) $user->id) {
+            abort(403, 'Only the owner of the request can change a file.');
+        }
+
+        if ((int) $document->request_id !== (int) $booking->request_id) {
+            abort(404);
+        }
+
+        $msg = 'Documents can only be changed while the request is still a draft.';
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => false, 'message' => $msg], 422);
+        }
+
+        return redirect()->route('bookings.show', $booking)->with('error', $msg);
     }
 
     public function validateStep(
@@ -391,17 +595,42 @@ class BookingController extends Controller
                     RoomBooking::STAFF,
                 ])],
                 'event_name' => ['required', 'string', 'max:150'],
+                'event_type' => ['nullable', 'string', 'max:120'],
+                'event_type_id' => ['nullable', 'integer', 'exists:event_types,id'],
                 'activities' => ['required', 'array', 'min:1'],
                 'activities.*' => ['required'],
                 'description' => ['required', 'string'],
-                'participant_count' => ['required', 'integer', 'min:1', 'max:' . $room->capacity],
-                'event_date' => ['required', 'date'],
+                'participant_count' => ['required', 'integer', 'min:1', 'max:' . (int) $room->capacity],
+                'event_date' => ['required', 'date', 'after_or_equal:today'],
                 'start_time' => ['required', 'string'],
                 'end_time' => ['required', 'string'],
             ], [
-                'activities.required' => 'Please select at least one activity.',
-                'activities.min' => 'Please select at least one activity.',
+                'requester_type.required' => __('errors_myspace.event.requester_type_required'),
+                'requester_type.in' => __('errors_myspace.event.requester_type_required'),
+                'event_name.required' => __('errors_myspace.event.event_name_required'),
+                'event_type_id.integer' => __('errors_myspace.event.event_type_required'),
+                'event_type_id.exists' => __('errors_myspace.event.event_type_required'),
+                'activities.required' => __('errors_myspace.event.activity_required'),
+                'activities.array' => __('errors_myspace.event.activity_required'),
+                'activities.min' => __('errors_myspace.event.activity_required'),
+                'activities.*.required' => __('errors_myspace.event.activity_required'),
+                'description.required' => __('errors_myspace.event.description_required'),
+                'participant_count.required' => __('errors_myspace.event.participants_required'),
+                'participant_count.integer' => __('errors_myspace.event.participants_min'),
+                'participant_count.min' => __('errors_myspace.event.participants_min'),
+                'participant_count.max' => __('errors_myspace.event.participants_max', ['capacity' => (int) $room->capacity]),
+                'event_date.required' => __('errors_myspace.event.date_required'),
+                'event_date.date' => __('errors_myspace.event.date_required'),
+                'event_date.after_or_equal' => __('errors_myspace.event.date_past'),
+                'start_time.required' => __('errors_myspace.event.time_required'),
+                'end_time.required' => __('errors_myspace.event.time_required'),
             ]);
+
+            $v->after(function ($validator) use ($request) {
+                if (! $request->filled('event_type_id') && ! $request->filled('event_type') && $request->hasAny(['event_type_id', 'event_type'])) {
+                    $validator->errors()->add('event_type_id', __('errors_myspace.event.event_type_required'));
+                }
+            });
 
             if ($v->fails()) {
                 $errors = $v->errors()->toArray();
@@ -419,8 +648,9 @@ class BookingController extends Controller
             }
         } elseif ($step === 1) {
             $v = Validator::make($request->all(), [
-                'room_setup' => ['required', 'string', 'max:40'],
-                'setup_note' => ['nullable', 'string', 'max:255'],
+                'setup_note' => ['nullable', 'string', 'max:500'],
+            ], [
+                'setup_note.max' => __('errors_myspace.event.setup_note_max'),
             ]);
             if ($v->fails()) {
                 $errors = $v->errors()->toArray();
@@ -432,17 +662,30 @@ class BookingController extends Controller
                 $endTime = (string) $request->input('end_time', '11:00');
 
                 foreach ($request->input('equipment') as $idx => $item) {
-                    $qty = (int) ($item['quantity'] ?? 0);
-                    if ($qty > 0) {
-                        if (empty(trim((string) ($item['usage_location'] ?? '')))) {
-                            $errors["equipment.{$idx}.usage_location"][] = 'Usage location is required when borrowing equipment.';
-                        }
-                        $eqItem = EquipmentItem::find($item['id'] ?? 0);
-                        if ($eqItem) {
-                            $avail = $stockService->getAvailableStock($eqItem, $eventDate, $startTime, $endTime);
-                            if ($qty > $avail) {
-                                $errors['equipment'][] = "Insufficient stock for {$eqItem->standard_name}. Only {$avail} available.";
-                            }
+                    $rawQty = $item['quantity'] ?? null;
+                    if (! is_numeric($rawQty) || (int) $rawQty < 1 || (string) (int) $rawQty !== trim((string) $rawQty)) {
+                        $errors["equipment.{$idx}.quantity"][] = __('errors_myspace.equipment.quantity_min');
+                        continue;
+                    }
+
+                    $qty = (int) $rawQty;
+                    $locMode = trim((string) ($item['location_mode'] ?? ''));
+                    $locVal = trim((string) ($item['usage_location'] ?? ''));
+
+                    if ($locMode === 'other_campus' && $locVal === '') {
+                        $errors["equipment.{$idx}.usage_location"][] = __('errors_myspace.equipment.other_campus_area_required');
+                    } elseif ($locVal === '') {
+                        $errors["equipment.{$idx}.usage_location"][] = __('errors_myspace.equipment.location_required');
+                    }
+
+                    $eqItem = EquipmentItem::find($item['id'] ?? 0);
+                    if ($eqItem) {
+                        $avail = $stockService->getAvailableStock($eqItem, $eventDate, $startTime, $endTime);
+                        if ($qty > $avail) {
+                            $errors['equipment'][] = __('errors_myspace.equipment.quantity_max_stock', [
+                                'n' => $avail,
+                                'item' => $eqItem->standard_name,
+                            ]);
                         }
                     }
                 }
@@ -453,10 +696,21 @@ class BookingController extends Controller
                 $v = Validator::make($request->all(), [
                     'vendor_company' => ['required', 'string', 'max:150'],
                     'pic_name' => ['required', 'string', 'max:100'],
+                    'pic_phone' => ['nullable', 'string', 'regex:/^\+?[0-9][0-9\s\-()]{5,24}$/'],
                     'rules_confirmed' => ['accepted'],
                 ], [
-                    'rules_confirmed.accepted' => 'You must confirm that the vendor has agreed to UPH safety and security rules.',
+                    'vendor_company.required' => __('errors_myspace.vendor.company_required'),
+                    'pic_name.required' => __('errors_myspace.vendor.pic_name_required'),
+                    'pic_phone.regex' => __('errors_myspace.vendor.pic_phone_invalid'),
+                    'rules_confirmed.accepted' => __('errors_myspace.vendor.rules_not_confirmed'),
                 ]);
+
+                $v->after(function ($validator) use ($request) {
+                    if (array_key_exists('pic_phone', $request->all()) && trim((string) $request->input('pic_phone')) === '') {
+                        $validator->errors()->add('pic_phone', __('errors_myspace.vendor.pic_phone_invalid'));
+                    }
+                });
+
                 if ($v->fails()) {
                     $errors = $v->errors()->toArray();
                 }
@@ -476,7 +730,7 @@ class BookingController extends Controller
             };
 
             if (! $hasDoc('room_permission', 'room_permission_form')) {
-                $errors['room_permission_form'][] = 'Attach the signed form.';
+                $errors['room_permission_form'][] = __('errors_myspace.documents.room_permission_required');
             }
 
             $hasVendor = filter_var($request->input('has_vendor', false), FILTER_VALIDATE_BOOLEAN);
@@ -484,16 +738,16 @@ class BookingController extends Controller
 
             if ($hasVendor) {
                 if (! $hasDoc('work_permit', 'work_permit_doc')) {
-                    $errors['work_permit_doc'][] = 'The Work Permit document is mandatory when engaging external vendors.';
+                    $errors['work_permit_doc'][] = __('errors_myspace.documents.vendor_doc_required', ['document' => 'Work Permit Form']);
                 }
                 if (! $hasDoc('jsa', 'jsa_doc')) {
-                    $errors['jsa_doc'][] = 'The Job Safety Analysis (JSA) document is mandatory when engaging external vendors.';
+                    $errors['jsa_doc'][] = __('errors_myspace.documents.vendor_doc_required', ['document' => 'JSA']);
                 }
                 if (! $hasDoc('ktp', 'ktp_docs')) {
-                    $errors['ktp_doc'][] = 'The vendor PIC KTP document scan is mandatory.';
+                    $errors['ktp_doc'][] = __('errors_myspace.documents.vendor_doc_required', ['document' => 'KTP per worker']);
                 }
                 if ($hasGoods && ! $hasDoc('goods_in_out', 'goods_in_out_doc')) {
-                    $errors['goods_in_out_doc'][] = 'The Goods In/Out Permission document is mandatory when loading goods.';
+                    $errors['goods_in_out_doc'][] = __('errors_myspace.documents.vendor_doc_required', ['document' => 'Goods In/Out Form']);
                 }
             }
         }
@@ -618,7 +872,7 @@ class BookingController extends Controller
             $dateFormatted = $endDate ? $endDate->format('d M Y') : 'the end of semester';
 
             throw ValidationException::withMessages([
-                'event_date' => "Blacklisted until {$dateFormatted}. You cannot create new bookings.",
+                'event_date' => __('errors_myspace.event.blacklisted', ['date' => $dateFormatted]),
             ]);
         }
 
@@ -651,7 +905,7 @@ class BookingController extends Controller
                 // R20: Rooms with status UNDER_RENOVATION or CLOSED cannot be booked.
                 if (! $rulesService->isRoomBookable($room)) {
                     throw ValidationException::withMessages([
-                        'room_id' => 'The selected room is inactive or under renovation and cannot be booked.',
+                        'room_id' => __('errors_myspace.event.room_unavailable'),
                     ]);
                 }
 
@@ -664,14 +918,17 @@ class BookingController extends Controller
 
                 if ($eventDate->lt($earliestBookable)) {
                     throw ValidationException::withMessages([
-                        'event_date' => "The event date must be at least {$leadDays} days in advance. The earliest bookable date for this room is {$earliestBookable->format('d M Y')}.",
+                        'event_date' => __('errors_myspace.event.lead_time', [
+                            'days' => $leadDays,
+                            'date' => $earliestBookable->format('d M Y'),
+                        ]),
                     ]);
                 }
 
                 // R3: Maximum advance <= today + 1 month
                 if ($eventDate->gt($latestBookable)) {
                     throw ValidationException::withMessages([
-                        'event_date' => "Bookings can only be made up to 1 month in advance (latest date: {$latestBookable->format('d M Y')}).",
+                        'event_date' => __('errors_myspace.event.beyond_one_month'),
                     ]);
                 }
 
@@ -702,8 +959,8 @@ class BookingController extends Controller
                     $submittedEnd
                 )) {
                     throw ValidationException::withMessages([
-                        'start_time' => 'This time overlaps another booking.',
-                        'end_time' => 'This time overlaps another booking.',
+                        'start_time' => __('errors_myspace.event.overlap'),
+                        'end_time' => __('errors_myspace.event.overlap'),
                     ]);
                 }
 
@@ -722,7 +979,10 @@ class BookingController extends Controller
 
                             if ($qty > $available) {
                                 throw ValidationException::withMessages([
-                                    'equipment' => "Insufficient stock for {$eqItem->standard_name}. Only {$available} available.",
+                                    'equipment' => __('errors_myspace.equipment.quantity_max_stock', [
+                                        'n' => $available,
+                                        'item' => $eqItem->standard_name,
+                                    ]),
                                 ]);
                             }
                         }
@@ -741,7 +1001,7 @@ class BookingController extends Controller
                     'submitted_at' => $nowWib,
                 ]);
 
-                $booking = RoomBooking::create([
+                $bookingAttrs = [
                     'request_id' => $reqModel->id,
                     'room_id' => $room->id,
                     'event_name' => $request->input('event_name'),
@@ -752,9 +1012,15 @@ class BookingController extends Controller
                     'start_time' => $request->input('start_time'),
                     'end_time' => $request->input('end_time'),
                     'requester_type' => strtoupper((string) $request->input('requester_type')),
-                    'room_setup' => $request->input('room_setup', 'Default'),
-                    'setup_note' => $request->input('setup_note'),
-                ]);
+                    'setup_note' => $request->filled('setup_note')
+                        ? mb_substr((string) $request->input('setup_note'), 0, 255)
+                        : null,
+                ];
+                if ($request->filled('room_setup')) {
+                    $bookingAttrs['room_setup'] = mb_substr((string) $request->input('room_setup'), 0, 40);
+                }
+
+                $booking = RoomBooking::create($bookingAttrs);
 
                 $activityIds = $this->resolveActivityIds($request->input('activities', []));
                 if (! empty($activityIds)) {
@@ -810,8 +1076,8 @@ class BookingController extends Controller
                     : [];
 
                 $saveDocument = function ($file, string $documentType) use ($reqModel, $storageDir, $nowWib) {
-                    $storedPath = $file->store($storageDir, 'local');
-                    $ext = strtolower($file->getClientOriginalExtension() ?: pathinfo($storedPath, PATHINFO_EXTENSION) ?: 'pdf');
+                    $ext = strtolower((string) ($file->getClientOriginalExtension() ?: 'pdf'));
+                    $storedPath = $file->storeAs($storageDir, bin2hex(random_bytes(20)) . '.' . $ext, 'local');
 
                     Document::create([
                         'request_id' => $reqModel->id,
@@ -919,6 +1185,12 @@ class BookingController extends Controller
         }
 
         if ($request->hasSession()) {
+            $completedDrafts = $request->session()->get("booking_draft_docs.{$booking->room_id}", []);
+            if (is_array($completedDrafts)) {
+                foreach ($completedDrafts as $dEntry) {
+                    $this->deleteDraftFilesFromStorage(is_array($dEntry) ? $dEntry : null);
+                }
+            }
             $request->session()->forget("booking_draft_docs.{$booking->room_id}");
         }
 

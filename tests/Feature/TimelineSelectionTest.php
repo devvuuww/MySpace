@@ -385,7 +385,7 @@ class TimelineSelectionTest extends TestCase
 
         $response = $this->actingAs($attacker)->post(route('bookings.store'), $bypassPayload);
         $response->assertSessionHasErrors('start_time');
-        $this->assertSame('This time overlaps another booking.', session('errors')->first('start_time'));
+        $this->assertSame('This time overlaps another booking. Choose another time.', session('errors')->first('start_time'));
         $this->assertNull(RoomBooking::where('event_name', 'Direct Post Overlapping Booking')->first());
     }
 }

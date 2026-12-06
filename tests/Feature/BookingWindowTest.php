@@ -171,7 +171,7 @@ class BookingWindowTest extends TestCase
 
         $response->assertSessionHasErrors('event_date');
         $errorMsg = session('errors')->first('event_date');
-        $this->assertStringContainsString('at least 3 days in advance', $errorMsg);
+        $this->assertStringContainsString('at least 3 days ahead', $errorMsg);
         $this->assertStringContainsString('28 Nov 2026', $errorMsg);
     }
 }

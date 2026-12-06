@@ -1,0 +1,1865 @@
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Feature\AllUploadsTest
+  ✓ a booking and banner uploads accept pdf docx xlsx jpg and png                                                0.75s  
+  ✓ b exe php and renamed exe are rejected with wrong type message                                               0.09s  
+  ✓ c five mb accepted and five point one mb rejected                                                            0.12s  
+  ✓ d replace keeps one row and deletes old file from storage                                                    0.06s  
+  ✓ e remove sets row to missing and blocks submit while required file is missing                                0.09s  
+  ✓ f replace and remove return 403 for another user and are refused after submit                                0.25s  
+  ✓ g ga template upload accepts same formats and requester download returns same content type                   0.15s  
+  ✓ h requested room setup removed and setup note preserved on review and detail pages                           0.40s  
+
+   PASS  Tests\Feature\AuditoriumLeadTimeTest
+  ✓ a b112 with lead time 5 rejects booking for 2 dec 2026 with lead time message                                0.08s  
+  ✓ b b112 accepts booking for 3 dec 2026                                                                        0.05s  
+  ✓ c classroom with lead time 3 still accepts booking for 1 dec 2026                                            0.11s  
+
+   PASS  Tests\Feature\BlacklistPeriodTest
+  ✓ a semester 17 aug 2026 to 9 jan 2027 second violation on 3 dec 2026 gives 27 apr 2027                        0.08s  
+  ✓ b first violation gives warning only and no blacklist row                                                    0.03s  
+  ✓ c later violation while blacklist is active keeps one row and later end date                                 0.04s  
+  ✓ d violation with no configured semester records no penalty and shows message                                 0.10s  
+  ✓ e blacklist blocks room booking and not banner requests                                                      0.23s  
+  ✓ f penalties page contains blacklist for one semester period and not semester end                             0.07s  
+
+   PASS  Tests\Feature\BlacklistRuleTest
+  ✓ first confirmed violation produces warning and no blacklist                                                  0.11s  
+  ✓ second confirmed violation creates blacklist with semester a period length                                   0.07s  
+  ✓ no semester at all throws exception and creates nothing                                                      0.05s  
+  ✓ blacklisted user cannot book room but can submit banner request                                              0.08s  
+
+   PASS  Tests\Feature\BookingFeatureTest
+  ✓ incomplete profile redirects to complete page                                                                0.06s  
+  ✓ lead time rejection                                                                                          0.09s  
+  ✓ successful booking submission                                                                                0.12s  
+
+   PASS  Tests\Feature\BookingSubmitTest
+  ✓ two bookings generate different sequential reference numbers                                                 0.18s  
+  ✓ has vendor boolean and description are saved in correct columns                                              0.24s  
+
+   PASS  Tests\Feature\BookingWindowTest
+  ✓ a classroom with lead time 3 has earliest 28 nov 2026                                                        0.07s  
+  ✓ b auditorium with lead time 5 has earliest 30 nov 2026                                                       0.07s  
+  ✓ c get rooms with no date shows availability on 28 nov 2026                                                   0.16s  
+  ✓ d get home with no date shows schedule for 28 nov 2026                                                       0.16s  
+  ✓ e room with lead 3 and chosen date 26 nov shows not bookable until 28 nov 2026                               0.12s  
+  ✓ f get room detail with no date selects 28 nov for classroom and disables 26 nov                              0.13s  
+  ✓ g booking for 27 nov on classroom is refused by server with lead time message                                0.06s  
+
+   PASS  Tests\Feature\BookingWizardFixTest
+  ✓ a1 validate step blocks incomplete steps and requires signed room permission form                            0.14s  
+  ✓ a2 and a5 draft documents persist across validation errors and wizard opens on error step                    0.60s  
+  ✓ a3 a4 a6 wizard js handlers and end to end sent step                                                         0.61s  
+
+   PASS  Tests\Feature\BusinessRulesTest
+  ✓ a two bookings in same month get ms yymm 0001 and 0002                                                       0.20s  
+  ✓ b d502 lead time 7 refuses 6 days and accepts 7 days                                                         0.17s  
+  ✓ c overlap blocks pending and approved and ignores rejected cancelled released                                0.06s  
+  ✓ d equipment stock overlapping and non overlapping windows                                                    0.04s  
+  ✓ e setup conflict blocks approval until agreed or setups match                                                0.06s  
+  ✓ f penalty cumulative warning then blacklist then single row extension                                        0.10s  
+  ✓ g no semester throws exception and leaves booking unchanged                                                  0.14s  
+  ✓ h blacklisted user cannot book room but can submit banner                                                    0.10s  
+  ✓ i event day cancel without confirm changes nothing and h1 cancel creates no violation                        0.15s  
+  ✓ j checkin window and owner rules                                                                             0.16s  
+  ✓ k no show flag and ga verification empty vs in use                                                           0.12s  
+  ✓ l daily recap skipped on saturday holiday and when nothing pending                                           0.05s  
+  ✓ m urgency boundaries for classroom and auditorium                                                            0.03s  
+  ✓ n requester cannot open another requesters booking document or banner                                        0.06s  
+
+   PASS  Tests\Feature\CalendarNavigationTest
+  ✓ a classroom december 2026 calendar statuses                                                                  0.05s  
+  ✓ b classroom november 2026 lead time statuses                                                                 0.09s  
+  ✓ c january 2027 every day is closed window                                                                    0.05s  
+  ✓ d auditorium lead time statuses                                                                              0.18s  
+  ✓ e invalid month returns 422                                                                                  0.07s  
+  ✓ f rooms day for closed date returns reason and no bookable slots                                             0.06s  
+  ✓ g guest gets redirected to login                                                                             0.03s  
+  ✓ h refresh on month 2027 01 opens january in closed window state                                              0.12s  
+
+   PASS  Tests\Feature\CustomTimeBookingTest
+  ✓ a 10 00 to 12 00 is accepted for room open 07 00 to 21 00 with no bookings                                   0.08s  
+  ✓ b 10 00 to 10 30 is accepted                                                                                 0.10s  
+  ✓ c 10 00 to 10 15 is rejected as not on a 30 minute mark                                                      0.06s  
+  ✓ d end before start is rejected                                                                               0.16s  
+  ✓ e 20 30 to 22 30 is rejected for room closing at 22 00                                                       0.11s  
+  ✓ f d503 max 2 hours rejects 09 00 to 12 00                                                                    0.08s  
+  ✓ g existing approved 09 00 to 11 00 blocks 10 00 to 12 00 and does not name requester                         0.18s  
+  ✓ h same existing booking 09 00 to 11 00 does not block 11 00 to 12 00                                         0.12s  
+  ✓ i pending booking blocks its cells and rejected booking does not block                                       0.08s  
+  ✓ j equipment 12 mic total 8 booked 09 to 11 rejects 8 at 10 to 12 and accepts 8 at 11 to 13                   0.18s  
+  ✓ k room with empty operating hours falls back to 07 00 to 17 00 and logs warning                              0.08s  
+  ✓ l home with from 10 00 and to 12 00 shows bar and free hours value                                           0.15s  
+  ✓ m setup conflict rules still work for two non overlapping bookings on same day                               0.14s  
+  ✓ n step6 and step11 handoff to booking form and redirect on invalid times                                     0.67s  
+
+   PASS  Tests\Feature\DecisionHistorySearchTest
+  ✓ a q matches reference no exactly and returns only that requests rows                                         0.12s  
+  ✓ b q matches part of event name case insensitive                                                              0.13s  
+  ✓ c q matches banner title and banner location name                                                            0.09s  
+  ✓ d q matches changed by user name                                                                             0.07s  
+  ✓ e q matches text in status histories reason                                                                  0.08s  
+  ✓ f q percent wildcard is escaped and returns zero rows                                                        0.09s  
+  ✓ g q combined with status approved returns only rows matching both                                            0.08s  
+  ✓ h pagination with 25 matching rows keeps q on page 2                                                         0.12s  
+  ✓ i role access control on decision history search                                                             0.17s  
+  ✓ j query with no matches shows no decisions match and clear search link                                       0.11s  
+
+   PASS  Tests\Feature\DocumentUploadTest
+  ✓ a pdf docx xlsx jpg and png are accepted for any shown row and dropzone removed                              0.82s  
+  ✓ b exe php and exe renamed to pdf are rejected with wrong type message                                        0.12s  
+  ✓ c 5mb file is accepted and 5 1mb file is rejected                                                            0.09s  
+  ✓ d replace keeps one row and deletes old file from storage                                                    0.07s  
+  ✓ e remove sets row to missing and next is blocked while required row missing                                  0.05s  
+  ✓ f remove and replace return 403 for other user and are refused after submit                                  0.23s  
+  ✓ g ga template download returns same content type as uploaded file                                            0.18s  
+
+   PASS  Tests\Feature\EmailNotificationsTest
+  ✓ a valid room booking submit sends room booking received once and creates notification with dedupe key        0.10s  
+  ✓ b booking that fails overlap sends no email and creates no notification                                      0.09s  
+  ✓ c banner submit sends banner request received once                                                           0.18s  
+  ✓ d ga approve and reject email behavior                                                                       0.17s  
+  ✓ e cancel at h1 sends booking cancelled with no penalty block                                                 0.08s  
+  ✓ f cancel on dday of pending booking sends warning block then blacklist block                                 0.18s  
+  ✓ g checkin reminder sent once for approved classroom booking starting in 30 minutes and not again             0.16s  
+  ✓ h cancelled or rejected booking gets no checkin reminder                                                     0.09s  
+  ✓ i daily recap not sent on saturday holiday or when no pending requests                                       0.05s  
+  ✓ j daily recap sent once per ga user per day dedupe                                                           0.18s  
+  ✓ k if mail driver throws exception booking is still saved and notification is failed                          0.11s  
+
+   PASS  Tests\Feature\EmailServiceTest
+  ✓ all eleven email methods write to notifications                                                              0.06s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                                                                0.06s  
+
+   PASS  Tests\Feature\FiveChangesTest
+  ✓ a eligible slot chip does not appear on room detail page                                                     0.17s  
+  ✓ b setup step has no room setup field but keeps setup note                                                    0.92s  
+  ✓ c participants equal to capacity accepted and capacity plus one rejected                                     0.53s  
+  ✓ d templates formats mime size and download content type                                                      0.18s  
+  ✓ e exact messages for every message group                                                                     0.20s  
+  ✓ f overlap blacklist lead time and one month rules still reject                                               0.16s  
+
+   PASS  Tests\Feature\GaAdminFeatureTest
+  ✓ reject without reason refused                                                                                0.10s  
+  ✓ checkin success                                                                                              0.11s  
+  ✓ empty verification releases and creates violation                                                            0.06s  
+  ✓ itd admin cannot approve booking                                                                             0.05s  
+
+   PASS  Tests\Feature\GaAvailabilitySearchTest
+  ✓ a ga search with date and time range returns only free rooms and matches requester search                    0.34s  
+  ✓ b ga search with category auditorium returns only auditorium rooms                                           0.13s  
+  ✓ c ga search with capacity 50 returns only rooms with capacity 50 or more                                     0.24s  
+  ✓ d search requires search button or enter and empty form shows all rooms                                      0.26s  
+  ✓ e on ga past date shows real pending and approved blocks and is view only                                    0.07s  
+  ✓ f on requester calendar past date is still closed and not selectable                                         0.04s  
+  ✓ g requester and itd admin still get 403 on ga routes                                                         0.15s  
+
+   PASS  Tests\Feature\GaAvailabilityTest
+  ✓ a ga staff gets 200 on ga availability index and show                                                        0.26s  
+  ✓ b requester and itd admin get 403 on both ga availability routes                                             0.10s  
+  ✓ c ga page in december 2026 shows december 1 as available and is not limited by window                        0.08s  
+  ✓ d ga page shows past dates as closed past                                                                    0.11s  
+  ✓ e ga room detail page is read only without book slot or click to select                                      0.08s  
+  ✓ f requester room detail page still contains book slot and click to select                                    0.10s  
+  ✓ g pending slot on ga page links to ga review page                                                            0.12s  
+  ✓ h ga user cannot submit booking and gets 403                                                                 0.07s  
+  ✓ i ga sidebar contains availability directly after dashboard and requester sidebar does not                   0.23s  
+
+   FAIL  Tests\Feature\GaPartBFixTest
+  ✓ b1 and b3 ga back links and no uc codes in titles                                                            0.24s  
+  ✓ b2 decision history shows full read only submission for room and banner                                      0.25s  
+  ⨯ b4 ga rooms and equipment pages render real photos                                                           0.14s  
+  ✓ b5 ga templates upload all four types and requester downloads each                                           0.17s  
+  ✓ step5 all pages and error pages render unified back link style                                               1.59s  
+
+   PASS  Tests\Feature\GaPenaltiesPageTest
+  ✓ ga staff sees title with real ampersand and read only subtitle                                               0.12s  
+  ✓ requester with active blacklist shows blacklisted until and end date                                         0.10s  
+  ✓ non ga requester gets 403 on ga penalties                                                                    0.06s  
+  ✓ page is read only and has no post put or delete forms                                                        0.04s  
+
+   FAIL  Tests\Feature\GaSearchTest
+  ✓ a equipment search bunga matches name or detail and shows count line                                         0.08s  
+  ✓ b equipment search by category decoration returns only items in that category                                0.06s  
+  ✓ c equipment search percent wildcard is escaped and returns zero results                                      0.07s  
+  ✓ d rooms search b210 and auditorium category                                                                  0.07s  
+  ✓ e rooms search building b matches rooms in building b                                                        0.07s  
+  ✓ f search with no results shows empty state and clear search link                                             0.05s  
+  ✓ g pagination with 25 matching items keeps q on page 2                                                        0.10s  
+  ✓ h requester gets 403 on both pages                                                                           0.10s  
+  ✓ i deactivate on search result redirects back keeping q                                                       0.04s  
+  ⨯ j step 7 scenarios on seeded master data and print qr                                                        0.04s  
+
+   PASS  Tests\Feature\HistoryAndFiltersTest
+  ✓ a bookings default shows only upcoming and when past shows only past                                         0.20s  
+  ✓ b bookings pagination with 11 items gives 2 pages and keeps when and status                                  0.11s  
+  ✓ c ga decision history role access control and english headers                                                0.06s  
+  ✓ d ga decision history filtered by status approved shows only approved to status                              0.10s  
+  ✓ e ga decision history by column shows system when changed by is null                                         0.09s  
+  ✓ f ga dashboard does not contain bld prefix and shows view for approved                                       0.11s  
+
+   PASS  Tests\Feature\ItdAdminScopeTest
+  ✓ a removed domain route returns 404                                                                           0.07s  
+  ✓ b removed flows route returns 404                                                                            0.05s  
+  ✓ c itd admin gets 403 on rooms and room show                                                                  0.06s  
+  ✓ d requester and ga staff still get 200 on rooms                                                              0.34s  
+  ✓ e itd sidebar contains only users and semesters                                                              0.12s  
+  ✓ f itd admin gets 403 on ga booking decision route                                                            0.04s  
+  ✓ g verified google account with non uph domain can sign in                                                    0.04s  
+
+   PASS  Tests\Feature\ItdSelfProtectionTest
+  ✓ a two active itd admins admin a changing own role is refused                                                 0.03s  
+  ✓ b two active itd admins admin a deactivating self is refused                                                 0.06s  
+  ✓ c two active itd admins admin a deleting self is refused                                                     0.03s  
+  ✓ d two active itd admins admin a changing admin b role is allowed                                             0.07s  
+  ✓ e one active itd admin own account changes are still refused                                                 0.03s  
+  ✓ f ga staff and requester get 403 and nothing changes                                                         0.08s  
+  ✓ g error messages match step 2 and own row ui matches step 3                                                  0.10s  
+
+   PASS  Tests\Feature\NoLiteralEntitiesTest
+  ✓ every 200 get route for requester ga and itd has no literal entities                                         2.12s  
+
+   PASS  Tests\Feature\OnlyBookableFilterTest
+  ✓ a without bookable home lists b112 with not bookable until 03 dec 2026                                       0.17s  
+  ✓ b with bookable on 1 dec 2026 b112 is not listed and classrooms are listed                                   0.10s  
+  ✓ c with bookable on 3 dec 2026 b112 is listed                                                                 0.08s  
+  ✓ d room with status under renovation is not listed with bookable 1                                            0.22s  
+  ✓ e room whose only free time is shorter than 30 minutes is not listed with bookable 1                         0.10s  
+  ✓ f count shown matches number of rows listed                                                                  0.12s  
+  ✓ g rooms list applies same rule as home for same date                                                         0.48s  
+  ✓ h toggle keeps other filters date category capacity when switched on                                         0.11s  
+
+   PASS  Tests\Feature\SafeImageTest
+  ✓ a room with existing photo file renders img tag                                                              0.06s  
+  ✓ b room with missing photo file renders image not found and no img for that room                              0.04s  
+  ✓ c room with photo null renders image not found                                                               0.03s  
+  ✓ d step 5 temporary rename shows image not found and restores cleanly                                         0.04s  
+
+   FAIL  Tests\Feature\SchemaMappingTest
+  ⨯ master data counts                                                                                           0.07s  
+  ✓ seeded room booking request has room booking type                                                            0.06s  
+  ✓ banner type 1 returns exactly 1 location                                                                     0.06s  
+  ✓ owner account has fair faculty                                                                               0.06s  
+
+   PASS  Tests\Feature\SendSampleEmailsTest
+  ✓ a command does not send to itd admin or demo or placeholder emails                                           0.12s  
+  ✓ b each requester type is sent to requester accounts only                                                     0.11s  
+  ✓ c daily recap is sent to ga staff accounts only                                                              0.09s  
+  ✓ d no row is added to notifications table                                                                     0.11s  
+
+   PASS  Tests\Feature\SetupConflictTest
+  ✓ a different proposals on same room and date show warning chip on both review pages                           0.16s  
+  ✓ b same setup on both shows no warning chip                                                                   0.20s  
+  ✓ c other booking without proposal shows empty message                                                         0.12s  
+  ✓ d rejected or cancelled other booking is not shown                                                           0.13s  
+  ✓ e different room or different date is not shown                                                              0.13s  
+  ✓ f requester and itd admin get 403 on ga review page                                                          0.17s  
+  ✓ g approve still requires requester agreed answer when proposal is pending                                    0.15s  
+
+   PASS  Tests\Feature\SignInTest
+  ✓ a unverified google email is denied with no session and no user created                                      0.04s  
+  ✓ b unknown verified email creates requester with incomplete profile and redirects to profile complete         0.09s  
+  ✓ c known email with role ga staff logs in as ga staff and reaches ga dashboard                                0.09s  
+  ✓ d requester opening ga dashboard or admin users gets 403                                                     0.08s  
+  ✓ e ga staff opening admin users gets 403                                                                      0.06s  
+  ✓ f request with role parameter does not change the role                                                       0.10s  
+  ✓ g incomplete profile redirects bookings to profile complete                                                  0.05s  
+  ✓ h only itd admin can change roles and last itd admin cannot be demoted                                       0.14s  
+  ✓ i step 9 end to end google and role promotion flow                                                           0.12s  
+
+   PASS  Tests\Feature\TimelineSelectionTest
+  ✓ a on first load with no query string no start or end is selected and book slot is disabled                   0.12s  
+  ✓ b start select has no enabled option inside approved 09 00 to 11 00 block                                    0.14s  
+  ✓ c for start 11 00 end select has no option after next pending block start                                    0.11s  
+  ✓ d 30 minutes is accepted and 15 minutes is rejected as not on 30 minute mark                                 0.12s  
+  ✓ e d503 rejects 09 00 to 12 00 and accepts 09 00 to 11 00                                                     0.12s  
+  ✓ f timeline shows closed outside operating hours                                                              0.12s  
+  ✓ g server still rejects overlapping submission when ui is bypassed                                            0.12s  
+
+   FAIL  Tests\Feature\UiMasterDataTest
+  ✓ rooms page lists 26 rooms                                                                                    0.18s  
+  ✓ equipment picker returns 101 items with photos                                                               0.45s  
+  ✓ event type dropdown has 21 options                                                                           0.46s  
+  ✓ faculty dropdown has 31 options                                                                              0.40s  
+  ✓ giant banner location dropdown returns only building b                                                       0.07s  
+  ✓ d502 shows auditorium section and hp401 does not                                                             0.67s  
+  ✓ b352 shows under renovation and cannot be booked                                                             0.20s  
+  ⨯ room details setup response banner detail and real photo files exist                                         0.20s  
+
+   PASS  Tests\Feature\UserManagementTest
+  ✓ a itd deactivates requester and is active becomes zero                                                       0.04s  
+  ✓ b deactivated user signing in via google callback is rejected with message                                   0.04s  
+  ✓ c deactivated user with active session is logged out on next request                                         0.13s  
+  ✓ d itd cannot deactivate their own account                                                                    0.04s  
+  ✓ e itd cannot deactivate last active itd admin                                                                0.07s  
+  ✓ f reactivate restores sign in                                                                                0.07s  
+  ✓ g delete succeeds for user with no activity                                                                  0.07s  
+  ✓ h delete is refused for user with activity and row stays                                                     0.09s  
+  ✓ i ga staff and requester get 403 on all admin user routes                                                    0.13s  
+  ✓ j admin users page shows active users before deactivated users                                               0.05s  
+  ✓ k deactivated user appears only under deactivated users without role dropdown                                0.05s  
+  ✓ l role change via assign role still works for active users                                                   0.05s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\GaPartBFixTest > b4 ga rooms and equipment pages render real photos                            
+  Expected: <!DOCTYPE html>\n
+<html lang="en">\n
+<head>\n
+    <meta charset="UTF-8">\n
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n
+    <title>Manage Equipment — MySpace UPH</title>\n
+    <link rel="icon" href="https://cir-chester-shoulder-painted.trycloudflare.com/favicon.ico" sizes="any">\n
+    <link rel="icon" type="image/png" sizes="32x32" href="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/favicon-32x32.png">\n
+    <link rel="apple-touch-icon" href="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/apple-touch-icon.png">\n
+    <link rel="preconnect" href="https://fonts.googleapis.com">\n
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n
+            <link rel="preload" as="style" href="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CmjAChrC.css" /><link rel="modulepreload" as="script" href="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CQvaNtDZ.js" /><link rel="stylesheet" href="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CmjAChrC.css" /><script type="module" src="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CQvaNtDZ.js"></script>        <link rel="stylesheet" href="https://cir-chester-shoulder-painted.trycloudflare.com/css/myspace.css">\n
+    <script>\n
+        (function () {\n
+            function disableAutocomplete(root) {\n
+                if (!root || !root.querySelectorAll) return;\n
+                if (root.matches && root.matches('form, input, textarea, select') && !root.hasAttribute('autocomplete')) {\n
+                    root.setAttribute('autocomplete', 'off');\n
+                }\n
+                root.querySelectorAll('form, input, textarea, select').forEach(function (el) {\n
+                    if (!el.hasAttribute('autocomplete')) {\n
+                        el.setAttribute('autocomplete', 'off');\n
+                    }\n
+                });\n
+            }\n
+            document.addEventListener('DOMContentLoaded', function () {\n
+                disableAutocomplete(document);\n
+                if (document.body && typeof MutationObserver !== 'undefined') {\n
+                    var observer = new MutationObserver(function (mutations) {\n
+                        mutations.forEach(function (m) {\n
+                            m.addedNodes.forEach(function (node) {\n
+                                if (node.nodeType === 1) {\n
+                                    disableAutocomplete(node);\n
+                                }\n
+                            });\n
+                        });\n
+                    });\n
+                    observer.observe(document.body, { childList: true, subtree: true });\n
+                }\n
+            });\n
+        })();\n
+    </script>\n
+    </head>\n
+<body class="bg-[#F6F7FB] text-[#1F0B3D] antialiased min-h-screen flex flex-col md:flex-row">\n
+    \n
+    <div class="md:hidden bg-[#1F0B3D] text-white px-4 h-14 flex items-center justify-between sticky top-0 z-30">\n
+    <a href="https://cir-chester-shoulder-painted.trycloudflare.com" class="inline-flex flex-col justify-center leading-none">\n
+        <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/myspace-logo-transparent.png" alt="MySpace" class="h-7 w-auto">\n
+        <span class="block text-[9px] font-bold tracking-widest uppercase text-purple-300 mt-0.5">\n
+             GA STAFF PORTAL\n
+                    </span>\n
+    </a>\n
+    <button type="button" onclick="openSidebar()" class="p-2 rounded-lg text-white hover:bg-white/10 focus:outline-none" aria-label="Toggle navigation menu">\n
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">\n
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>\n
+        </svg>\n
+    </button>\n
+</div>\n
+\n
+\n
+<div id="msSidebarOverlay" onclick="closeSidebar()" class="hidden md:hidden fixed inset-0 bg-black/50 z-40"></div>\n
+\n
+\n
+<aside id="msSidebar" class="fixed inset-y-0 left-0 z-50 w-[248px] bg-[#1F0B3D] text-white flex flex-col justify-between transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-in-out">\n
+    <div>\n
+        \n
+        <div class="px-5 pt-6 pb-5 border-b border-white/10 flex items-center justify-between">\n
+            <a href="https://cir-chester-shoulder-painted.trycloudflare.com" class="inline-flex flex-col items-start group min-w-0">\n
+                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/myspace-logo-transparent.png" alt="MySpace" class="h-9 w-auto">\n
+                <div class="text-[10px] font-bold tracking-widest uppercase text-purple-300 mt-1.5">\n
+                     GA STAFF PORTAL\n
+                                    </div>\n
+            </a>\n
+            <button type="button" onclick="closeSidebar()" class="md:hidden p-1.5 rounded-lg text-purple-200 hover:text-white" aria-label="Close navigation menu">\n
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>\n
+            </button>\n
+        </div>\n
+\n
+        \n
+        <nav class="px-3 py-4 space-y-1" aria-label="Main Navigation">\n
+                            <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/dashboard" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">\n
+                    <span>Dashboard</span>\n
+                                            <span class="px-2 py-0.5 text-[11px] rounded-full bg-[#FF6B1A] text-white font-bold">7</span>\n
+                                    </a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/availability" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Availability</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/verification" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">\n
+                    <span>Verify Classrooms</span>\n
+                                            <span class="px-2 py-0.5 text-[11px] rounded-full bg-red-500 text-white font-bold">1</span>\n
+                                    </a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/rooms" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Rooms</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#3B1878] text-white border-l-4 border-[#FF6B1A] pl-2.5 font-bold">Equipment</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/templates" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Templates</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/penalties" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Penalties</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/decision-history" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Decision History</a>\n
+\n
+                    </nav>\n
+    </div>\n
+\n
+    \n
+    <div class="p-4 border-t border-white/10">\n
+        <div class="mb-3">\n
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 text-purple-200">\n
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>\n
+                WIB (UTC+7)\n
+            </span>\n
+        </div>\n
+        <div class="flex items-center justify-between gap-2.5">\n
+            <a href="https://cir-chester-shoulder-painted.trycloudflare.com/profile" class="flex items-center gap-2.5 min-w-0 flex-1 group">\n
+                <div class="w-9 h-9 rounded-full bg-[#5B2BD6] text-white font-bold text-xs flex items-center justify-center shrink-0 ring-2 ring-purple-400/30">\n
+                    D-\n
+                </div>\n
+                <div class="min-w-0">\n
+                    <div class="text-xs font-bold text-white truncate group-hover:underline">Dep - GA</div>\n
+                    <div class="text-[11px] text-purple-300 truncate">\n
+                         GA Staff\n
+                                            </div>\n
+                </div>\n
+            </a>\n
+                            <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/logout" method="POST" class="shrink-0">\n
+                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                    <button type="submit" class="p-2 rounded-lg text-purple-300 hover:text-white hover:bg-white/10 transition-colors" title="Sign out" aria-label="Sign out">\n
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">\n
+                            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>\n
+                        </svg>\n
+                    </button>\n
+                </form>\n
+                    </div>\n
+    </div>\n
+</aside>\n
+\n
+\n
+    \n
+    <div class="flex-1 flex flex-col min-w-0 md:ml-[248px]">\n
+        \n
+        <header class="bg-white border-b border-[#E6E8F0] px-4 sm:px-8 h-16 flex items-center justify-between gap-4 sticky top-0 z-20">\n
+            <div class="flex items-center gap-3 min-w-0">\n
+                <span class="text-lg sm:text-xl font-extrabold text-[#1F0B3D] truncate">\n
+                                            Manage Equipment                                    </span>\n
+                            </div>\n
+\n
+            <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">\n
+                                                        <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-700 border border-gray-200">\n
+                        AY 2026/2027\n
+                    </span>\n
+                    <span class="inline-flex items-center px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold bg-[#FFF3EC] text-[#FF6B1A] border border-[#FFD8B8]">\n
+                        WIB Zone (UTC+7)\n
+                    </span>\n
+                    <a href="https://cir-chester-shoulder-painted.trycloudflare.com/profile" class="flex items-center gap-2.5 pl-1 hover:opacity-90 transition-opacity" title="Edit Profile">\n
+                        <div class="hidden lg:block text-right leading-tight">\n
+                            <div class="text-xs font-bold text-[#1F0B3D]">Dep - GA</div>\n
+                            <div class="text-[11px] text-[#6B7280]">GA Staff</div>\n
+                        </div>\n
+                        <div class="w-8 h-8 rounded-full bg-[#5B2BD6] text-white text-xs font-bold flex items-center justify-center shrink-0">\n
+                            D-\n
+                        </div>\n
+                    </a>\n
+                                            </div>\n
+        </header>\n
+\n
+        \n
+        <main class="flex-1 w-full max-w-[1120px] mx-auto px-4 sm:px-8 py-6 sm:py-8">\n
+                        <div style="max-width: 1000px; margin: 0 auto;">\n
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">\n
+        <div>\n
+            <h1 style="font-size: 26px; font-weight: 800; color: #1e293b;">Equipment Master Data</h1>\n
+            <p style="color: #64748b; font-size: 14px;">Manage borrowable audiovisual, electrical, and furniture equipment inventory.</p>\n
+        </div>\n
+        <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/create" class="btn btn-primary">\n
+            + Add Equipment Item\n
+        </a>\n
+    </div>\n
+\n
+    \n
+    <div class="card" style="padding: 16px 20px; margin-bottom: 14px;">\n
+        <form autocomplete="off" method="GET" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment" id="gaEquipmentSearchForm" class="flex flex-col sm:flex-row items-center gap-3">\n
+            <div class="relative flex-1 min-w-0 w-full">\n
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">\n
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>\n
+                </svg>\n
+                <input autocomplete="off"\n
+                       type="text"\n
+                       id="gaEquipmentSearchInput"\n
+                       name="q"\n
+                       value=""\n
+                       maxlength="100"\n
+                       placeholder="Search equipment by name, detail, or category..."\n
+                       class="w-full h-11 pl-10 pr-10 rounded-xl border border-[#E6E8F0] bg-white text-sm font-medium text-[#1F0B3D] focus:border-[#5B2BD6] focus:ring-2 focus:ring-[#5B2BD6]/20 focus:outline-none">\n
+                            </div>\n
+            <button type="submit" class="btn btn-primary h-11 px-5 flex-shrink-0 shrink-0 whitespace-nowrap justify-center w-full sm:w-auto">Search</button>\n
+        </form>\n
+    </div>\n
+\n
+    \n
+    <p style="color: #64748b; font-size: 14px; margin-bottom: 12px;">\n
+                    102 equipment items\n
+            </p>\n
+\n
+    <div class="card" style="overflow-x: auto; max-width: 100%;">\n
+        <table class="table" style="min-width: 720px;">\n
+            <thead>\n
+                <tr>\n
+                    <th>Item Standard Name</th>\n
+                    <th>Category</th>\n
+                    <th>Total Inventory Stock</th>\n
+                    <th>Active Status</th>\n
+                    <th class="whitespace-nowrap" style="text-align: right; min-width: 175px;">Action</th>\n
+                </tr>\n
+            </thead>\n
+            <tbody>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/036-besek-bambu-anyaman.jpg" alt="Besek Bambu Anyaman" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Besek Bambu Anyaman</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Decoration</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">50 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/36/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/36/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Besek Bambu Anyaman will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/094-bunga-bulat.jpg" alt="Bunga Bulat" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Bunga Bulat</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Decoration</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">30 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/94/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/94/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Bunga Bulat will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/095-bunga-panjang-40cm.jpg" alt="Bunga Panjang 40cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Bunga Panjang 40cm</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Decoration</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">30 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/95/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/95/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Bunga Panjang 40cm will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/096-bunga-panjang-60cm.jpg" alt="Bunga Panjang 60cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Bunga Panjang 60cm</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Decoration</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">30 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/96/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/96/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Bunga Panjang 60cm will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/055-center-piece-batik-177x30cm.jpg" alt="Center Piece Batik 177x30cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Center Piece Batik 177x30cm</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Decoration</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">10 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/55/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/55/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Center Piece Batik 177x30cm will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/010-mini-garden.jpg" alt="Mini Garden" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Mini Garden</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Decoration</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">3 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/10/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/10/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Mini Garden will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/046-stand-flower-hitam-120cm.jpg" alt="Stand Flower Hitam 120cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Stand Flower Hitam 120cm</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Decoration</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">10 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/46/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/46/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Stand Flower Hitam 120cm will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <div role="img"\n
+         aria-label="Test Equipment - HDMI Cable"\n
+         class="flex items-center justify-center text-center text-xs font-medium text-gray-400 bg-gray-50 border border-dashed border-gray-300 select-none w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50 text-[9px] leading-tight p-0.5">\n
+        Image not found\n
+    </div>\n
+                                <div>\n
+                                    <strong>Test Equipment - HDMI Cable</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Electronics</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">3 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-cancelled">Inactive</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/894/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/894/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-secondary whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Activate equipment?"\n
+                                            data-confirm-message="Test Equipment - HDMI Cable will become available for new equipment requests."\n
+                                            data-confirm-label="Activate"\n
+                                            data-confirm-variant="default">\n
+                                        Activate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/013-dispenser.jpg" alt="Dispenser" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Dispenser</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Electronics &amp; Multimedia</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">6 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/13/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/13/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Dispenser will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/005-heater-20-l.jpg" alt="Heater 20 L" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Heater 20 L</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Electronics &amp; Multimedia</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">6 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/5/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/5/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Heater 20 L will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/017-kabel-extension-akreditasi-putih.jpg" alt="Kabel Extension Akreditasi Putih" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Kabel Extension Akreditasi Putih</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Electronics &amp; Multimedia</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">30 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/17/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/17/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Kabel Extension Akreditasi Putih will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/016-kabel-extension-hitam-kotak.jpg" alt="Kabel Extension Hitam Kotak" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Kabel Extension Hitam Kotak</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Electronics &amp; Multimedia</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">30 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/16/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/16/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Kabel Extension Hitam Kotak will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/100-mic.jpg" alt="Mic" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Mic</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Electronics &amp; Multimedia</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">8 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/100/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/100/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Mic will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/008-cermin-160x60.jpg" alt="Cermin 160x60" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Cermin 160x60</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Furniture</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">6 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/8/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/8/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Cermin 160x60 will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/018-karpet-abu-abu.jpg" alt="Karpet Abu-Abu" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Karpet Abu-Abu</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Furniture</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">10 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/18/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/18/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Karpet Abu-Abu will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/045-karpet-hijau.jpg" alt="Karpet Hijau" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Karpet Hijau</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Furniture</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">10 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/45/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/45/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Karpet Hijau will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/003-kursi-futura.jpg" alt="Kursi Futura" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Kursi Futura</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Furniture</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">300 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/3/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/3/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Kursi Futura will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/004-kursi-sebel.jpg" alt="Kursi Sebel" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Kursi Sebel</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Furniture</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">300 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/4/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/4/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Kursi Sebel will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/012-kursi-tiffany-putih.jpg" alt="Kursi Tiffany Putih" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Kursi Tiffany Putih</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Furniture</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">300 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/12/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/12/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Kursi Tiffany Putih will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/044-level-panggung-merah-120x80cm.jpg" alt="Level Panggung Merah 120x80cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Level Panggung Merah 120x80cm</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Furniture</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">12 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/44/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/44/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="jW2dPZ8awtpg0bckKVKTRPrSdlLWh5iPCaSIwMZ7" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Level Panggung Merah 120x80cm will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                            </tbody>\n
+        </table>\n
+\n
+                    <div style="padding: 16px 20px; border-top: 1px solid #e2e8f0;">\n
+                <nav role="navigation" aria-label="Pagination Navigation">\n
+\n
+        <div class="flex gap-2 items-center justify-between sm:hidden">\n
+\n
+                            <span class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 cursor-not-allowed leading-5 rounded-md dark:text-gray-300 dark:bg-gray-700 dark:border-gray-600">\n
+                    &laquo; Previous\n
+                </span>\n
+            \n
+                            <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=2" rel="next" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-800 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-800 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-200 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 dark:hover:text-gray-200">\n
+                    Next &raquo;\n
+                </a>\n
+            \n
+        </div>\n
+\n
+        <div class="hidden sm:flex-1 sm:flex sm:gap-2 sm:items-center sm:justify-between">\n
+\n
+            <div>\n
+                <p class="text-sm text-gray-700 leading-5 dark:text-gray-600">\n
+                    Showing\n
+                                            <span class="font-medium">1</span>\n
+                        to\n
+                        <span class="font-medium">20</span>\n
+                                        of\n
+                    <span class="font-medium">102</span>\n
+                    results\n
+                </p>\n
+            </div>\n
+\n
+            <div>\n
+                <span class="inline-flex rtl:flex-row-reverse shadow-sm rounded-md">\n
+\n
+                    \n
+                                            <span aria-disabled="true" aria-label="&amp;laquo; Previous">\n
+                            <span class="inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-not-allowed rounded-l-md leading-5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-400" aria-hidden="true">\n
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">\n
+                                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />\n
+                                </svg>\n
+                            </span>\n
+                        </span>\n
+                    \n
+                    \n
+                                            \n
+                        \n
+                        \n
+                                                                                                                        <span aria-current="page">\n
+                                        <span class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-gray-200 border border-gray-300 cursor-default leading-5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">1</span>\n
+                                    </span>\n
+                                                                                                                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=2" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 2">\n
+                                        2\n
+                                    </a>\n
+                                                                                                                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=3" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 3">\n
+                                        3\n
+                                    </a>\n
+                                                                                                                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=4" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 4">\n
+                                        4\n
+                                    </a>\n
+                                                                                                                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=5" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 5">\n
+                                        5\n
+                                    </a>\n
+                                                                                                                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=6" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 6">\n
+                                        6\n
+                                    </a>\n
+                                                                                                        \n
+                    \n
+                                            <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=2" rel="next" class="inline-flex items-center px-2 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md leading-5 hover:text-gray-400 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-gray-300" aria-label="Next &amp;raquo;">\n
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">\n
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />\n
+                            </svg>\n
+                        </a>\n
+                                    </span>\n
+            </div>\n
+        </div>\n
+    </nav>\n
+\n
+            </div>\n
+            </div>\n
+</div>\n
+        </main>\n
+    </div>\n
+\n
+    <script>\n
+        function openSidebar() {\n
+            var sb = document.getElementById('msSidebar');\n
+            var ov = document.getElementById('msSidebarOverlay');\n
+            if (sb) sb.classList.remove('-translate-x-full');\n
+            if (ov) ov.classList.remove('hidden');\n
+        }\n
+        function closeSidebar() {\n
+            var sb = document.getElementById('msSidebar');\n
+            var ov = document.getElementById('msSidebarOverlay');\n
+            if (sb) sb.classList.add('-translate-x-full');\n
+            if (ov) ov.classList.add('hidden');\n
+        }\n
+    </script>\n
+    <div id="msConfirmModalOverlay"\n
+     class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#1F0B3D]/45 backdrop-blur-sm transition-opacity duration-150 ease-out opacity-0"\n
+     aria-hidden="true">\n
+    <div id="msConfirmModalCard"\n
+         role="dialog"\n
+         aria-modal="true"\n
+         aria-labelledby="msConfirmModalTitle"\n
+         aria-describedby="msConfirmModalMessage"\n
+         class="w-[calc(100%-24px)] max-w-[420px] bg-white rounded-[16px] border border-[#E6E8F0] shadow-xl p-[24px] transform transition-all duration-150 ease-out scale-[0.96] opacity-0">\n
+\n
+        \n
+        <div id="msConfirmModalIconWrap"\n
+             class="w-[48px] h-[48px] rounded-full bg-[#FEE2E2] text-[#DC2626] flex items-center justify-center mb-4">\n
+            \n
+            <svg id="msConfirmIconDanger" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n
+                <polyline points="3 6 5 6 21 6"/>\n
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>\n
+                <path d="M10 11v6"/>\n
+                <path d="M14 11v6"/>\n
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>\n
+            </svg>\n
+            \n
+            <svg id="msConfirmIconDefault" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n
+                <circle cx="12" cy="12" r="10"/>\n
+                <path d="M12 16v-4"/>\n
+                <path d="M12 8h.01"/>\n
+            </svg>\n
+        </div>\n
+\n
+        \n
+        <h2 id="msConfirmModalTitle" class="text-[18px] font-bold text-[#1F0B3D] leading-snug">\n
+            Confirm action?\n
+        </h2>\n
+\n
+        \n
+        <p id="msConfirmModalMessage" class="text-[14px] text-[#6B7280] leading-[1.5] mt-2">\n
+            Are you sure you want to proceed with this action?\n
+        </p>\n
+\n
+        \n
+        <div class="flex items-center justify-end gap-[12px] mt-6">\n
+            <button type="button"\n
+                    id="msConfirmModalCancelBtn"\n
+                    class="rounded-[10px] border border-[#D1D5DB] bg-white hover:bg-gray-50 text-[#1F0B3D] text-sm font-medium px-[18px] py-[10px] transition-colors cursor-pointer">\n
+                Cancel\n
+            </button>\n
+            <button type="button"\n
+                    id="msConfirmModalConfirmBtn"\n
+                    class="rounded-[10px] bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold px-[18px] py-[10px] transition-colors cursor-pointer">\n
+                Confirm\n
+            </button>\n
+        </div>\n
+    </div>\n
+</div>\n
+    </body>\n
+</html>\n
+
+
+  Not to contain: Image not found
+
+  at tests\Feature\GaPartBFixTest.php:283
+    279▕ 
+    280▕         $eqRes = $this->actingAs($this->gaStaff)->get(route('ga.equipment.index'));
+    281▕         $eqRes->assertStatus(200);
+    282▕         $eqRes->assertSee('assets/img/equipment/', false);
+  ➜ 283▕         $eqRes->assertDontSee('Image not found');
+    284▕     }
+    285▕ 
+    286▕     /**
+    287▕      * B5: /ga/templates allows uploading all four official template types, and requester downloads the latest file for each.
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\GaSearchTest > j step 7 scenarios on seeded master data and print qr                           
+  Expected: <!DOCTYPE html>\n
+<html lang="en">\n
+<head>\n
+    <meta charset="UTF-8">\n
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n
+    <title>Manage Equipment — MySpace UPH</title>\n
+    <link rel="icon" href="https://cir-chester-shoulder-painted.trycloudflare.com/favicon.ico" sizes="any">\n
+    <link rel="icon" type="image/png" sizes="32x32" href="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/favicon-32x32.png">\n
+    <link rel="apple-touch-icon" href="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/apple-touch-icon.png">\n
+    <link rel="preconnect" href="https://fonts.googleapis.com">\n
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n
+            <link rel="preload" as="style" href="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CmjAChrC.css" /><link rel="modulepreload" as="script" href="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CQvaNtDZ.js" /><link rel="stylesheet" href="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CmjAChrC.css" /><script type="module" src="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CQvaNtDZ.js"></script>        <link rel="stylesheet" href="https://cir-chester-shoulder-painted.trycloudflare.com/css/myspace.css">\n
+    <script>\n
+        (function () {\n
+            function disableAutocomplete(root) {\n
+                if (!root || !root.querySelectorAll) return;\n
+                if (root.matches && root.matches('form, input, textarea, select') && !root.hasAttribute('autocomplete')) {\n
+                    root.setAttribute('autocomplete', 'off');\n
+                }\n
+                root.querySelectorAll('form, input, textarea, select').forEach(function (el) {\n
+                    if (!el.hasAttribute('autocomplete')) {\n
+                        el.setAttribute('autocomplete', 'off');\n
+                    }\n
+                });\n
+            }\n
+            document.addEventListener('DOMContentLoaded', function () {\n
+                disableAutocomplete(document);\n
+                if (document.body && typeof MutationObserver !== 'undefined') {\n
+                    var observer = new MutationObserver(function (mutations) {\n
+                        mutations.forEach(function (m) {\n
+                            m.addedNodes.forEach(function (node) {\n
+                                if (node.nodeType === 1) {\n
+                                    disableAutocomplete(node);\n
+                                }\n
+                            });\n
+                        });\n
+                    });\n
+                    observer.observe(document.body, { childList: true, subtree: true });\n
+                }\n
+            });\n
+        })();\n
+    </script>\n
+    </head>\n
+<body class="bg-[#F6F7FB] text-[#1F0B3D] antialiased min-h-screen flex flex-col md:flex-row">\n
+    \n
+    <div class="md:hidden bg-[#1F0B3D] text-white px-4 h-14 flex items-center justify-between sticky top-0 z-30">\n
+    <a href="https://cir-chester-shoulder-painted.trycloudflare.com" class="inline-flex flex-col justify-center leading-none">\n
+        <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/myspace-logo-transparent.png" alt="MySpace" class="h-7 w-auto">\n
+        <span class="block text-[9px] font-bold tracking-widest uppercase text-purple-300 mt-0.5">\n
+             GA STAFF PORTAL\n
+                    </span>\n
+    </a>\n
+    <button type="button" onclick="openSidebar()" class="p-2 rounded-lg text-white hover:bg-white/10 focus:outline-none" aria-label="Toggle navigation menu">\n
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">\n
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>\n
+        </svg>\n
+    </button>\n
+</div>\n
+\n
+\n
+<div id="msSidebarOverlay" onclick="closeSidebar()" class="hidden md:hidden fixed inset-0 bg-black/50 z-40"></div>\n
+\n
+\n
+<aside id="msSidebar" class="fixed inset-y-0 left-0 z-50 w-[248px] bg-[#1F0B3D] text-white flex flex-col justify-between transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-in-out">\n
+    <div>\n
+        \n
+        <div class="px-5 pt-6 pb-5 border-b border-white/10 flex items-center justify-between">\n
+            <a href="https://cir-chester-shoulder-painted.trycloudflare.com" class="inline-flex flex-col items-start group min-w-0">\n
+                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/myspace-logo-transparent.png" alt="MySpace" class="h-9 w-auto">\n
+                <div class="text-[10px] font-bold tracking-widest uppercase text-purple-300 mt-1.5">\n
+                     GA STAFF PORTAL\n
+                                    </div>\n
+            </a>\n
+            <button type="button" onclick="closeSidebar()" class="md:hidden p-1.5 rounded-lg text-purple-200 hover:text-white" aria-label="Close navigation menu">\n
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>\n
+            </button>\n
+        </div>\n
+\n
+        \n
+        <nav class="px-3 py-4 space-y-1" aria-label="Main Navigation">\n
+                            <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/dashboard" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">\n
+                    <span>Dashboard</span>\n
+                                            <span class="px-2 py-0.5 text-[11px] rounded-full bg-[#FF6B1A] text-white font-bold">7</span>\n
+                                    </a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/availability" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Availability</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/verification" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">\n
+                    <span>Verify Classrooms</span>\n
+                                            <span class="px-2 py-0.5 text-[11px] rounded-full bg-red-500 text-white font-bold">1</span>\n
+                                    </a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/rooms" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Rooms</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#3B1878] text-white border-l-4 border-[#FF6B1A] pl-2.5 font-bold">Equipment</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/templates" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Templates</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/penalties" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Penalties</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/decision-history" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Decision History</a>\n
+\n
+                    </nav>\n
+    </div>\n
+\n
+    \n
+    <div class="p-4 border-t border-white/10">\n
+        <div class="mb-3">\n
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 text-purple-200">\n
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>\n
+                WIB (UTC+7)\n
+            </span>\n
+        </div>\n
+        <div class="flex items-center justify-between gap-2.5">\n
+            <a href="https://cir-chester-shoulder-painted.trycloudflare.com/profile" class="flex items-center gap-2.5 min-w-0 flex-1 group">\n
+                <div class="w-9 h-9 rounded-full bg-[#5B2BD6] text-white font-bold text-xs flex items-center justify-center shrink-0 ring-2 ring-purple-400/30">\n
+                    D-\n
+                </div>\n
+                <div class="min-w-0">\n
+                    <div class="text-xs font-bold text-white truncate group-hover:underline">Dep - GA</div>\n
+                    <div class="text-[11px] text-purple-300 truncate">\n
+                         GA Staff\n
+                                            </div>\n
+                </div>\n
+            </a>\n
+                            <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/logout" method="POST" class="shrink-0">\n
+                    <input type="hidden" name="_token" value="XvjUQatwo8gA9uCIzk5wEIUdF2sq9wuI6oKZi6xN" autocomplete="off">                    <button type="submit" class="p-2 rounded-lg text-purple-300 hover:text-white hover:bg-white/10 transition-colors" title="Sign out" aria-label="Sign out">\n
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">\n
+                            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>\n
+                        </svg>\n
+                    </button>\n
+                </form>\n
+                    </div>\n
+    </div>\n
+</aside>\n
+\n
+\n
+    \n
+    <div class="flex-1 flex flex-col min-w-0 md:ml-[248px]">\n
+        \n
+        <header class="bg-white border-b border-[#E6E8F0] px-4 sm:px-8 h-16 flex items-center justify-between gap-4 sticky top-0 z-20">\n
+            <div class="flex items-center gap-3 min-w-0">\n
+                <span class="text-lg sm:text-xl font-extrabold text-[#1F0B3D] truncate">\n
+                                            Manage Equipment                                    </span>\n
+                            </div>\n
+\n
+            <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">\n
+                                                        <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-700 border border-gray-200">\n
+                        AY 2026/2027\n
+                    </span>\n
+                    <span class="inline-flex items-center px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold bg-[#FFF3EC] text-[#FF6B1A] border border-[#FFD8B8]">\n
+                        WIB Zone (UTC+7)\n
+                    </span>\n
+                    <a href="https://cir-chester-shoulder-painted.trycloudflare.com/profile" class="flex items-center gap-2.5 pl-1 hover:opacity-90 transition-opacity" title="Edit Profile">\n
+                        <div class="hidden lg:block text-right leading-tight">\n
+                            <div class="text-xs font-bold text-[#1F0B3D]">Dep - GA</div>\n
+                            <div class="text-[11px] text-[#6B7280]">GA Staff</div>\n
+                        </div>\n
+                        <div class="w-8 h-8 rounded-full bg-[#5B2BD6] text-white text-xs font-bold flex items-center justify-center shrink-0">\n
+                            D-\n
+                        </div>\n
+                    </a>\n
+                                            </div>\n
+        </header>\n
+\n
+        \n
+        <main class="flex-1 w-full max-w-[1120px] mx-auto px-4 sm:px-8 py-6 sm:py-8">\n
+                        <div style="max-width: 1000px; margin: 0 auto;">\n
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">\n
+        <div>\n
+            <h1 style="font-size: 26px; font-weight: 800; color: #1e293b;">Equipment Master Data</h1>\n
+            <p style="color: #64748b; font-size: 14px;">Manage borrowable audiovisual, electrical, and furniture equipment inventory.</p>\n
+        </div>\n
+        <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/create" class="btn btn-primary">\n
+            + Add Equipment Item\n
+        </a>\n
+    </div>\n
+\n
+    \n
+    <div class="card" style="padding: 16px 20px; margin-bottom: 14px;">\n
+        <form autocomplete="off" method="GET" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment" id="gaEquipmentSearchForm" class="flex flex-col sm:flex-row items-center gap-3">\n
+            <div class="relative flex-1 min-w-0 w-full">\n
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">\n
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>\n
+                </svg>\n
+                <input autocomplete="off"\n
+                       type="text"\n
+                       id="gaEquipmentSearchInput"\n
+                       name="q"\n
+                       value="bunga"\n
+                       maxlength="100"\n
+                       placeholder="Search equipment by name, detail, or category..."\n
+                       class="w-full h-11 pl-10 pr-10 rounded-xl border border-[#E6E8F0] bg-white text-sm font-medium text-[#1F0B3D] focus:border-[#5B2BD6] focus:ring-2 focus:ring-[#5B2BD6]/20 focus:outline-none">\n
+                                    <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment"\n
+                       title="Clear search"\n
+                       aria-label="Clear search"\n
+                       class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-gray-100 font-bold text-base leading-none no-underline">\n
+                        ×\n
+                    </a>\n
+                            </div>\n
+            <button type="submit" class="btn btn-primary h-11 px-5 flex-shrink-0 shrink-0 whitespace-nowrap justify-center w-full sm:w-auto">Search</button>\n
+        </form>\n
+    </div>\n
+\n
+    \n
+    <p style="color: #64748b; font-size: 14px; margin-bottom: 12px;">\n
+                    Showing 3 of 102 equipment items for "bunga"\n
+            </p>\n
+\n
+    <div class="card" style="overflow-x: auto; max-width: 100%;">\n
+        <table class="table" style="min-width: 720px;">\n
+            <thead>\n
+                <tr>\n
+                    <th>Item Standard Name</th>\n
+                    <th>Category</th>\n
+                    <th>Total Inventory Stock</th>\n
+                    <th>Active Status</th>\n
+                    <th class="whitespace-nowrap" style="text-align: right; min-width: 175px;">Action</th>\n
+                </tr>\n
+            </thead>\n
+            <tbody>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/094-bunga-bulat.jpg" alt="Bunga Bulat" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Bunga Bulat</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Decoration</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">30 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/94/edit?q=bunga" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/94/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="XvjUQatwo8gA9uCIzk5wEIUdF2sq9wuI6oKZi6xN" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Bunga Bulat will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/095-bunga-panjang-40cm.jpg" alt="Bunga Panjang 40cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Bunga Panjang 40cm</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Decoration</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">30 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/95/edit?q=bunga" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/95/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="XvjUQatwo8gA9uCIzk5wEIUdF2sq9wuI6oKZi6xN" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Bunga Panjang 40cm will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                                    <tr>\n
+                        <td>\n
+                            <div class="flex items-center gap-3">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/096-bunga-panjang-60cm.jpg" alt="Bunga Panjang 60cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <div>\n
+                                    <strong>Bunga Panjang 60cm</strong>\n
+                                </div>\n
+                            </div>\n
+                        </td>\n
+                        <td>\n
+                            <span class="badge" style="background: #f1f5f9; color: #334155;">Decoration</span>\n
+                        </td>\n
+                        <td>\n
+                            <span style="font-size: 14px; font-weight: 700; color: #1e293b;">30 units</span>\n
+                        </td>\n
+                        <td>\n
+                                                            <span class="badge badge-approved">Active</span>\n
+                                                    </td>\n
+                        <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
+                            <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/96/edit?q=bunga" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/96/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="XvjUQatwo8gA9uCIzk5wEIUdF2sq9wuI6oKZi6xN" autocomplete="off">                                    <button type="submit"\n
+                                            class="btn btn-sm btn-danger whitespace-nowrap"\n
+                                            style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
+                                            data-confirm\n
+                                            data-confirm-title="Deactivate equipment?"\n
+                                            data-confirm-message="Bunga Panjang 60cm will no longer be available for new requests. Existing bookings are kept."\n
+                                            data-confirm-label="Deactivate"\n
+                                            data-confirm-variant="danger">\n
+                                        Deactivate\n
+                                    </button>\n
+                                </form>\n
+                            </div>\n
+                        </td>\n
+                    </tr>\n
+                            </tbody>\n
+        </table>\n
+\n
+            </div>\n
+</div>\n
+        </main>\n
+    </div>\n
+\n
+    <script>\n
+        function openSidebar() {\n
+            var sb = document.getElementById('msSidebar');\n
+            var ov = document.getElementById('msSidebarOverlay');\n
+            if (sb) sb.classList.remove('-translate-x-full');\n
+            if (ov) ov.classList.remove('hidden');\n
+        }\n
+        function closeSidebar() {\n
+            var sb = document.getElementById('msSidebar');\n
+            var ov = document.getElementById('msSidebarOverlay');\n
+            if (sb) sb.classList.add('-translate-x-full');\n
+            if (ov) ov.classList.add('hidden');\n
+        }\n
+    </script>\n
+    <div id="msConfirmModalOverlay"\n
+     class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#1F0B3D]/45 backdrop-blur-sm transition-opacity duration-150 ease-out opacity-0"\n
+     aria-hidden="true">\n
+    <div id="msConfirmModalCard"\n
+         role="dialog"\n
+         aria-modal="true"\n
+         aria-labelledby="msConfirmModalTitle"\n
+         aria-describedby="msConfirmModalMessage"\n
+         class="w-[calc(100%-24px)] max-w-[420px] bg-white rounded-[16px] border border-[#E6E8F0] shadow-xl p-[24px] transform transition-all duration-150 ease-out scale-[0.96] opacity-0">\n
+\n
+        \n
+        <div id="msConfirmModalIconWrap"\n
+             class="w-[48px] h-[48px] rounded-full bg-[#FEE2E2] text-[#DC2626] flex items-center justify-center mb-4">\n
+            \n
+            <svg id="msConfirmIconDanger" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n
+                <polyline points="3 6 5 6 21 6"/>\n
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>\n
+                <path d="M10 11v6"/>\n
+                <path d="M14 11v6"/>\n
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>\n
+            </svg>\n
+            \n
+            <svg id="msConfirmIconDefault" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n
+                <circle cx="12" cy="12" r="10"/>\n
+                <path d="M12 16v-4"/>\n
+                <path d="M12 8h.01"/>\n
+            </svg>\n
+        </div>\n
+\n
+        \n
+        <h2 id="msConfirmModalTitle" class="text-[18px] font-bold text-[#1F0B3D] leading-snug">\n
+            Confirm action?\n
+        </h2>\n
+\n
+        \n
+        <p id="msConfirmModalMessage" class="text-[14px] text-[#6B7280] leading-[1.5] mt-2">\n
+            Are you sure you want to proceed with this action?\n
+        </p>\n
+\n
+        \n
+        <div class="flex items-center justify-end gap-[12px] mt-6">\n
+            <button type="button"\n
+                    id="msConfirmModalCancelBtn"\n
+                    class="rounded-[10px] border border-[#D1D5DB] bg-white hover:bg-gray-50 text-[#1F0B3D] text-sm font-medium px-[18px] py-[10px] transition-colors cursor-pointer">\n
+                Cancel\n
+            </button>\n
+            <button type="button"\n
+                    id="msConfirmModalConfirmBtn"\n
+                    class="rounded-[10px] bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-semibold px-[18px] py-[10px] transition-colors cursor-pointer">\n
+                Confirm\n
+            </button>\n
+        </div>\n
+    </div>\n
+</div>\n
+    </body>\n
+</html>\n
+
+
+  To contain: Showing 3 of 101 equipment items for "bunga"
+
+  at tests\Feature\GaSearchTest.php:355
+    351▕ 
+    352▕         // 1. /ga/equipment?q=bunga
+    353▕         $eqBunga = $this->actingAs($ga)->get(route('ga.equipment.index', ['q' => 'bunga']));
+    354▕         $eqBunga->assertStatus(200);
+  ➜ 355▕         $eqBunga->assertSee('Showing 3 of 101 equipment items for "bunga"', false);
+    356▕         $eqBunga->assertSee('aria-label="Clear search"', false);
+    357▕         $eqBunga->assertDontSee("addEventListener('input'", false);
+    358▕ 
+    359▕         // Clear link brings back full list
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SchemaMappingTest > master data counts                                                         
+  Failed asserting that 102 is identical to 101.
+
+  at tests\Feature\SchemaMappingTest.php:29
+     25▕      */
+     26▕     public function test_master_data_counts(): void
+     27▕     {
+     28▕         $this->assertSame(26, Room::count());
+  ➜  29▕         $this->assertSame(101, EquipmentItem::count());
+     30▕         $this->assertSame(31, FacultyUnit::count());
+     31▕         $this->assertSame(21, EventType::count());
+     32▕         $this->assertSame(22, EventActivity::count());
+     33▕         $this->assertSame(12, RoomCategory::count());
+
+  1   tests\Feature\SchemaMappingTest.php:29
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\UiMasterDataTest > room details setup response banner detail and real photo files exist        
+  Expected response status code [200] but received 403.
+Failed asserting that 403 is identical to 200.
+
+  at tests\Feature\UiMasterDataTest.php:263
+    259▕         $banner = \App\Models\BannerRequest::first();
+    260▕         if ($banner) {
+    261▕             $bannerOwner = $banner->request->requester;
+    262▕             $bannerRes = $this->actingAs($bannerOwner)->get(route('banners.show', $banner));
+  ➜ 263▕             $bannerRes->assertStatus(200);
+    264▕             $bannerRes->assertSee($banner->bannerType->name);
+    265▕             $bannerRes->assertSee($banner->bannerLocation->name);
+    266▕             if ($banner->getRawOriginal('banner_size')) {
+    267▕                 $bannerRes->assertSee($banner->getRawOriginal('banner_size'));
+
+
+  Tests:    4 failed, 228 passed (2988 assertions)
+  Duration: 35.44s
+

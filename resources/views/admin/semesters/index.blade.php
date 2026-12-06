@@ -17,22 +17,34 @@
     <!-- Add Semester Card (Toggleable) -->
     <div id="add-semester-card" class="card" style="padding: 24px; margin-bottom: 24px; display: {{ $errors->any() ? 'block' : 'none' }}; border-left: 4px solid #6f1be2;">
         <h3 style="font-size: 16px; font-weight: 800; color: #1e293b; margin-bottom: 16px;">Configure New Semester</h3>
-        <form autocomplete="off" action="{{ route('admin.semesters.store') }}" method="POST">
+        @if($errors->has('overlap'))
+            <x-inline-error :message="$errors->first('overlap')" :box="true" class="mb-4" />
+        @endif
+        <form autocomplete="off" action="{{ route('admin.semesters.store') }}" method="POST" novalidate>
             @csrf
 
             <div class="form-group">
                 <label for="name">Semester Name <span style="color: #ef4444;">*</span></label>
                 <input autocomplete="off" type="text" id="name" name="name" value="{{ old('name') }}" placeholder="e.g. Even Semester 2026/2027" required>
+                @error('name')
+                    <x-inline-error :message="$message" />
+                @enderror
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                 <div class="form-group">
                     <label for="start_date">Start Date <span style="color: #ef4444;">*</span></label>
                     <input autocomplete="off" type="date" id="start_date" name="start_date" value="{{ old('start_date') }}" required>
+                    @if($errors->has('start_date') && !$errors->has('overlap'))
+                        <x-inline-error :message="$errors->first('start_date')" />
+                    @endif
                 </div>
                 <div class="form-group">
                     <label for="end_date">End Date <span style="color: #ef4444;">*</span></label>
                     <input autocomplete="off" type="date" id="end_date" name="end_date" value="{{ old('end_date') }}" required>
+                    @error('end_date')
+                        <x-inline-error :message="$message" />
+                    @enderror
                 </div>
             </div>
 

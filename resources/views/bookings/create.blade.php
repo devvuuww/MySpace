@@ -33,26 +33,31 @@
     $draftDocs = $draftDocs ?? session("booking_draft_docs.{$room->id}", []);
     $hasServerRoomPermission = !empty($draftDocs['room_permission']);
 
-    // Format friendly inline server error if any validation failed
+    // Top banner shows non-field errors (overlap, blacklist, lead time, one-month limit, room unavailable, time window)
     $friendlyBannerError = null;
-    if ($errors->has('start_time')) {
-        $friendlyBannerError = $errors->first('start_time');
-    } elseif ($errors->has('end_time')) {
-        $friendlyBannerError = $errors->first('end_time');
+    $isDateBannerError = false;
+    $isTimeBannerError = false;
+
+    if ($errors->has('general')) {
+        $friendlyBannerError = $errors->first('general');
+    } elseif ($errors->has('room_id')) {
+        $friendlyBannerError = $errors->first('room_id');
     } elseif ($errors->has('event_date')) {
         $rawErr = $errors->first('event_date');
-        if (str_contains(strtolower($rawErr), 'blacklisted')) {
-            $endDt = app(\App\Services\PenaltyService::class)->getBlacklistEndDate($user);
-            $friendlyBannerError = 'Blacklisted until ' . ($endDt ? $endDt->format('d M Y') : 'semester end') . '.';
-        } elseif (str_contains(strtolower($rawErr), '1 month')) {
-            $friendlyBannerError = 'Up to 1 month ahead.';
-        } elseif (str_contains(strtolower($rawErr), 'in advance')) {
-            $friendlyBannerError = "Book at least {$leadDays} days ahead.";
-        } else {
+        if (
+            str_contains($rawErr, 'blacklist')
+            || str_contains($rawErr, 'days ahead')
+            || str_contains($rawErr, '1 month ahead')
+        ) {
             $friendlyBannerError = $rawErr;
+            $isDateBannerError = true;
         }
-    } elseif ($errors->has('room_permission_form') && !$hasServerRoomPermission) {
-        $friendlyBannerError = 'Attach the signed form.';
+    } elseif ($errors->has('start_time') || $errors->has('end_time')) {
+        $rawTimeErr = $errors->first('start_time') ?: $errors->first('end_time');
+        if ($rawTimeErr !== __('errors_myspace.event.time_required')) {
+            $friendlyBannerError = $rawTimeErr;
+            $isTimeBannerError = true;
+        }
     }
 
     // Determine initial step when returning from server validation error (A5)
@@ -60,9 +65,9 @@
     if ($errors->any()) {
         $stepFieldMap = [
             0 => ['name', 'npm_nik', 'faculty_unit', 'faculty_unit_id', 'phone', 'requester_type', 'event_name', 'activities', 'event_type', 'event_type_id', 'description', 'participant_count', 'event_date', 'start_time', 'end_time', 'room_id'],
-            1 => ['room_setup', 'setup_note', 'multimedia_needs', 'catering_needed', 'musical_instruments', 'vip_guests'],
+            1 => ['setup_note', 'multimedia_needs', 'catering_needed', 'musical_instruments', 'vip_guests'],
             2 => ['equipment'],
-            3 => ['has_vendor', 'vendor_company', 'pic_name', 'rules_confirmed', 'has_goods_in_out'],
+            3 => ['has_vendor', 'vendor_company', 'pic_name', 'pic_phone', 'rules_confirmed', 'has_goods_in_out'],
             4 => ['room_permission_form', 'event_layout', 'event_rundown', 'work_permit_doc', 'jsa_doc', 'ktp_doc', 'ktp_docs', 'goods_in_out_doc'],
         ];
         foreach ($stepFieldMap as $sIdx => $prefixes) {
@@ -236,6 +241,9 @@
                            placeholder="UPH AI & Systems Engineering Colloquium"
                            required
                            class="w-full h-11 px-3.5 rounded-xl border border-[#E6E8F0] bg-white text-sm font-medium text-[#1F0B3D]">
+                    <div id="err_event_name" class="hidden">
+                        <x-inline-error :message="__('errors_myspace.event.event_name_required')" />
+                    </div>
                     @error('event_name')
                         <x-inline-error :message="$message" />
                     @enderror
@@ -263,7 +271,7 @@
                         {{-- Populated by JS --}}
                     </div>
                     <div id="activityClientError" class="hidden mt-1.5">
-                        <x-inline-error message="Please select at least one activity." />
+                        <x-inline-error :message="__('errors_myspace.event.activity_required')" />
                     </div>
 
                     {{-- Quick-add chips (first 6 items from event_activities) --}}
@@ -321,6 +329,9 @@
                     <textarea autocomplete="off" id="description" name="description" rows="3" required
                               placeholder="Annual department student presentation showcasing artificial intelligence research projects, faculty peer evaluations, and collaborative design workshop."
                               class="w-full p-3.5 rounded-xl border border-[#E6E8F0] bg-white text-sm font-medium text-[#1F0B3D]">{{ old('description') }}</textarea>
+                    <div id="err_description" class="hidden">
+                        <x-inline-error :message="__('errors_myspace.event.description_required')" />
+                    </div>
                     @error('description')
                         <x-inline-error :message="$message" />
                     @enderror
@@ -334,9 +345,12 @@
                         </label>
                         <input autocomplete="off" type="number" id="participant_count" name="participant_count"
                                value="{{ old('participant_count', min(35, $room->capacity)) }}"
-                               min="1" max="{{ $room->capacity }}" required
+                               min="1" max="{{ $room->capacity }}" step="1" required
                                class="w-full h-11 px-3.5 rounded-xl border border-[#E6E8F0] bg-white text-sm font-medium text-[#1F0B3D]">
-                        <p class="text-[11px] text-[#6B7280] mt-1">Max {{ $room->capacity }} seats in room</p>
+                        <p class="text-[11px] text-[#6B7280] mt-1">Max {{ $room->capacity }} people in this room</p>
+                        <div id="err_participant_count" class="hidden">
+                            <x-inline-error message="" />
+                        </div>
                         @error('participant_count')
                             <x-inline-error :message="$message" />
                         @enderror
@@ -347,6 +361,9 @@
                         <input autocomplete="off" type="text" id="display_start_time" value="{{ $chosenStart }} WIB" readonly
                                class="w-full h-11 px-3.5 rounded-xl border border-[#E6E8F0] bg-[#F3F4F6] text-sm font-semibold text-[#6B7280] cursor-not-allowed">
                         <input autocomplete="off" type="hidden" name="start_time" id="input_start_time" value="{{ $chosenStart }}">
+                        @if($errors->has('start_time') && !$isTimeBannerError)
+                            <x-inline-error :message="$errors->first('start_time')" />
+                        @endif
                     </div>
 
                     <div>
@@ -355,6 +372,12 @@
                                class="w-full h-11 px-3.5 rounded-xl border border-[#E6E8F0] bg-[#F3F4F6] text-sm font-semibold text-[#6B7280] cursor-not-allowed">
                         <input autocomplete="off" type="hidden" name="end_time" id="input_end_time" value="{{ $chosenEnd }}">
                         <input autocomplete="off" type="hidden" name="event_date" id="input_event_date" value="{{ $chosenDateStr }}" min="{{ $earliestDate->toDateString() }}" max="{{ $latestDate->toDateString() }}">
+                        @if($errors->has('end_time') && !$isTimeBannerError && !$errors->has('start_time'))
+                            <x-inline-error :message="$errors->first('end_time')" />
+                        @endif
+                        @if($errors->has('event_date') && !$isDateBannerError)
+                            <x-inline-error :message="$errors->first('event_date')" />
+                        @endif
                     </div>
                 </div>
             </x-card>
@@ -383,32 +406,18 @@
 
             <x-card padding="p-6" class="space-y-5">
                 <div>
-                    <label for="room_setup" class="block text-xs font-bold text-[#1F0B3D] mb-1.5">
-                        Room setup <span class="text-[#FF6B1A]">*</span>
-                    </label>
-                    <select autocomplete="off" id="room_setup" name="room_setup" required
-                            class="w-full h-11 px-3.5 rounded-xl border border-[#E6E8F0] bg-white text-sm font-medium text-[#1F0B3D]">
-                        @foreach($roomSetupsList as $val => $label)
-                            <option value="{{ $val }}" {{ old('room_setup', array_key_first($roomSetupsList)) === $val ? 'selected' : '' }}>
-                                {{ $label }}
-                            </option>
-                        @endforeach
-                    </select>
-                    <p class="text-xs text-[#6B7280] mt-1.5">
-                        GA facility crews will arrange chairs and tables according to this selection 30 minutes prior to session.
-                    </p>
-                    @error('room_setup')
-                        <x-inline-error :message="$message" />
-                    @enderror
-                </div>
-
-                <div>
                     <label for="setup_note" class="block text-xs font-bold text-[#1F0B3D] mb-1.5">
                         Setup note (Optional)
                     </label>
-                    <textarea autocomplete="off" id="setup_note" name="setup_note" rows="3"
+                    <textarea autocomplete="off" id="setup_note" name="setup_note" rows="3" maxlength="500"
                               placeholder="Specify extra lectern placement, front row VIP reservation, or stage clearance notes..."
                               class="w-full p-3.5 rounded-xl border border-[#E6E8F0] bg-white text-sm font-medium text-[#1F0B3D]">{{ old('setup_note') }}</textarea>
+                    <div id="err_setup_note" class="hidden">
+                        <x-inline-error :message="__('errors_myspace.event.setup_note_max')" />
+                    </div>
+                    @error('setup_note')
+                        <x-inline-error :message="$message" />
+                    @enderror
                 </div>
 
                 @if((int) ($room->category?->is_auditorium ?? 0) === 1)
@@ -576,7 +585,7 @@
                                                 <div class="text-[11px] text-[#6B7280]">{{ ucfirst($item->category) }}</div>
                                             </div>
                                         </div>
-                                        <input autocomplete="off" type="hidden" name="equipment[{{ $idx }}][id]" value="{{ $item->id }}">
+                                        <input autocomplete="off" type="hidden" id="eq_id_{{ $idx }}" name="equipment[{{ $idx }}][id]" value="{{ $item->id }}" {{ $oldQty > 0 ? '' : 'disabled' }}>
                                     </td>
                                     <td class="py-3.5 px-4">
                                         <div class="inline-flex items-center rounded-lg border border-[#E6E8F0] bg-white">
@@ -586,8 +595,9 @@
                                             <input autocomplete="off" type="number"
                                                    id="eq_qty_{{ $idx }}"
                                                    name="equipment[{{ $idx }}][quantity]"
-                                                   value="{{ $oldQty }}"
+                                                   value="{{ $oldQty > 0 ? $oldQty : 1 }}"
                                                    min="1" max="{{ $availStock }}"
+                                                   {{ $oldQty > 0 ? '' : 'disabled' }}
                                                    oninput="onEqQtyInput({{ $idx }})"
                                                    onchange="onEqQtyChange({{ $idx }})"
                                                    onblur="onEqQtyChange({{ $idx }})"
@@ -600,9 +610,14 @@
                                              class="text-[11px] mt-1 font-semibold {{ $availStock <= 2 ? 'text-[#FF6B1A]' : 'text-[#6B7280]' }}">
                                             {{ $availStock <= 2 ? "Only {$availStock} left." : "{$availStock} free." }}
                                         </div>
+                                        @error("equipment.{$idx}.quantity")
+                                            <x-inline-error :message="$message" />
+                                        @enderror
                                     </td>
                                     <td class="py-3.5 px-4">
                                         <select autocomplete="off" id="eq_loc_mode_{{ $idx }}"
+                                                name="equipment[{{ $idx }}][location_mode]"
+                                                {{ $oldQty > 0 ? '' : 'disabled' }}
                                                 onchange="onEqLocationModeChange({{ $idx }})"
                                                 class="h-9 px-3 rounded-lg border border-[#E6E8F0] bg-white text-xs font-semibold text-[#1F0B3D]">
                                             <option value="in_room" {{ !$isOtherLoc ? 'selected' : '' }}>In room</option>
@@ -612,8 +627,15 @@
                                                id="eq_loc_val_{{ $idx }}"
                                                name="equipment[{{ $idx }}][usage_location]"
                                                value="{{ $oldLoc ?: $room->name }}"
+                                               {{ $oldQty > 0 ? '' : 'disabled' }}
                                                placeholder="Specify campus area..."
                                                class="{{ $isOtherLoc ? 'block' : 'hidden' }} mt-2 w-full h-9 px-3 rounded-lg border border-[#E6E8F0] bg-white text-xs font-medium text-[#1F0B3D]">
+                                        <div id="err_eq_loc_{{ $idx }}" class="hidden">
+                                            <x-inline-error message="" />
+                                        </div>
+                                        @error("equipment.{$idx}.usage_location")
+                                            <x-inline-error :message="$message" />
+                                        @enderror
                                     </td>
                                     <td class="py-3.5 px-6 text-right">
                                         <button type="button" onclick="removeEquipmentRow({{ $idx }})"
@@ -698,6 +720,9 @@
                                    value="{{ old('vendor_company') }}"
                                    placeholder="PT Kreasi Panggung Nusantara"
                                    class="w-full h-11 px-3.5 rounded-xl border border-[#E6E8F0] bg-white text-sm font-medium text-[#1F0B3D]">
+                            <div id="err_vendor_company" class="hidden">
+                                <x-inline-error :message="__('errors_myspace.vendor.company_required')" />
+                            </div>
                             @error('vendor_company')
                                 <x-inline-error :message="$message" />
                             @enderror
@@ -710,6 +735,9 @@
                                    value="{{ old('pic_name') }}"
                                    placeholder="Hendra Wijaya"
                                    class="w-full h-11 px-3.5 rounded-xl border border-[#E6E8F0] bg-white text-sm font-medium text-[#1F0B3D]">
+                            <div id="err_pic_name" class="hidden">
+                                <x-inline-error :message="__('errors_myspace.vendor.pic_name_required')" />
+                            </div>
                             @error('pic_name')
                                 <x-inline-error :message="$message" />
                             @enderror
@@ -748,6 +776,9 @@
                             </p>
                         </div>
                     </label>
+                    <div id="err_rules_confirmed" class="hidden">
+                        <x-inline-error :message="__('errors_myspace.vendor.rules_not_confirmed')" />
+                    </div>
                     @error('rules_confirmed')
                         <x-inline-error :message="$message" />
                     @enderror
@@ -786,24 +817,35 @@
                 </span>
             </div>
 
-            {{-- Inline error when required document is missing --}}
-            <div id="missingDocErrorBox" class="{{ ($errors->has('room_permission_form') && !$hasServerRoomPermission) ? 'block' : 'hidden' }} mb-4">
-                <x-inline-error message="Attach the signed form." :box="true" />
-            </div>
-            @if($errors->hasAny(['work_permit_doc', 'jsa_doc', 'ktp_doc', 'ktp_docs', 'goods_in_out_doc']))
-                <div id="vendorDocServerErrorBox" class="mb-4">
-                    <x-inline-error :message="$errors->first('work_permit_doc') ?: ($errors->first('jsa_doc') ?: ($errors->first('ktp_doc') ?: $errors->first('goods_in_out_doc')))" :box="true" />
-                </div>
-            @endif
-
-            {{-- Hidden actual file inputs --}}
-            <input autocomplete="off" type="file" id="file_room_permission" name="room_permission_form" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="onDocFileSelected('room_permission', this)">
-            <input autocomplete="off" type="file" id="file_event_layout" name="event_layout" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="onDocFileSelected('event_layout', this)">
-            <input autocomplete="off" type="file" id="file_event_rundown" name="event_rundown" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="onDocFileSelected('event_rundown', this)">
-            <input autocomplete="off" type="file" id="file_work_permit" name="work_permit_doc" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="onDocFileSelected('work_permit', this)">
-            <input autocomplete="off" type="file" id="file_jsa" name="jsa_doc" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="onDocFileSelected('jsa', this)">
-            <input autocomplete="off" type="file" id="file_ktp" name="ktp_docs[]" multiple accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="onDocFileSelected('ktp', this)">
-            <input autocomplete="off" type="file" id="file_goods_in_out" name="goods_in_out_doc" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="onDocFileSelected('goods_in_out', this)">
+            {{-- Hidden actual file inputs (per-row only; no general drop zone) --}}
+            @php
+                $docAcceptList = '.pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png';
+                $ktpServerErr = $errors->first('ktp_doc');
+                if (!$ktpServerErr) {
+                    foreach ($errors->get('ktp_docs.*') as $ktpList) {
+                        if (!empty($ktpList[0])) {
+                            $ktpServerErr = $ktpList[0];
+                            break;
+                        }
+                    }
+                }
+                $rowErrorsInit = [
+                    'room_permission' => ($errors->has('room_permission_form') && !$hasServerRoomPermission) ? $errors->first('room_permission_form') : ($errors->has('room_permission_form') ? $errors->first('room_permission_form') : null),
+                    'event_layout' => $errors->first('event_layout'),
+                    'event_rundown' => $errors->first('event_rundown'),
+                    'work_permit' => $errors->first('work_permit_doc'),
+                    'jsa' => $errors->first('jsa_doc'),
+                    'ktp' => $ktpServerErr,
+                    'goods_in_out' => $errors->first('goods_in_out_doc'),
+                ];
+            @endphp
+            <input autocomplete="off" type="file" id="file_room_permission" name="room_permission_form" accept="{{ $docAcceptList }}" class="hidden" onchange="onDocFileSelected('room_permission', this)">
+            <input autocomplete="off" type="file" id="file_event_layout" name="event_layout" accept="{{ $docAcceptList }}" class="hidden" onchange="onDocFileSelected('event_layout', this)">
+            <input autocomplete="off" type="file" id="file_event_rundown" name="event_rundown" accept="{{ $docAcceptList }}" class="hidden" onchange="onDocFileSelected('event_rundown', this)">
+            <input autocomplete="off" type="file" id="file_work_permit" name="work_permit_doc" accept="{{ $docAcceptList }}" class="hidden" onchange="onDocFileSelected('work_permit', this)">
+            <input autocomplete="off" type="file" id="file_jsa" name="jsa_doc" accept="{{ $docAcceptList }}" class="hidden" onchange="onDocFileSelected('jsa', this)">
+            <input autocomplete="off" type="file" id="file_ktp" name="ktp_doc" accept="{{ $docAcceptList }}" class="hidden" onchange="onDocFileSelected('ktp', this)">
+            <input autocomplete="off" type="file" id="file_goods_in_out" name="goods_in_out_doc" accept="{{ $docAcceptList }}" class="hidden" onchange="onDocFileSelected('goods_in_out', this)">
 
             {{-- Documents Table Card --}}
             <x-card padding="p-0" class="overflow-hidden mb-5">
@@ -828,6 +870,9 @@
                                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                                         <span>Download template</span>
                                     </a>
+                                    <div id="doc_err_room_permission" class="{{ !empty($rowErrorsInit['room_permission']) ? 'block' : 'hidden' }} mt-1.5">
+                                        <x-inline-error :message="$rowErrorsInit['room_permission'] ?: ''" />
+                                    </div>
                                 </td>
                                 <td class="py-4 px-4">
                                     <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">Yes</span>
@@ -848,6 +893,9 @@
                                 <td class="py-4 px-6">
                                     <div class="font-bold text-[#1F0B3D]">Event Layout</div>
                                     <div class="text-xs text-[#6B7280] mt-0.5">Blueprint / seating map</div>
+                                    <div id="doc_err_event_layout" class="{{ !empty($rowErrorsInit['event_layout']) ? 'block' : 'hidden' }} mt-1.5">
+                                        <x-inline-error :message="$rowErrorsInit['event_layout'] ?: ''" />
+                                    </div>
                                 </td>
                                 <td class="py-4 px-4">
                                     <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600">Optional</span>
@@ -868,6 +916,9 @@
                                 <td class="py-4 px-6">
                                     <div class="font-bold text-[#1F0B3D]">Event Rundown</div>
                                     <div class="text-xs text-[#6B7280] mt-0.5">Timeline of activities</div>
+                                    <div id="doc_err_event_rundown" class="{{ !empty($rowErrorsInit['event_rundown']) ? 'block' : 'hidden' }} mt-1.5">
+                                        <x-inline-error :message="$rowErrorsInit['event_rundown'] ?: ''" />
+                                    </div>
                                 </td>
                                 <td class="py-4 px-4">
                                     <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600">Optional</span>
@@ -893,6 +944,9 @@
                                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                                         <span>Download template</span>
                                     </a>
+                                    <div id="doc_err_work_permit" class="{{ !empty($rowErrorsInit['work_permit']) ? 'block' : 'hidden' }} mt-1.5">
+                                        <x-inline-error :message="$rowErrorsInit['work_permit'] ?: ''" />
+                                    </div>
                                 </td>
                                 <td class="py-4 px-4">
                                     <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-100 text-gray-700 border border-gray-200">Vendor</span>
@@ -918,6 +972,9 @@
                                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                                         <span>Download template</span>
                                     </a>
+                                    <div id="doc_err_jsa" class="{{ !empty($rowErrorsInit['jsa']) ? 'block' : 'hidden' }} mt-1.5">
+                                        <x-inline-error :message="$rowErrorsInit['jsa'] ?: ''" />
+                                    </div>
                                 </td>
                                 <td class="py-4 px-4">
                                     <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-100 text-gray-700 border border-gray-200">Vendor</span>
@@ -938,6 +995,9 @@
                                 <td class="py-4 px-6">
                                     <div class="font-bold text-[#1F0B3D]">KTP per worker</div>
                                     <div class="text-xs text-[#6B7280] mt-0.5">All registered contractor technicians</div>
+                                    <div id="doc_err_ktp" class="{{ !empty($rowErrorsInit['ktp']) ? 'block' : 'hidden' }} mt-1.5">
+                                        <x-inline-error :message="$rowErrorsInit['ktp'] ?: ''" />
+                                    </div>
                                 </td>
                                 <td class="py-4 px-4">
                                     <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-100 text-gray-700 border border-gray-200">Vendor</span>
@@ -963,6 +1023,9 @@
                                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                                         <span>Download template</span>
                                     </a>
+                                    <div id="doc_err_goods_in_out" class="{{ !empty($rowErrorsInit['goods_in_out']) ? 'block' : 'hidden' }} mt-1.5">
+                                        <x-inline-error :message="$rowErrorsInit['goods_in_out'] ?: ''" />
+                                    </div>
                                 </td>
                                 <td class="py-4 px-4">
                                     <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-100 text-gray-700 border border-gray-200">Items move</span>
@@ -982,19 +1045,6 @@
                 </div>
             </x-card>
 
-            {{-- Dropzone below the table --}}
-            <div onclick="triggerNextMissingDocUpload()"
-                 class="border-2 border-dashed border-[#CBD5E1] hover:border-[#5B2BD6] rounded-[14px] bg-white p-8 text-center cursor-pointer transition-colors">
-                <div class="w-11 h-11 rounded-full bg-[#F3EEFF] text-[#5B2BD6] mx-auto mb-3 flex items-center justify-center">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-                    </svg>
-                </div>
-                <div class="text-sm font-extrabold text-[#1F0B3D]">Drop file or browse</div>
-                <p class="text-xs text-[#6B7280] mt-1">PDF, JPG, PNG · Max 5 MB</p>
-                <div id="dropzoneLatestFileText" class="hidden mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800"></div>
-            </div>
-
             <div class="flex items-center justify-between mt-5">
                 <button type="button" onclick="goToStep(3)"
                         class="h-11 px-5 rounded-xl border-2 border-[#5B2BD6] text-[#5B2BD6] hover:bg-[#F3EEFF] text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors">
@@ -1002,7 +1052,7 @@
                     <span>Back</span>
                 </button>
                 <button type="button" id="step5NextBtn" onclick="nextFromStep(4)"
-                        disabled
+                        {{ $hasServerRoomPermission ? '' : 'disabled' }}
                         class="h-11 px-6 rounded-xl bg-[#FF6B1A] hover:bg-[#E85A0C] disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white text-sm font-extrabold inline-flex items-center gap-2 shadow-xs cursor-pointer transition-colors">
                     <span>Next</span>
                     <span aria-hidden="true">→</span>
@@ -1051,14 +1101,13 @@
                     </dl>
                 </x-card>
 
-                {{-- 2. Room setup --}}
+                {{-- 2. Setup --}}
                 <x-card padding="p-5">
                     <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#F1F2F6]">
-                        <h3 class="text-sm font-extrabold text-[#1F0B3D]">2. Room setup</h3>
+                        <h3 class="text-sm font-extrabold text-[#1F0B3D]">2. Setup</h3>
                         <button type="button" onclick="goToStep(1)" class="text-xs font-extrabold text-[#FF6B1A] hover:underline cursor-pointer">Edit</button>
                     </div>
                     <div class="text-xs space-y-1.5">
-                        <div><span class="text-[#6B7280]">Selected layout:</span> <strong class="text-[#1F0B3D]" id="rev_setup">Standard Classroom</strong></div>
                         <div><span class="text-[#6B7280]">Setup note:</span> <span class="text-[#1F0B3D] font-medium" id="rev_setup_note">None</span></div>
                     </div>
                 </x-card>
@@ -1121,6 +1170,7 @@ var allActivityList = @json($allActivityTags);
 var quickActivityList = @json($quickActivityTags);
 var dropdownActivityList = @json($dropdownActivityTags);
 var draftUploadUrl = @json(route('bookings.draft-documents.store'));
+var draftRowBaseUrl = @json(url('/bookings/draft-documents/' . $room->id));
 var validateStepUrl = @json(route('bookings.validate-step'));
 var csrfToken = @json(csrf_token());
 var initialDraftDocs = @json($draftDocs ?? []);
@@ -1154,25 +1204,72 @@ function getSelectedActivityCount() {
     return count;
 }
 
+var errMessages = {
+    participantsRequired: @json(__('errors_myspace.event.participants_required')),
+    participantsMin: @json(__('errors_myspace.event.participants_min')),
+    participantsMax: @json(__('errors_myspace.event.participants_max', ['capacity' => (int) $room->capacity])),
+    eqLocationRequired: @json(__('errors_myspace.equipment.location_required')),
+    eqOtherCampusArea: @json(__('errors_myspace.equipment.other_campus_area_required')),
+    docWrongType: @json(__('errors_myspace.documents.wrong_file_type')),
+    docTooLarge: @json(__('errors_myspace.documents.file_too_large')),
+    roomPermissionRequired: @json(__('errors_myspace.documents.room_permission_required')),
+    vendorDocWorkPermit: @json(__('errors_myspace.documents.vendor_doc_required', ['document' => 'Work Permit Form'])),
+    vendorDocJsa: @json(__('errors_myspace.documents.vendor_doc_required', ['document' => 'JSA'])),
+    vendorDocKtp: @json(__('errors_myspace.documents.vendor_doc_required', ['document' => 'KTP per worker'])),
+    vendorDocGoods: @json(__('errors_myspace.documents.vendor_doc_required', ['document' => 'Goods In/Out Form']))
+};
+
+function setInlineErrorText(wrapperId, text) {
+    var wrap = document.getElementById(wrapperId);
+    if (!wrap) return;
+    if (!text) {
+        wrap.classList.add('hidden');
+        return;
+    }
+    var span = wrap.querySelector('span:last-child') || wrap;
+    span.textContent = text;
+    wrap.classList.remove('hidden');
+}
+
 function validateStepClient(stepIdx) {
     if (stepIdx === 0) {
         var evName = (document.getElementById('event_name').value || '').trim();
         var desc = (document.getElementById('description').value || '').trim();
-        var part = parseInt(document.getElementById('participant_count').value || '0', 10);
+        var rawPart = String(document.getElementById('participant_count').value || '').trim();
+        var part = Number(rawPart);
         var actCount = getSelectedActivityCount();
         var actErr = document.getElementById('activityClientError');
         var step0Err = document.getElementById('step0ClientError');
+        if (step0Err) step0Err.classList.add('hidden');
 
+        var evOk = evName.length > 0;
+        var descOk = desc.length > 0;
+        var errEv = document.getElementById('err_event_name');
+        var errDesc = document.getElementById('err_description');
+        if (errEv) errEv.classList.toggle('hidden', evOk);
+        if (errDesc) errDesc.classList.toggle('hidden', descOk);
         if (actErr) actErr.classList.toggle('hidden', actCount >= 1);
 
-        var ok = evName.length > 0 && desc.length > 0 && !isNaN(part) && part >= 1 && part <= maxRoomCapacity && actCount >= 1;
-        if (step0Err) step0Err.classList.toggle('hidden', ok);
-        return ok;
+        var partErrText = '';
+        if (rawPart === '') {
+            partErrText = errMessages.participantsRequired;
+        } else if (!Number.isInteger(part) || part < 1) {
+            partErrText = errMessages.participantsMin;
+        } else if (part > maxRoomCapacity) {
+            partErrText = errMessages.participantsMax;
+        }
+        setInlineErrorText('err_participant_count', partErrText);
+
+        return evOk && descOk && !partErrText && actCount >= 1;
     }
 
     if (stepIdx === 1) {
-        var setupSel = document.getElementById('room_setup');
-        return !!(setupSel && setupSel.value);
+        var setupNoteEl = document.getElementById('setup_note');
+        var noteLen = setupNoteEl ? (setupNoteEl.value || '').length : 0;
+        var errNote = document.getElementById('err_setup_note');
+        var noteOk = noteLen <= 500;
+        if (errNote) errNote.classList.toggle('hidden', noteOk);
+        return noteOk;
     }
 
     if (stepIdx === 2) {
@@ -1183,8 +1280,16 @@ function validateStepClient(stepIdx) {
                 var qtyInput = document.getElementById('eq_qty_' + idx);
                 var max = Math.max(1, parseInt(row.getAttribute('data-eq-stock') || '1', 10));
                 var qty = parseInt((qtyInput ? qtyInput.value : '0'), 10);
+                var modeSel = document.getElementById('eq_loc_mode_' + idx);
                 var locInput = document.getElementById('eq_loc_val_' + idx);
                 var locVal = (locInput ? locInput.value : '').trim();
+                var locErr = '';
+                if (!locVal) {
+                    locErr = (modeSel && modeSel.value === 'other_campus')
+                        ? errMessages.eqOtherCampusArea
+                        : errMessages.eqLocationRequired;
+                }
+                setInlineErrorText('err_eq_loc_' + idx, locErr);
                 if (isNaN(qty) || qty < 1 || qty > max || !locVal) {
                     eqOk = false;
                 }
@@ -1196,30 +1301,57 @@ function validateStepClient(stepIdx) {
     if (stepIdx === 3) {
         var hasVendor = document.getElementById('input_has_vendor').value === '1';
         var step3Err = document.getElementById('step3ClientError');
+        if (step3Err) step3Err.classList.add('hidden');
+        var errComp = document.getElementById('err_vendor_company');
+        var errPic = document.getElementById('err_pic_name');
+        var errRules = document.getElementById('err_rules_confirmed');
         if (!hasVendor) {
-            if (step3Err) step3Err.classList.add('hidden');
+            if (errComp) errComp.classList.add('hidden');
+            if (errPic) errPic.classList.add('hidden');
+            if (errRules) errRules.classList.add('hidden');
             return true;
         }
         var comp = (document.getElementById('vendor_company').value || '').trim();
         var pic = (document.getElementById('pic_name').value || '').trim();
         var rules = document.getElementById('rules_confirmed').checked;
-        var vendorOk = comp.length > 0 && pic.length > 0 && rules;
-        if (step3Err) step3Err.classList.toggle('hidden', vendorOk);
-        return vendorOk;
+        if (errComp) errComp.classList.toggle('hidden', comp.length > 0);
+        if (errPic) errPic.classList.toggle('hidden', pic.length > 0);
+        if (errRules) errRules.classList.toggle('hidden', rules);
+        return comp.length > 0 && pic.length > 0 && rules;
     }
 
     if (stepIdx === 4) {
         var hasV = document.getElementById('input_has_vendor').value === '1';
         var hasG = document.getElementById('input_has_goods_in_out').value === '1';
-        var reqKeys = ['room_permission'];
-        if (hasV) {
-            reqKeys.push('work_permit', 'jsa', 'ktp');
-            if (hasG) reqKeys.push('goods_in_out');
+        var step4Ok = true;
+
+        if (!uploadedDocs.room_permission) {
+            setInlineErrorText('doc_err_room_permission', errMessages.roomPermissionRequired);
+            step4Ok = false;
+        } else {
+            setInlineErrorText('doc_err_room_permission', '');
         }
-        var allPresent = reqKeys.every(function(k) { return !!uploadedDocs[k]; });
-        var errBox = document.getElementById('missingDocErrorBox');
-        if (errBox) errBox.classList.toggle('hidden', !!uploadedDocs.room_permission);
-        return allPresent;
+
+        if (hasV) {
+            if (!uploadedDocs.work_permit) {
+                setInlineErrorText('doc_err_work_permit', errMessages.vendorDocWorkPermit);
+                step4Ok = false;
+            }
+            if (!uploadedDocs.jsa) {
+                setInlineErrorText('doc_err_jsa', errMessages.vendorDocJsa);
+                step4Ok = false;
+            }
+            if (!uploadedDocs.ktp) {
+                setInlineErrorText('doc_err_ktp', errMessages.vendorDocKtp);
+                step4Ok = false;
+            }
+            if (hasG && !uploadedDocs.goods_in_out) {
+                setInlineErrorText('doc_err_goods_in_out', errMessages.vendorDocGoods);
+                step4Ok = false;
+            }
+        }
+
+        return step4Ok;
     }
 
     return true;
@@ -1247,9 +1379,19 @@ function nextFromStep(stepIdx) {
                 setWizardStep(stepIdx + 1);
             } else {
                 return res.json().then(function(data) {
-                    if (stepIdx === 4 && data && data.errors && data.errors.room_permission_form) {
-                        var errBox = document.getElementById('missingDocErrorBox');
-                        if (errBox) errBox.classList.remove('hidden');
+                    if (stepIdx === 4 && data && data.errors) {
+                        var fieldToRow = {
+                            room_permission_form: 'room_permission',
+                            work_permit_doc: 'work_permit',
+                            jsa_doc: 'jsa',
+                            ktp_doc: 'ktp',
+                            goods_in_out_doc: 'goods_in_out'
+                        };
+                        Object.keys(fieldToRow).forEach(function(fKey) {
+                            if (data.errors[fKey] && data.errors[fKey][0]) {
+                                setInlineErrorText('doc_err_' + fieldToRow[fKey], data.errors[fKey][0]);
+                            }
+                        });
                     }
                 });
             }
@@ -1449,11 +1591,19 @@ function addFirstMatchingEquipment() {
     }
 }
 
+function setEquipmentRowEnabled(idx, enabled) {
+    ['eq_id_', 'eq_qty_', 'eq_loc_mode_', 'eq_loc_val_'].forEach(function(prefix) {
+        var el = document.getElementById(prefix + idx);
+        if (el) el.disabled = !enabled;
+    });
+}
+
 function addEquipmentRow(idx) {
     var row = document.querySelector('[data-eq-row="' + idx + '"]');
     var qtyInput = document.getElementById('eq_qty_' + idx);
     if (!row || !qtyInput) return;
 
+    setEquipmentRowEnabled(idx, true);
     var max = Math.max(1, parseInt(row.getAttribute('data-eq-stock') || '1', 10));
     var isActive = row.getAttribute('data-eq-active') === '1' && !row.classList.contains('hidden');
     var parsed = parseInt(String(qtyInput.value || '0').trim(), 10);
@@ -1474,6 +1624,7 @@ function stepEqQty(idx, delta) {
     var qtyInput = document.getElementById('eq_qty_' + idx);
     if (!row || !qtyInput) return;
 
+    setEquipmentRowEnabled(idx, true);
     var max = Math.max(1, parseInt(row.getAttribute('data-eq-stock') || '1', 10));
     var parsed = parseInt(String(qtyInput.value).trim(), 10);
     var cur = (!isNaN(parsed) && parsed >= 1) ? parsed : 1;
@@ -1524,7 +1675,9 @@ function onEqQtyChange(idx) {
 function removeEquipmentRow(idx) {
     var row = document.querySelector('[data-eq-row="' + idx + '"]');
     var qtyInput = document.getElementById('eq_qty_' + idx);
-    if (qtyInput) qtyInput.value = '0';
+    if (qtyInput) qtyInput.value = '1';
+    setEquipmentRowEnabled(idx, false);
+    setInlineErrorText('err_eq_loc_' + idx, '');
     if (row) {
         row.setAttribute('data-eq-active', '0');
         row.classList.add('hidden');
@@ -1627,35 +1780,41 @@ function setGoodsInOut(isYes) {
     updateDocCounter();
 }
 
-/* Document upload handlers */
-function triggerDocUpload(key) {
-    var input = document.getElementById('file_' + key);
-    if (input) input.click();
+/* Document row handlers (Upload, View file (size), Replace, Remove) */
+function escapeDocAttr(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
 }
 
-function triggerNextMissingDocUpload() {
+function getRequiredMessageForDocKey(key) {
+    if (key === 'room_permission') return errMessages.roomPermissionRequired;
     var hasVendor = document.getElementById('input_has_vendor').value === '1';
     var hasGoods  = document.getElementById('input_has_goods_in_out').value === '1';
-    var order = ['room_permission'];
-    if (hasVendor) {
-        order.push('work_permit', 'jsa', 'ktp');
-        if (hasGoods) order.push('goods_in_out');
-    }
-    order.push('event_layout', 'event_rundown');
+    if (!hasVendor) return '';
+    if (key === 'work_permit') return errMessages.vendorDocWorkPermit;
+    if (key === 'jsa') return errMessages.vendorDocJsa;
+    if (key === 'ktp') return errMessages.vendorDocKtp;
+    if (key === 'goods_in_out' && hasGoods) return errMessages.vendorDocGoods;
+    return '';
+}
 
-    for (var i = 0; i < order.length; i++) {
-        if (!uploadedDocs[order[i]]) {
-            triggerDocUpload(order[i]);
-            return;
-        }
+function triggerDocUpload(key) {
+    var input = document.getElementById('file_' + key);
+    if (input) {
+        input.value = '';
+        input.click();
     }
-    triggerDocUpload('room_permission');
 }
 
 function markDocRowAttached(key, docInfo) {
     uploadedDocs[key] = docInfo;
     var sizeKb = docInfo.size_kb || docInfo.size || 'Attached';
     var fileName = docInfo.name || key;
+    var viewUrl = docInfo.view_url || (draftRowBaseUrl + '/' + encodeURIComponent(key));
 
     var statusCell = document.getElementById('doc_status_' + key);
     var actionCell = document.getElementById('doc_action_' + key);
@@ -1663,43 +1822,89 @@ function markDocRowAttached(key, docInfo) {
         statusCell.innerHTML = '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Attached</span>';
     }
     if (actionCell) {
-        actionCell.innerHTML = '<button type="button" onclick="triggerDocUpload(\'' + key + '\')" class="text-xs font-bold text-[#5B2BD6] hover:underline cursor-pointer" title="' + fileName + '">View file (' + sizeKb + ')</button>';
+        actionCell.innerHTML =
+            '<div class="inline-flex flex-wrap items-center justify-end gap-2">' +
+                '<a href="' + escapeDocAttr(viewUrl) + '" target="_blank" class="text-xs font-bold text-[#5B2BD6] hover:underline whitespace-nowrap" title="' + escapeDocAttr(fileName) + '">View file (' + escapeDocAttr(sizeKb) + ')</a>' +
+                '<button type="button" onclick="triggerDocUpload(\'' + key + '\')" class="px-2.5 py-1 rounded-lg border border-[#E6E8F0] bg-white hover:border-[#5B2BD6] text-xs font-bold text-[#1F0B3D] cursor-pointer">Replace</button>' +
+                '<button type="button" onclick="removeDocRow(\'' + key + '\')" class="px-2.5 py-1 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-xs font-bold text-red-700 cursor-pointer">Remove</button>' +
+            '</div>';
     }
 
-    if (key === 'room_permission') {
-        var errBox = document.getElementById('missingDocErrorBox');
-        if (errBox) errBox.classList.add('hidden');
+    setInlineErrorText('doc_err_' + key, '');
+}
+
+function markDocRowMissing(key) {
+    uploadedDocs[key] = null;
+    var input = document.getElementById('file_' + key);
+    if (input) input.value = '';
+
+    var statusCell = document.getElementById('doc_status_' + key);
+    var actionCell = document.getElementById('doc_action_' + key);
+    if (statusCell) {
+        statusCell.innerHTML = '<span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Missing</span>';
+    }
+    if (actionCell) {
+        actionCell.innerHTML =
+            '<button type="button" onclick="triggerDocUpload(\'' + key + '\')" class="px-3.5 py-1.5 rounded-lg border border-[#E6E8F0] bg-white hover:border-[#5B2BD6] text-xs font-bold text-[#1F0B3D] cursor-pointer">Upload</button>';
+    }
+}
+
+function removeDocRow(key) {
+    var deleteUrl = draftRowBaseUrl + '/' + encodeURIComponent(key);
+    if (typeof window.fetch === 'function') {
+        fetch(deleteUrl, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': csrfToken,
+                'Accept': 'application/json'
+            }
+        }).then(function(res) {
+            if (!res.ok) {
+                return res.json().then(function(errData) {
+                    var msg = (errData && errData.message) ? errData.message : 'Unable to remove document.';
+                    setInlineErrorText('doc_err_' + key, msg);
+                });
+            }
+            markDocRowMissing(key);
+            updateDocCounter();
+            var reqMsg = getRequiredMessageForDocKey(key);
+            setInlineErrorText('doc_err_' + key, reqMsg);
+        }).catch(function() {});
+    } else {
+        markDocRowMissing(key);
+        updateDocCounter();
     }
 }
 
 function onDocFileSelected(key, inputEl) {
     if (!inputEl.files || inputEl.files.length === 0) return;
-    var f = inputEl.files[0];
-    var sizeKb = (f.size / 1024).toFixed(1) + ' KB';
-    var info = { name: f.name, size: sizeKb, size_kb: sizeKb, count: inputEl.files.length };
+    var allowedExts = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'jpg', 'jpeg', 'png'];
+    var maxBytes = 5242880; // 5 MB
 
-    markDocRowAttached(key, info);
-
-    var dzText = document.getElementById('dropzoneLatestFileText');
-    if (dzText) {
-        dzText.classList.remove('hidden');
-        dzText.textContent = '✓ ' + f.name + ' (' + sizeKb + ') selected';
+    for (var fi = 0; fi < inputEl.files.length; fi++) {
+        var checkF = inputEl.files[fi];
+        var parts = checkF.name.split('.');
+        var ext = parts.length > 1 ? (parts.pop() || '').toLowerCase() : '';
+        if (allowedExts.indexOf(ext) === -1) {
+            setInlineErrorText('doc_err_' + key, errMessages.docWrongType);
+            inputEl.value = '';
+            return;
+        }
+        if (checkF.size > maxBytes) {
+            setInlineErrorText('doc_err_' + key, errMessages.docTooLarge);
+            inputEl.value = '';
+            return;
+        }
     }
+    setInlineErrorText('doc_err_' + key, '');
 
-    updateDocCounter();
+    var f = inputEl.files[0];
 
-    // Persist file to server draft immediately (A2)
     if (typeof window.fetch === 'function' && draftUploadUrl) {
         var fd = new FormData();
         fd.append('room_id', String(roomId));
         fd.append('doc_key', key);
-        if (key === 'ktp' && inputEl.files.length > 1) {
-            for (var i = 0; i < inputEl.files.length; i++) {
-                fd.append('files[]', inputEl.files[i]);
-            }
-        } else {
-            fd.append('file', f);
-        }
+        fd.append('file', f);
 
         fetch(draftUploadUrl, {
             method: 'POST',
@@ -1709,13 +1914,23 @@ function onDocFileSelected(key, inputEl) {
             },
             body: fd
         }).then(function(res) {
-            return res.ok ? res.json() : null;
+            inputEl.value = '';
+            if (!res.ok) {
+                return res.json().then(function(errData) {
+                    var firstMsg = errData && errData.message ? errData.message : errMessages.docWrongType;
+                    setInlineErrorText('doc_err_' + key, firstMsg);
+                    return null;
+                });
+            }
+            return res.json();
         }).then(function(data) {
             if (data && data.ok && data.doc) {
                 markDocRowAttached(key, data.doc);
                 updateDocCounter();
             }
-        }).catch(function() {});
+        }).catch(function() {
+            inputEl.value = '';
+        });
     }
 }
 
@@ -1763,9 +1978,8 @@ function populateReviewCards() {
     document.getElementById('rev_participants').textContent = (document.getElementById('participant_count').value || '0') + ' attendees';
 
     // 2. Setup
-    var setupSel = document.getElementById('room_setup');
-    document.getElementById('rev_setup').textContent = setupSel && setupSel.options[setupSel.selectedIndex] ? setupSel.options[setupSel.selectedIndex].text : 'Standard Classroom';
-    document.getElementById('rev_setup_note').textContent = document.getElementById('setup_note').value || 'None';
+    var setupNoteEl = document.getElementById('setup_note');
+    document.getElementById('rev_setup_note').textContent = (setupNoteEl && setupNoteEl.value) ? setupNoteEl.value : 'None';
 
     // 3. Equipment
     var eqList = [];

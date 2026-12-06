@@ -37,7 +37,7 @@ class BookingTimeRules
         }
 
         if ($endMinutes <= $startMinutes) {
-            return 'Choose an end time after the start time.';
+            return __('errors_myspace.event.end_after_start');
         }
 
         $durationMinutes = $endMinutes - $startMinutes;
@@ -47,7 +47,10 @@ class BookingTimeRules
 
         $hours = RoomHours::forRoom($room);
         if ($startMinutes < $hours['open'] || $endMinutes > $hours['close']) {
-            return "Outside operating hours ({$hours['open_time']}–{$hours['close_time']}).";
+            return __('errors_myspace.event.outside_hours', [
+                'open' => $hours['open_time'],
+                'close' => $hours['close_time'],
+            ]);
         }
 
         $maxHours = $room->max_booking_hours;
@@ -74,7 +77,7 @@ class BookingTimeRules
             for ($m = $startMinutes; $m < $endMinutes; $m += 30) {
                 $cell = $cellsByStart[$m] ?? null;
                 if (! $cell || strtolower((string) ($cell['status'] ?? '')) !== 'available') {
-                    return 'This time overlaps another booking.';
+                    return __('errors_myspace.event.overlap');
                 }
             }
         }

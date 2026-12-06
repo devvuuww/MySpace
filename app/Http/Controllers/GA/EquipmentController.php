@@ -62,7 +62,8 @@ class EquipmentController extends Controller
         $validated = $request->validated();
 
         if ($request->hasFile('photo')) {
-            $validated['photo'] = $request->file('photo')->store('equipment', 'public');
+            $ext = strtolower((string) ($request->file('photo')->getClientOriginalExtension() ?: $request->file('photo')->guessExtension() ?: 'jpg'));
+            $validated['photo'] = $request->file('photo')->storeAs('equipment', bin2hex(random_bytes(16)) . '.' . $ext, 'public');
         }
 
         $validated['is_active'] = $request->boolean('is_active', true);
@@ -96,7 +97,8 @@ class EquipmentController extends Controller
         $validated = $request->validated();
 
         if ($request->hasFile('photo')) {
-            $validated['photo'] = $request->file('photo')->store('equipment', 'public');
+            $ext = strtolower((string) ($request->file('photo')->getClientOriginalExtension() ?: $request->file('photo')->guessExtension() ?: 'jpg'));
+            $validated['photo'] = $request->file('photo')->storeAs('equipment', bin2hex(random_bytes(16)) . '.' . $ext, 'public');
         }
 
         $validated['is_active'] = $request->boolean('is_active', true);

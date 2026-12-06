@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Models\Room;
 use App\Models\User;
+use App\Support\UploadedDocumentValidator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -30,8 +31,8 @@ class StoreRoomRequest extends FormRequest
             'fixed_assets' => ['nullable', 'string'],
             'room_rules' => ['nullable', 'string'],
             'facility_rules' => ['nullable', 'string'],
-            'photo' => ['nullable', 'file', 'image', 'max:5120'],
-            'layout_image' => ['nullable', 'file', 'image', 'max:5120'],
+            'photo' => ['nullable', 'file', 'max:5120'],
+            'layout_image' => ['nullable', 'file', 'max:5120'],
             'status' => ['nullable', 'string', Rule::in([Room::AVAILABLE, Room::CLOSED, Room::UNDER_RENOVATION])],
             'is_active' => ['nullable', 'boolean'],
         ];
@@ -40,8 +41,41 @@ class StoreRoomRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'capacity.min' => 'Room capacity must be a positive integer (at least 1 person).',
-            'lead_time_days.min' => 'Lead time must be at least 1 day.',
+            'name.required' => __('errors_myspace.ga.room_name_required'),
+            'building.required' => __('errors_myspace.ga.room_building_required'),
+            'capacity.required' => __('errors_myspace.ga.room_capacity_required'),
+            'capacity.integer' => __('errors_myspace.ga.room_capacity_min'),
+            'capacity.min' => __('errors_myspace.ga.room_capacity_min'),
+            'dimensions.required' => __('errors_myspace.ga.room_dimensions_required'),
+            'operating_hours.required' => __('errors_myspace.ga.room_operating_hours_required'),
+            'lead_time_days.required' => __('errors_myspace.ga.room_lead_time_required'),
+            'lead_time_days.integer' => __('errors_myspace.ga.room_lead_time_min'),
+            'lead_time_days.min' => __('errors_myspace.ga.room_lead_time_min'),
+            'photo.file' => __('errors_myspace.documents.wrong_file_type'),
+            'photo.max' => __('errors_myspace.documents.file_too_large'),
+            'photo.uploaded' => __('errors_myspace.documents.file_too_large'),
+            'layout_image.file' => __('errors_myspace.documents.wrong_file_type'),
+            'layout_image.max' => __('errors_myspace.documents.file_too_large'),
+            'layout_image.uploaded' => __('errors_myspace.documents.file_too_large'),
         ];
+    }
+
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($v) {
+            foreach (['photo', 'layout_image'] as $field) {
+                if ($v->errors()->has($field) || ! $this->hasFile($field)) {
+                    continue;
+                }
+                $err = UploadedDocumentValidator::validate(
+                    $this->file($field),
+                    __('errors_myspace.documents.wrong_file_type'),
+                    __('errors_myspace.documents.file_too_large')
+                );
+                if ($err !== null) {
+                    $v->errors()->add($field, $err);
+                }
+            }
+        });
     }
 }

@@ -35,8 +35,12 @@ class StoreSemesterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'The semester name is mandatory.',
-            'end_date.after' => 'The semester end date must be after the start date.',
+            'name.required' => __('errors_myspace.ga.semester_name_required'),
+            'start_date.required' => __('errors_myspace.event.date_required'),
+            'start_date.date' => __('errors_myspace.event.date_required'),
+            'end_date.required' => __('errors_myspace.event.date_required'),
+            'end_date.date' => __('errors_myspace.event.date_required'),
+            'end_date.after' => __('errors_myspace.ga.semester_end_after_start'),
         ];
     }
 }

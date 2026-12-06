@@ -27,7 +27,7 @@ class UpdateProfileRequest extends FormRequest
             'phone' => ['required', 'string', 'max:20'],
             'npm_nik' => ['required', 'string', 'max:30'],
             'faculty_unit' => ['nullable', 'string', 'max:150'],
-            'faculty_unit_id' => ['nullable', 'integer', 'exists:faculty_units,id'],
+            'faculty_unit_id' => ['required_without:faculty_unit', 'nullable', 'integer', 'exists:faculty_units,id'],
             'study_program' => ['nullable', 'string', 'max:100'],
             'requester_type' => [
                 'nullable',
@@ -39,6 +39,18 @@ class UpdateProfileRequest extends FormRequest
                     RoomBooking::STAFF,
                 ]),
             ],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'name.required' => __('errors_myspace.profile.name_required'),
+            'npm_nik.required' => __('errors_myspace.profile.npm_nik_required'),
+            'faculty_unit_id.required_without' => __('errors_myspace.profile.faculty_required'),
+            'faculty_unit_id.integer' => __('errors_myspace.profile.faculty_required'),
+            'faculty_unit_id.exists' => __('errors_myspace.profile.faculty_required'),
+            'phone.required' => __('errors_myspace.profile.phone_required'),
         ];
     }
 }

@@ -579,9 +579,6 @@
                 <x-card padding="p-6" class="border-[#E6E8F0]">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-bold uppercase tracking-wider text-[#6B7280]">Your selection</span>
-                        <span id="selectionEligibleChip" class="{{ $isInitialSelectionValid ? 'inline-flex' : 'hidden' }} items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            Eligible Slot
-                        </span>
                     </div>
 
                     <div id="selectionTimeDisplay" class="text-xl font-extrabold text-[#1F0B3D] mt-1">
@@ -743,7 +740,6 @@ function updateSelectionCard(dateStr, startTime, endTime, durationLabel, isValid
     var startInput = document.getElementById('selected_start_time');
     var endInput = document.getElementById('selected_end_time');
     var timeDisplay = document.getElementById('selectionTimeDisplay');
-    var chip = document.getElementById('selectionEligibleChip');
     var bookBtn = document.getElementById('bookSlotBtn');
 
     var ok = !!(isRoomBookableFlag && isValidSelection && dateStr && startTime && endTime);
@@ -756,15 +752,6 @@ function updateSelectionCard(dateStr, startTime, endTime, durationLabel, isValid
         timeDisplay.textContent = ok
             ? ('Selected: ' + startTime + '–' + endTime + (durationLabel ? ' (' + durationLabel + ')' : ''))
             : 'Pilih jam mulai dan selesai untuk melanjutkan.';
-    }
-
-    if (chip) {
-        if (ok) {
-            chip.textContent = 'Eligible Slot';
-            chip.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
-        } else {
-            chip.className = 'hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
-        }
     }
 
     if (bookBtn) {

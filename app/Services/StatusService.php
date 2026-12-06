@@ -110,6 +110,8 @@ class StatusService
                 } else {
                     $historyReason = "Approved by GA Staff - Requester agreed to the setup ({$setupConflict->room_setup})";
                 }
+            } elseif (! empty(trim((string) $overrideReason))) {
+                $historyReason = 'Approved by GA Staff (Setup conflict override: ' . trim((string) $overrideReason) . ')';
             }
 
             $prevStatus = $booking->status;

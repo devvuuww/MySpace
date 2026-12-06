@@ -94,12 +94,14 @@ class RoomController extends Controller
 
         $photo = null;
         if ($request->hasFile('photo')) {
-            $photo = $request->file('photo')->store('rooms/photos', 'public');
+            $ext = strtolower((string) ($request->file('photo')->getClientOriginalExtension() ?: $request->file('photo')->guessExtension() ?: 'jpg'));
+            $photo = $request->file('photo')->storeAs('rooms/photos', bin2hex(random_bytes(16)) . '.' . $ext, 'public');
         }
 
         $layoutImage = null;
         if ($request->hasFile('layout_image')) {
-            $layoutImage = $request->file('layout_image')->store('rooms/layouts', 'public');
+            $ext = strtolower((string) ($request->file('layout_image')->getClientOriginalExtension() ?: $request->file('layout_image')->guessExtension() ?: 'jpg'));
+            $layoutImage = $request->file('layout_image')->storeAs('rooms/layouts', bin2hex(random_bytes(16)) . '.' . $ext, 'public');
         }
 
         $code = $request->input('code') ?: strtoupper(Str::slug($validated['name'])) . '-' . random_int(10, 99);
@@ -158,11 +160,13 @@ class RoomController extends Controller
         ];
 
         if ($request->hasFile('photo')) {
-            $payload['photo'] = $request->file('photo')->store('rooms/photos', 'public');
+            $ext = strtolower((string) ($request->file('photo')->getClientOriginalExtension() ?: $request->file('photo')->guessExtension() ?: 'jpg'));
+            $payload['photo'] = $request->file('photo')->storeAs('rooms/photos', bin2hex(random_bytes(16)) . '.' . $ext, 'public');
         }
 
         if ($request->hasFile('layout_image')) {
-            $payload['layout_image'] = $request->file('layout_image')->store('rooms/layouts', 'public');
+            $ext = strtolower((string) ($request->file('layout_image')->getClientOriginalExtension() ?: $request->file('layout_image')->guessExtension() ?: 'jpg'));
+            $payload['layout_image'] = $request->file('layout_image')->storeAs('rooms/layouts', bin2hex(random_bytes(16)) . '.' . $ext, 'public');
         }
 
         if ($category->requires_checkin && empty($room->qr_token)) {

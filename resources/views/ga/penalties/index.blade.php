@@ -49,8 +49,14 @@
 
                 <div class="sm:text-right">
                     @if($userStanding === 'Blacklisted' && $userBlacklist)
+                        @php
+                            $gaUserBlDays = ((int) $userBlacklist->start_date->copy()->startOfDay()->diffInDays($userBlacklist->end_date->copy()->startOfDay())) + 1;
+                        @endphp
                         <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-200">
                             Blacklisted until {{ $userBlacklist->end_date->format('d M Y') }}
+                        </div>
+                        <div class="text-xs font-semibold text-red-800 mt-1">
+                            {{ $gaUserBlDays }} {{ \Illuminate\Support\Str::plural('day', $gaUserBlDays) }}, from {{ $userBlacklist->start_date->format('d M Y') }} to {{ $userBlacklist->end_date->format('d M Y') }}
                         </div>
                         @if($userBlacklistReason)
                             <div class="text-xs text-red-700 font-medium mt-1">
@@ -160,9 +166,15 @@
                                 </td>
                                 <td>
                                     @if($activeBl)
-                                        <span class="text-xs font-bold text-red-700">
+                                        @php
+                                            $rowBlDays = ((int) $activeBl->start_date->copy()->startOfDay()->diffInDays($activeBl->end_date->copy()->startOfDay())) + 1;
+                                        @endphp
+                                        <div class="text-xs font-bold text-red-700">
                                             Active until {{ $activeBl->end_date->format('d M Y') }}
-                                        </span>
+                                        </div>
+                                        <div class="text-[11px] text-[#6B7280] mt-0.5">
+                                            {{ $rowBlDays }} {{ \Illuminate\Support\Str::plural('day', $rowBlDays) }}, from {{ $activeBl->start_date->format('d M Y') }} to {{ $activeBl->end_date->format('d M Y') }}
+                                        </div>
                                     @else
                                         <span class="text-gray-400">—</span>
                                     @endif
@@ -184,6 +196,45 @@
                 </div>
             @endif
         @endif
+    </div>
+
+    {{-- Read-only Campus Booking Penalty Rules Card --}}
+    <div class="card overflow-hidden mt-6">
+        <div class="px-6 py-4 border-b border-[#E6E8F0]">
+            <h2 class="text-base font-extrabold text-[#1F0B3D]">Campus Booking Penalty Rules</h2>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                    <tr class="border-b border-[#E6E8F0] bg-[#F9FAFC] text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
+                        <th class="py-3 px-6">Condition / Action</th>
+                        <th class="py-3 px-6 text-right">Policy Outcome</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#F1F2F6]">
+                    <tr>
+                        <td class="py-3 px-6 font-medium text-[#1F0B3D]">Cancel on H-1 or earlier</td>
+                        <td class="py-3 px-6 text-right font-bold text-emerald-700 text-xs">No penalty</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 px-6 font-medium text-[#1F0B3D]">Cancel on D-Day</td>
+                        <td class="py-3 px-6 text-right font-bold text-amber-700 text-xs">Violation</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 px-6 font-medium text-[#1F0B3D]">Confirmed no-show</td>
+                        <td class="py-3 px-6 text-right font-bold text-amber-700 text-xs">Violation</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 px-6 font-medium text-[#1F0B3D]">First violation</td>
+                        <td class="py-3 px-6 text-right font-bold text-amber-700 text-xs">Warning</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 px-6 font-medium text-[#1F0B3D]">Later violations</td>
+                        <td class="py-3 px-6 text-right font-bold text-red-700 text-xs">Blacklist for one semester period</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 @endsection

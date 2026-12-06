@@ -130,7 +130,7 @@ class AuditoriumLeadTimeTest extends TestCase
 
         $response->assertSessionHasErrors('event_date');
         $errorMsg = session('errors')->first('event_date');
-        $this->assertStringContainsString('at least 5 days in advance', $errorMsg);
+        $this->assertStringContainsString('at least 5 days ahead', $errorMsg);
         $this->assertStringContainsString('03 Dec 2026', $errorMsg);
         $this->assertNull(RoomBooking::where('event_name', 'B112 Too Early Dec 2')->first());
     }

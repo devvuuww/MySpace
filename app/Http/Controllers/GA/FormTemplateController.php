@@ -4,11 +4,15 @@ namespace App\Http\Controllers\GA;
 
 use App\Http\Controllers\Controller;
 use App\Models\FormTemplate;
+use App\Support\UploadedDocumentValidator;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class FormTemplateController extends Controller
@@ -22,6 +26,61 @@ class FormTemplateController extends Controller
             'GOODS_IN_OUT', 'GOODS_IN_OUT_FORM' => FormTemplate::GOODS_IN_OUT_FORM,
             default => strtoupper((string) $key),
         };
+    }
+
+    protected function validateUploadedTemplate(Request $request, array $extraRules = [], array $extraMessages = []): UploadedFile
+    {
+        $rules = array_merge($extraRules, [
+            'file' => ['required', 'file', 'max:5120'],
+        ]);
+
+        $messages = array_merge($extraMessages, [
+            'file.required' => __('errors_myspace.ga.template_required'),
+            'file.file' => __('errors_myspace.documents.wrong_file_type'),
+            'file.max' => __('errors_myspace.documents.file_too_large'),
+            'file.uploaded' => __('errors_myspace.documents.file_too_large'),
+        ]);
+
+        $validator = Validator::make($request->all(), $rules, $messages);
+
+        $validator->after(function ($v) use ($request) {
+            if ($v->errors()->has('file') || ! $request->hasFile('file')) {
+                return;
+            }
+
+            $err = UploadedDocumentValidator::validate(
+                $request->file('file'),
+                __('errors_myspace.documents.wrong_file_type'),
+                __('errors_myspace.documents.file_too_large')
+            );
+
+            if ($err !== null) {
+                $v->errors()->add('file', $err);
+            }
+        });
+
+        if ($validator->fails()) {
+            throw new ValidationException($validator);
+        }
+
+        return $request->file('file');
+    }
+
+    protected function storeWithOriginalExtension(UploadedFile $file, string $templateName, string $docType, ?string $previousPath = null): string
+    {
+        if ($previousPath && Storage::disk('local')->exists($previousPath)) {
+            Storage::disk('local')->delete($previousPath);
+        }
+
+        $ext = strtolower((string) ($file->getClientOriginalExtension() ?: $file->guessExtension() ?: 'pdf'));
+        $safeBaseName = trim((string) preg_replace('/[\/\\\\:*?"<>|]+/', '-', $templateName));
+        if ($safeBaseName === '') {
+            $safeBaseName = $docType;
+        }
+
+        $fileNameWithExt = $safeBaseName . '.' . $ext;
+
+        return $file->storeAs('templates', $fileNameWithExt, 'local');
     }
 
     public function index(): View
@@ -49,14 +108,16 @@ class FormTemplateController extends Controller
     {
         $rawType = $request->input('document_type', $request->input('template_key'));
         $docType = $this->normalizeDocType($rawType);
-        $templateName = $request->input('template_name', $request->input('display_name'));
+        $templateName = (string) $request->input('template_name', $request->input('display_name', $docType));
 
         $request->merge([
             'document_type' => $docType,
             'template_name' => $templateName,
         ]);
 
-        $request->validate([
+        $existing = FormTemplate::where('document_type', $docType)->first();
+
+        $file = $this->validateUploadedTemplate($request, [
             'document_type' => [
                 'required',
                 Rule::in([
@@ -65,20 +126,20 @@ class FormTemplateController extends Controller
                     FormTemplate::JSA,
                     FormTemplate::GOODS_IN_OUT_FORM,
                 ]),
-                'unique:form_templates,document_type',
             ],
             'template_name' => ['required', 'string', 'max:150'],
-            'file' => ['required', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png', 'max:10240'],
         ]);
 
-        $path = $request->file('file')->store('templates', 'local');
+        $path = $this->storeWithOriginalExtension($file, $templateName, $docType, $existing?->file_name);
 
-        FormTemplate::create([
-            'template_name' => $templateName,
-            'document_type' => $docType,
-            'file_name' => $path,
-            'uploaded_at' => Carbon::now('Asia/Jakarta'),
-        ]);
+        FormTemplate::updateOrCreate(
+            ['document_type' => $docType],
+            [
+                'template_name' => $templateName,
+                'file_name' => $path,
+                'uploaded_at' => Carbon::now('Asia/Jakarta'),
+            ]
+        );
 
         return redirect()->route('ga.templates.index')
             ->with('success', "Template '{$templateName}' uploaded successfully.");
@@ -86,15 +147,14 @@ class FormTemplateController extends Controller
 
     public function update(Request $request, FormTemplate $template): RedirectResponse
     {
-        $request->validate([
-            'file' => ['required', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png', 'max:10240'],
-        ]);
+        $file = $this->validateUploadedTemplate($request);
 
-        if ($template->file_name && Storage::disk('local')->exists($template->file_name)) {
-            Storage::disk('local')->delete($template->file_name);
-        }
-
-        $path = $request->file('file')->store('templates', 'local');
+        $path = $this->storeWithOriginalExtension(
+            $file,
+            (string) ($template->template_name ?: $template->document_type),
+            (string) $template->document_type,
+            $template->file_name
+        );
 
         $template->update([
             'file_name' => $path,

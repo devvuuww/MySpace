@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\User;
+use App\Support\UploadedDocumentValidator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreEquipmentRequest extends FormRequest
@@ -21,7 +22,7 @@ class StoreEquipmentRequest extends FormRequest
             'detail' => ['nullable', 'string', 'max:255'],
             'category' => ['required', 'string', 'max:50'],
             'total_stock' => ['required', 'integer', 'min:0'],
-            'photo' => ['nullable', 'file', 'image', 'max:5120'],
+            'photo' => ['nullable', 'file', 'max:5120'],
             'is_active' => ['nullable', 'boolean'],
         ];
     }
@@ -29,8 +30,32 @@ class StoreEquipmentRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'total_stock.min' => 'Total stock must be a non-negative integer (0 or more).',
-            'standard_name.unique' => 'An equipment item with this standard name already exists.',
+            'standard_name.required' => __('errors_myspace.ga.equipment_name_required'),
+            'standard_name.unique' => __('errors_myspace.ga.equipment_name_unique'),
+            'category.required' => __('errors_myspace.ga.equipment_category_required'),
+            'total_stock.required' => __('errors_myspace.ga.equipment_stock_required'),
+            'total_stock.integer' => __('errors_myspace.ga.equipment_stock_min'),
+            'total_stock.min' => __('errors_myspace.ga.equipment_stock_min'),
+            'photo.file' => __('errors_myspace.documents.wrong_file_type'),
+            'photo.max' => __('errors_myspace.documents.file_too_large'),
+            'photo.uploaded' => __('errors_myspace.documents.file_too_large'),
         ];
+    }
+
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($v) {
+            if ($v->errors()->has('photo') || ! $this->hasFile('photo')) {
+                return;
+            }
+            $err = UploadedDocumentValidator::validate(
+                $this->file('photo'),
+                __('errors_myspace.documents.wrong_file_type'),
+                __('errors_myspace.documents.file_too_large')
+            );
+            if ($err !== null) {
+                $v->errors()->add('photo', $err);
+            }
+        });
     }
 }

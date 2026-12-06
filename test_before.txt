@@ -1,254 +1,300 @@
 
    PASS  Tests\Unit\ExampleTest
-  ✓ that true is true                                                                                            0.01s  
+  ✓ that true is true
+
+   PASS  Tests\Feature\AllUploadsTest
+  ✓ a booking and banner uploads accept pdf docx xlsx jpg and png                                                0.58s  
+  ✓ b exe php and renamed exe are rejected with wrong type message                                               0.06s  
+  ✓ c five mb accepted and five point one mb rejected                                                            0.07s  
+  ✓ d replace keeps one row and deletes old file from storage                                                    0.09s  
+  ✓ e remove sets row to missing and blocks submit while required file is missing                                0.08s  
+  ✓ f replace and remove return 403 for another user and are refused after submit                                0.17s  
+  ✓ g ga template upload accepts same formats and requester download returns same content type                   0.13s  
+  ✓ h requested room setup removed and setup note preserved on review and detail pages                           0.39s  
 
    PASS  Tests\Feature\AuditoriumLeadTimeTest
-  ✓ a b112 with lead time 5 rejects booking for 2 dec 2026 with lead time message                                0.70s  
-  ✓ b b112 accepts booking for 3 dec 2026                                                                        0.14s  
-  ✓ c classroom with lead time 3 still accepts booking for 1 dec 2026                                            0.14s  
+  ✓ a b112 with lead time 5 rejects booking for 2 dec 2026 with lead time message                                0.11s  
+  ✓ b b112 accepts booking for 3 dec 2026                                                                        0.18s  
+  ✓ c classroom with lead time 3 still accepts booking for 1 dec 2026                                            0.11s  
+
+   PASS  Tests\Feature\BlacklistPeriodTest
+  ✓ a semester 17 aug 2026 to 9 jan 2027 second violation on 3 dec 2026 gives 27 apr 2027                        0.09s  
+  ✓ b first violation gives warning only and no blacklist row                                                    0.03s  
+  ✓ c later violation while blacklist is active keeps one row and later end date                                 0.07s  
+  ✓ d violation with no configured semester records no penalty and shows message                                 0.12s  
+  ✓ e blacklist blocks room booking and not banner requests                                                      0.13s  
+  ✓ f penalties page contains blacklist for one semester period and not semester end                             0.08s  
 
    PASS  Tests\Feature\BlacklistRuleTest
-  ✓ first confirmed violation produces warning and no blacklist                                                  0.07s  
-  ✓ second confirmed violation creates blacklist with semester a period length                                   0.08s  
-  ✓ no semester at all throws exception and creates nothing                                                      0.05s  
-  ✓ blacklisted user cannot book room but can submit banner request                                              0.12s  
+  ✓ first confirmed violation produces warning and no blacklist                                                  0.06s  
+  ✓ second confirmed violation creates blacklist with semester a period length                                   0.04s  
+  ✓ no semester at all throws exception and creates nothing                                                      0.06s  
+  ✓ blacklisted user cannot book room but can submit banner request                                              0.07s  
 
    PASS  Tests\Feature\BookingFeatureTest
   ✓ incomplete profile redirects to complete page                                                                0.06s  
-  ✓ lead time rejection                                                                                          0.05s  
-  ✓ successful booking submission                                                                                0.09s  
+  ✓ lead time rejection                                                                                          0.17s  
+  ✓ successful booking submission                                                                                0.16s  
 
    PASS  Tests\Feature\BookingSubmitTest
-  ✓ two bookings generate different sequential reference numbers                                                 0.12s  
-  ✓ has vendor boolean and description are saved in correct columns                                              0.15s  
+  ✓ two bookings generate different sequential reference numbers                                                 0.18s  
+  ✓ has vendor boolean and description are saved in correct columns                                              0.26s  
 
    PASS  Tests\Feature\BookingWindowTest
   ✓ a classroom with lead time 3 has earliest 28 nov 2026                                                        0.06s  
-  ✓ b auditorium with lead time 5 has earliest 30 nov 2026                                                       0.05s  
-  ✓ c get rooms with no date shows availability on 28 nov 2026                                                   0.12s  
-  ✓ d get home with no date shows schedule for 28 nov 2026                                                       0.10s  
-  ✓ e room with lead 3 and chosen date 26 nov shows not bookable until 28 nov 2026                               0.08s  
-  ✓ f get room detail with no date selects 28 nov for classroom and disables 26 nov                              0.07s  
-  ✓ g booking for 27 nov on classroom is refused by server with lead time message                                0.05s  
+  ✓ b auditorium with lead time 5 has earliest 30 nov 2026                                                       0.07s  
+  ✓ c get rooms with no date shows availability on 28 nov 2026                                                   0.28s  
+  ✓ d get home with no date shows schedule for 28 nov 2026                                                       0.09s  
+  ✓ e room with lead 3 and chosen date 26 nov shows not bookable until 28 nov 2026                               0.14s  
+  ✓ f get room detail with no date selects 28 nov for classroom and disables 26 nov                              0.13s  
+  ✓ g booking for 27 nov on classroom is refused by server with lead time message                                0.13s  
 
    PASS  Tests\Feature\BookingWizardFixTest
-  ✓ a1 validate step blocks incomplete steps and requires signed room permission form                            0.07s  
-  ✓ a2 and a5 draft documents persist across validation errors and wizard opens on error step                    0.43s  
-  ✓ a3 a4 a6 wizard js handlers and end to end sent step                                                         0.47s  
+  ✓ a1 validate step blocks incomplete steps and requires signed room permission form                            0.12s  
+  ✓ a2 and a5 draft documents persist across validation errors and wizard opens on error step                    0.73s  
+  ✓ a3 a4 a6 wizard js handlers and end to end sent step                                                         0.53s  
 
    PASS  Tests\Feature\BusinessRulesTest
-  ✓ a two bookings in same month get ms yymm 0001 and 0002                                                       0.17s  
-  ✓ b d502 lead time 7 refuses 6 days and accepts 7 days                                                         0.13s  
+  ✓ a two bookings in same month get ms yymm 0001 and 0002                                                       0.23s  
+  ✓ b d502 lead time 7 refuses 6 days and accepts 7 days                                                         0.17s  
   ✓ c overlap blocks pending and approved and ignores rejected cancelled released                                0.09s  
   ✓ d equipment stock overlapping and non overlapping windows                                                    0.07s  
-  ✓ e setup conflict blocks approval until agreed or setups match                                                0.11s  
-  ✓ f penalty cumulative warning then blacklist then single row extension                                        0.09s  
-  ✓ g no semester throws exception and leaves booking unchanged                                                  0.08s  
-  ✓ h blacklisted user cannot book room but can submit banner                                                    0.13s  
-  ✓ i event day cancel without confirm changes nothing and h1 cancel creates no violation                        0.10s  
-  ✓ j checkin window and owner rules                                                                             0.14s  
-  ✓ k no show flag and ga verification empty vs in use                                                           0.11s  
+  ✓ e setup conflict blocks approval until agreed or setups match                                                0.16s  
+  ✓ f penalty cumulative warning then blacklist then single row extension                                        0.08s  
+  ✓ g no semester throws exception and leaves booking unchanged                                                  0.07s  
+  ✓ h blacklisted user cannot book room but can submit banner                                                    0.19s  
+  ✓ i event day cancel without confirm changes nothing and h1 cancel creates no violation                        0.18s  
+  ✓ j checkin window and owner rules                                                                             0.17s  
+  ✓ k no show flag and ga verification empty vs in use                                                           0.15s  
   ✓ l daily recap skipped on saturday holiday and when nothing pending                                           0.08s  
-  ✓ m urgency boundaries for classroom and auditorium                                                            0.07s  
-  ✓ n requester cannot open another requesters booking document or banner                                        0.10s  
+  ✓ m urgency boundaries for classroom and auditorium                                                            0.02s  
+  ✓ n requester cannot open another requesters booking document or banner                                        0.19s  
 
    PASS  Tests\Feature\CalendarNavigationTest
-  ✓ a classroom december 2026 calendar statuses                                                                  0.07s  
-  ✓ b classroom november 2026 lead time statuses                                                                 0.05s  
-  ✓ c january 2027 every day is closed window                                                                    0.05s  
-  ✓ d auditorium lead time statuses                                                                              0.08s  
-  ✓ e invalid month returns 422                                                                                  0.08s  
+  ✓ a classroom december 2026 calendar statuses                                                                  0.12s  
+  ✓ b classroom november 2026 lead time statuses                                                                 0.04s  
+  ✓ c january 2027 every day is closed window                                                                    0.10s  
+  ✓ d auditorium lead time statuses                                                                              0.12s  
+  ✓ e invalid month returns 422                                                                                  0.05s  
   ✓ f rooms day for closed date returns reason and no bookable slots                                             0.06s  
-  ✓ g guest gets redirected to login                                                                             0.04s  
+  ✓ g guest gets redirected to login                                                                             0.05s  
   ✓ h refresh on month 2027 01 opens january in closed window state                                              0.09s  
 
    PASS  Tests\Feature\CustomTimeBookingTest
-  ✓ a 10 00 to 12 00 is accepted for room open 07 00 to 21 00 with no bookings                                   0.10s  
-  ✓ b 10 00 to 10 30 is accepted                                                                                 0.09s  
-  ✓ c 10 00 to 10 15 is rejected as not on a 30 minute mark                                                      0.08s  
-  ✓ d end before start is rejected                                                                               0.07s  
-  ✓ e 20 30 to 22 30 is rejected for room closing at 22 00                                                       0.13s  
-  ✓ f d503 max 2 hours rejects 09 00 to 12 00                                                                    0.07s  
-  ✓ g existing approved 09 00 to 11 00 blocks 10 00 to 12 00 and does not name requester                         0.12s  
-  ✓ h same existing booking 09 00 to 11 00 does not block 11 00 to 12 00                                         0.11s  
-  ✓ i pending booking blocks its cells and rejected booking does not block                                       0.06s  
-  ✓ j equipment 12 mic total 8 booked 09 to 11 rejects 8 at 10 to 12 and accepts 8 at 11 to 13                   0.14s  
-  ✓ k room with empty operating hours falls back to 07 00 to 17 00 and logs warning                              0.07s  
-  ✓ l home with from 10 00 and to 12 00 shows bar and free hours value                                           0.11s  
+  ✓ a 10 00 to 12 00 is accepted for room open 07 00 to 21 00 with no bookings                                   0.07s  
+  ✓ b 10 00 to 10 30 is accepted                                                                                 0.16s  
+  ✓ c 10 00 to 10 15 is rejected as not on a 30 minute mark                                                      0.12s  
+  ✓ d end before start is rejected                                                                               0.09s  
+  ✓ e 20 30 to 22 30 is rejected for room closing at 22 00                                                       0.07s  
+  ✓ f d503 max 2 hours rejects 09 00 to 12 00                                                                    0.12s  
+  ✓ g existing approved 09 00 to 11 00 blocks 10 00 to 12 00 and does not name requester                         0.20s  
+  ✓ h same existing booking 09 00 to 11 00 does not block 11 00 to 12 00                                         0.18s  
+  ✓ i pending booking blocks its cells and rejected booking does not block                                       0.08s  
+  ✓ j equipment 12 mic total 8 booked 09 to 11 rejects 8 at 10 to 12 and accepts 8 at 11 to 13                   0.15s  
+  ✓ k room with empty operating hours falls back to 07 00 to 17 00 and logs warning                              0.09s  
+  ✓ l home with from 10 00 and to 12 00 shows bar and free hours value                                           0.13s  
   ✓ m setup conflict rules still work for two non overlapping bookings on same day                               0.09s  
-  ✓ n step6 and step11 handoff to booking form and redirect on invalid times                                     0.42s  
+  ✓ n step6 and step11 handoff to booking form and redirect on invalid times                                     0.66s  
 
    PASS  Tests\Feature\DecisionHistorySearchTest
-  ✓ a q matches reference no exactly and returns only that requests rows                                         0.08s  
+  ✓ a q matches reference no exactly and returns only that requests rows                                         0.13s  
   ✓ b q matches part of event name case insensitive                                                              0.07s  
-  ✓ c q matches banner title and banner location name                                                            0.09s  
-  ✓ d q matches changed by user name                                                                             0.08s  
-  ✓ e q matches text in status histories reason                                                                  0.07s  
-  ✓ f q percent wildcard is escaped and returns zero rows                                                        0.09s  
+  ✓ c q matches banner title and banner location name                                                            0.14s  
+  ✓ d q matches changed by user name                                                                             0.12s  
+  ✓ e q matches text in status histories reason                                                                  0.09s  
+  ✓ f q percent wildcard is escaped and returns zero rows                                                        0.07s  
   ✓ g q combined with status approved returns only rows matching both                                            0.08s  
-  ✓ h pagination with 25 matching rows keeps q on page 2                                                         0.17s  
-  ✓ i role access control on decision history search                                                             0.09s  
-  ✓ j query with no matches shows no decisions match and clear search link                                       0.06s  
+  ✓ h pagination with 25 matching rows keeps q on page 2                                                         0.19s  
+  ✓ i role access control on decision history search                                                             0.07s  
+  ✓ j query with no matches shows no decisions match and clear search link                                       0.03s  
+
+   PASS  Tests\Feature\DocumentUploadTest
+  ✓ a pdf docx xlsx jpg and png are accepted for any shown row and dropzone removed                              0.97s  
+  ✓ b exe php and exe renamed to pdf are rejected with wrong type message                                        0.13s  
+  ✓ c 5mb file is accepted and 5 1mb file is rejected                                                            0.10s  
+  ✓ d replace keeps one row and deletes old file from storage                                                    0.08s  
+  ✓ e remove sets row to missing and next is blocked while required row missing                                  0.11s  
+  ✓ f remove and replace return 403 for other user and are refused after submit                                  0.21s  
+  ✓ g ga template download returns same content type as uploaded file                                            0.19s  
 
    PASS  Tests\Feature\EmailNotificationsTest
-  ✓ a valid room booking submit sends room booking received once and creates notification with dedupe key        0.09s  
-  ✓ b booking that fails overlap sends no email and creates no notification                                      0.08s  
-  ✓ c banner submit sends banner request received once                                                           0.11s  
-  ✓ d ga approve and reject email behavior                                                                       0.13s  
-  ✓ e cancel at h1 sends booking cancelled with no penalty block                                                 0.09s  
+  ✓ a valid room booking submit sends room booking received once and creates notification with dedupe key        0.14s  
+  ✓ b booking that fails overlap sends no email and creates no notification                                      0.14s  
+  ✓ c banner submit sends banner request received once                                                           0.12s  
+  ✓ d ga approve and reject email behavior                                                                       0.07s  
+  ✓ e cancel at h1 sends booking cancelled with no penalty block                                                 0.13s  
   ✓ f cancel on dday of pending booking sends warning block then blacklist block                                 0.11s  
-  ✓ g checkin reminder sent once for approved classroom booking starting in 30 minutes and not again             0.17s  
-  ✓ h cancelled or rejected booking gets no checkin reminder                                                     0.06s  
-  ✓ i daily recap not sent on saturday holiday or when no pending requests                                       0.07s  
+  ✓ g checkin reminder sent once for approved classroom booking starting in 30 minutes and not again             0.24s  
+  ✓ h cancelled or rejected booking gets no checkin reminder                                                     0.05s  
+  ✓ i daily recap not sent on saturday holiday or when no pending requests                                       0.05s  
   ✓ j daily recap sent once per ga user per day dedupe                                                           0.08s  
-  ✓ k if mail driver throws exception booking is still saved and notification is failed                          0.13s  
-  ✓ l email log page access control and resend succeeds for failed row                                           0.12s  
+  ✓ k if mail driver throws exception booking is still saved and notification is failed                          0.14s  
 
    PASS  Tests\Feature\EmailServiceTest
-  ✓ all eleven email methods write to notifications                                                              0.09s  
+  ✓ all eleven email methods write to notifications                                                              0.10s  
 
    PASS  Tests\Feature\ExampleTest
-  ✓ the application returns a successful response                                                                0.03s  
+  ✓ the application returns a successful response                                                                0.02s  
+
+   PASS  Tests\Feature\FiveChangesTest
+  ✓ a eligible slot chip does not appear on room detail page                                                     0.20s  
+  ✓ b setup step has no room setup field but keeps setup note                                                    1.34s  
+  ✓ c participants equal to capacity accepted and capacity plus one rejected                                     0.64s  
+  ✓ d templates formats mime size and download content type                                                      0.42s  
+  ✓ e exact messages for every message group                                                                     0.37s  
+  ✓ f overlap blacklist lead time and one month rules still reject                                               0.18s  
 
    PASS  Tests\Feature\GaAdminFeatureTest
-  ✓ reject without reason refused                                                                                0.05s  
-  ✓ checkin success                                                                                              0.08s  
-  ✓ empty verification releases and creates violation                                                            0.07s  
+  ✓ reject without reason refused                                                                                0.09s  
+  ✓ checkin success                                                                                              0.09s  
+  ✓ empty verification releases and creates violation                                                            0.11s  
   ✓ itd admin cannot approve booking                                                                             0.07s  
 
    PASS  Tests\Feature\GaAvailabilitySearchTest
-  ✓ a ga search with date and time range returns only free rooms and matches requester search                    0.31s  
-  ✓ b ga search with category auditorium returns only auditorium rooms                                           0.13s  
-  ✓ c ga search with capacity 50 returns only rooms with capacity 50 or more                                     0.18s  
-  ✓ d search requires search button or enter and empty form shows all rooms                                      0.16s  
-  ✓ e on ga past date shows real pending and approved blocks and is view only                                    0.12s  
-  ✓ f on requester calendar past date is still closed and not selectable                                         0.07s  
-  ✓ g requester and itd admin still get 403 on ga routes                                                         0.09s  
+  ✓ a ga search with date and time range returns only free rooms and matches requester search                    0.39s  
+  ✓ b ga search with category auditorium returns only auditorium rooms                                           0.15s  
+  ✓ c ga search with capacity 50 returns only rooms with capacity 50 or more                                     0.27s  
+  ✓ d search requires search button or enter and empty form shows all rooms                                      0.18s  
+  ✓ e on ga past date shows real pending and approved blocks and is view only                                    0.16s  
+  ✓ f on requester calendar past date is still closed and not selectable                                         0.13s  
+  ✓ g requester and itd admin still get 403 on ga routes                                                         0.06s  
 
    PASS  Tests\Feature\GaAvailabilityTest
-  ✓ a ga staff gets 200 on ga availability index and show                                                        0.20s  
+  ✓ a ga staff gets 200 on ga availability index and show                                                        0.26s  
   ✓ b requester and itd admin get 403 on both ga availability routes                                             0.08s  
-  ✓ c ga page in december 2026 shows december 1 as available and is not limited by window                        0.07s  
-  ✓ d ga page shows past dates as closed past                                                                    0.09s  
-  ✓ e ga room detail page is read only without book slot or click to select                                      0.09s  
-  ✓ f requester room detail page still contains book slot and click to select                                    0.09s  
-  ✓ g pending slot on ga page links to ga review page                                                            0.08s  
-  ✓ h ga user cannot submit booking and gets 403                                                                 0.06s  
-  ✓ i ga sidebar contains availability directly after dashboard and requester sidebar does not                   0.19s  
+  ✓ c ga page in december 2026 shows december 1 as available and is not limited by window                        0.11s  
+  ✓ d ga page shows past dates as closed past                                                                    0.12s  
+  ✓ e ga room detail page is read only without book slot or click to select                                      0.11s  
+  ✓ f requester room detail page still contains book slot and click to select                                    0.12s  
+  ✓ g pending slot on ga page links to ga review page                                                            0.11s  
+  ✓ h ga user cannot submit booking and gets 403                                                                 0.05s  
+  ✓ i ga sidebar contains availability directly after dashboard and requester sidebar does not                   0.39s  
 
    FAIL  Tests\Feature\GaPartBFixTest
-  ✓ b1 and b3 ga back links and no uc codes in titles                                                            0.12s  
-  ✓ b2 decision history shows full read only submission for room and banner                                      0.16s  
-  ⨯ b4 ga rooms and equipment pages render real photos                                                           0.12s  
-  ✓ b5 ga templates upload all four types and requester downloads each                                           0.12s  
-  ✓ step5 all pages and error pages render unified back link style                                               1.11s  
+  ✓ b1 and b3 ga back links and no uc codes in titles                                                            0.16s  
+  ✓ b2 decision history shows full read only submission for room and banner                                      0.18s  
+  ⨯ b4 ga rooms and equipment pages render real photos                                                           0.19s  
+  ✓ b5 ga templates upload all four types and requester downloads each                                           0.22s  
+  ✓ step5 all pages and error pages render unified back link style                                               1.49s  
 
    PASS  Tests\Feature\GaPenaltiesPageTest
-  ✓ ga staff sees title with real ampersand and read only subtitle                                               0.06s  
-  ✓ requester with active blacklist shows blacklisted until and end date                                         0.08s  
-  ✓ non ga requester gets 403 on ga penalties                                                                    0.05s  
+  ✓ ga staff sees title with real ampersand and read only subtitle                                               0.08s  
+  ✓ requester with active blacklist shows blacklisted until and end date                                         0.15s  
+  ✓ non ga requester gets 403 on ga penalties                                                                    0.06s  
   ✓ page is read only and has no post put or delete forms                                                        0.05s  
 
    FAIL  Tests\Feature\GaSearchTest
-  ✓ a equipment search bunga matches name or detail and shows count line                                         0.08s  
-  ✓ b equipment search by category decoration returns only items in that category                                0.06s  
-  ✓ c equipment search percent wildcard is escaped and returns zero results                                      0.05s  
-  ✓ d rooms search b210 and auditorium category                                                                  0.10s  
-  ✓ e rooms search building b matches rooms in building b                                                        0.07s  
-  ✓ f search with no results shows empty state and clear search link                                             0.07s  
-  ✓ g pagination with 25 matching items keeps q on page 2                                                        0.10s  
-  ✓ h requester gets 403 on both pages                                                                           0.05s  
-  ✓ i deactivate on search result redirects back keeping q                                                       0.04s  
-  ⨯ j step 7 scenarios on seeded master data and print qr                                                        0.08s  
+  ✓ a equipment search bunga matches name or detail and shows count line                                         0.11s  
+  ✓ b equipment search by category decoration returns only items in that category                                0.10s  
+  ✓ c equipment search percent wildcard is escaped and returns zero results                                      0.07s  
+  ✓ d rooms search b210 and auditorium category                                                                  0.12s  
+  ✓ e rooms search building b matches rooms in building b                                                        0.08s  
+  ✓ f search with no results shows empty state and clear search link                                             0.04s  
+  ✓ g pagination with 25 matching items keeps q on page 2                                                        0.16s  
+  ✓ h requester gets 403 on both pages                                                                           0.09s  
+  ✓ i deactivate on search result redirects back keeping q                                                       0.12s  
+  ⨯ j step 7 scenarios on seeded master data and print qr                                                        0.09s  
 
    PASS  Tests\Feature\HistoryAndFiltersTest
-  ✓ a bookings default shows only upcoming and when past shows only past                                         0.12s  
+  ✓ a bookings default shows only upcoming and when past shows only past                                         0.20s  
   ✓ b bookings pagination with 11 items gives 2 pages and keeps when and status                                  0.15s  
-  ✓ c ga decision history role access control and english headers                                                0.08s  
-  ✓ d ga decision history filtered by status approved shows only approved to status                              0.06s  
+  ✓ c ga decision history role access control and english headers                                                0.15s  
+  ✓ d ga decision history filtered by status approved shows only approved to status                              0.14s  
   ✓ e ga decision history by column shows system when changed by is null                                         0.06s  
-  ✓ f ga dashboard does not contain bld prefix and shows view for approved                                       0.11s  
+  ✓ f ga dashboard does not contain bld prefix and shows view for approved                                       0.18s  
 
    PASS  Tests\Feature\ItdAdminScopeTest
-  ✓ a removed domain route returns 404                                                                           0.05s  
-  ✓ b removed flows route returns 404                                                                            0.04s  
-  ✓ c itd admin gets 403 on rooms and room show                                                                  0.06s  
-  ✓ d requester and ga staff still get 200 on rooms                                                              0.23s  
-  ✓ e itd sidebar contains only users and semesters                                                              0.06s  
-  ✓ f itd admin gets 403 on ga booking decision route                                                            0.07s  
-  ✓ g verified google account with non uph domain can sign in                                                    0.05s  
+  ✓ a removed domain route returns 404                                                                           0.10s  
+  ✓ b removed flows route returns 404                                                                            0.12s  
+  ✓ c itd admin gets 403 on rooms and room show                                                                  0.10s  
+  ✓ d requester and ga staff still get 200 on rooms                                                              0.36s  
+  ✓ e itd sidebar contains only users and semesters                                                              0.09s  
+  ✓ f itd admin gets 403 on ga booking decision route                                                            0.06s  
+  ✓ g verified google account with non uph domain can sign in                                                    0.04s  
+
+   PASS  Tests\Feature\ItdSelfProtectionTest
+  ✓ a two active itd admins admin a changing own role is refused                                                 0.06s  
+  ✓ b two active itd admins admin a deactivating self is refused                                                 0.05s  
+  ✓ c two active itd admins admin a deleting self is refused                                                     0.04s  
+  ✓ d two active itd admins admin a changing admin b role is allowed                                             0.05s  
+  ✓ e one active itd admin own account changes are still refused                                                 0.03s  
+  ✓ f ga staff and requester get 403 and nothing changes                                                         0.18s  
+  ✓ g error messages match step 2 and own row ui matches step 3                                                  0.09s  
+
+   PASS  Tests\Feature\NoLiteralEntitiesTest
+  ✓ every 200 get route for requester ga and itd has no literal entities                                         2.03s  
 
    PASS  Tests\Feature\OnlyBookableFilterTest
-  ✓ a without bookable home lists b112 with not bookable until 03 dec 2026                                       0.10s  
+  ✓ a without bookable home lists b112 with not bookable until 03 dec 2026                                       0.17s  
   ✓ b with bookable on 1 dec 2026 b112 is not listed and classrooms are listed                                   0.09s  
-  ✓ c with bookable on 3 dec 2026 b112 is listed                                                                 0.09s  
-  ✓ d room with status under renovation is not listed with bookable 1                                            0.20s  
-  ✓ e room whose only free time is shorter than 30 minutes is not listed with bookable 1                         0.12s  
-  ✓ f count shown matches number of rows listed                                                                  0.11s  
-  ✓ g rooms list applies same rule as home for same date                                                         0.33s  
-  ✓ h toggle keeps other filters date category capacity when switched on                                         0.15s  
+  ✓ c with bookable on 3 dec 2026 b112 is listed                                                                 0.11s  
+  ✓ d room with status under renovation is not listed with bookable 1                                            0.24s  
+  ✓ e room whose only free time is shorter than 30 minutes is not listed with bookable 1                         0.14s  
+  ✓ f count shown matches number of rows listed                                                                  0.13s  
+  ✓ g rooms list applies same rule as home for same date                                                         0.35s  
+  ✓ h toggle keeps other filters date category capacity when switched on                                         0.09s  
 
    PASS  Tests\Feature\SafeImageTest
-  ✓ a room with existing photo file renders img tag                                                              0.04s  
+  ✓ a room with existing photo file renders img tag                                                              0.06s  
   ✓ b room with missing photo file renders image not found and no img for that room                              0.03s  
   ✓ c room with photo null renders image not found                                                               0.03s  
-  ✓ d step 5 temporary rename shows image not found and restores cleanly                                         0.04s  
+  ✓ d step 5 temporary rename shows image not found and restores cleanly                                         0.03s  
 
    FAIL  Tests\Feature\SchemaMappingTest
   ⨯ master data counts                                                                                           0.05s  
-  ✓ seeded room booking request has room booking type                                                            0.06s  
-  ✓ banner type 1 returns exactly 1 location                                                                     0.05s  
-  ✓ owner account has fair faculty                                                                               0.03s  
+  ✓ seeded room booking request has room booking type                                                            0.04s  
+  ✓ banner type 1 returns exactly 1 location                                                                     0.03s  
+  ✓ owner account has fair faculty                                                                               0.07s  
 
    PASS  Tests\Feature\SendSampleEmailsTest
-  ✓ a command does not send to itd admin or demo or placeholder emails                                           0.09s  
-  ✓ b each requester type is sent to requester accounts only                                                     0.09s  
-  ✓ c daily recap is sent to ga staff accounts only                                                              0.09s  
-  ✓ d no row is added to notifications table                                                                     0.08s  
+  ✓ a command does not send to itd admin or demo or placeholder emails                                           0.07s  
+  ✓ b each requester type is sent to requester accounts only                                                     0.07s  
+  ✓ c daily recap is sent to ga staff accounts only                                                              0.11s  
+  ✓ d no row is added to notifications table                                                                     0.07s  
 
    PASS  Tests\Feature\SignInTest
-  ✓ a unverified google email is denied with no session and no user created                                      0.04s  
-  ✓ b unknown verified email creates requester with incomplete profile and redirects to profile complete         0.04s  
-  ✓ c known email with role ga staff logs in as ga staff and reaches ga dashboard                                0.07s  
-  ✓ d requester opening ga dashboard or admin users gets 403                                                     0.07s  
-  ✓ e ga staff opening admin users gets 403                                                                      0.05s  
-  ✓ f request with role parameter does not change the role                                                       0.06s  
+  ✓ a unverified google email is denied with no session and no user created                                      0.05s  
+  ✓ b unknown verified email creates requester with incomplete profile and redirects to profile complete         0.05s  
+  ✓ c known email with role ga staff logs in as ga staff and reaches ga dashboard                                0.05s  
+  ✓ d requester opening ga dashboard or admin users gets 403                                                     0.04s  
+  ✓ e ga staff opening admin users gets 403                                                                      0.06s  
+  ✓ f request with role parameter does not change the role                                                       0.12s  
   ✓ g incomplete profile redirects bookings to profile complete                                                  0.04s  
-  ✓ h only itd admin can change roles and last itd admin cannot be demoted                                       0.07s  
-  ✓ i step 9 end to end google and role promotion flow                                                           0.09s  
+  ✓ h only itd admin can change roles and last itd admin cannot be demoted                                       0.06s  
+  ✓ i step 9 end to end google and role promotion flow                                                           0.07s  
 
    PASS  Tests\Feature\TimelineSelectionTest
-  ✓ a on first load with no query string no start or end is selected and book slot is disabled                   0.11s  
-  ✓ b start select has no enabled option inside approved 09 00 to 11 00 block                                    0.10s  
-  ✓ c for start 11 00 end select has no option after next pending block start                                    0.09s  
+  ✓ a on first load with no query string no start or end is selected and book slot is disabled                   0.09s  
+  ✓ b start select has no enabled option inside approved 09 00 to 11 00 block                                    0.22s  
+  ✓ c for start 11 00 end select has no option after next pending block start                                    0.14s  
   ✓ d 30 minutes is accepted and 15 minutes is rejected as not on 30 minute mark                                 0.10s  
-  ✓ e d503 rejects 09 00 to 12 00 and accepts 09 00 to 11 00                                                     0.11s  
-  ✓ f timeline shows closed outside operating hours                                                              0.10s  
-  ✓ g server still rejects overlapping submission when ui is bypassed                                            0.07s  
+  ✓ e d503 rejects 09 00 to 12 00 and accepts 09 00 to 11 00                                                     0.07s  
+  ✓ f timeline shows closed outside operating hours                                                              0.08s  
+  ✓ g server still rejects overlapping submission when ui is bypassed                                            0.06s  
 
-   PASS  Tests\Feature\UiMasterDataTest
-  ✓ rooms page lists 26 rooms                                                                                    0.15s  
-  ✓ equipment picker returns 101 items with photos                                                               0.37s  
-  ✓ event type dropdown has 21 options                                                                           0.35s  
-  ✓ faculty dropdown has 31 options                                                                              0.35s  
-  ✓ giant banner location dropdown returns only building b                                                       0.06s  
-  ✓ d502 shows auditorium section and hp401 does not                                                             0.59s  
-  ✓ b352 shows under renovation and cannot be booked                                                             0.23s  
-  ✓ room details setup response banner detail and real photo files exist                                         0.81s  
+   FAIL  Tests\Feature\UiMasterDataTest
+  ✓ rooms page lists 26 rooms                                                                                    0.23s  
+  ✓ equipment picker returns 101 items with photos                                                               0.38s  
+  ✓ event type dropdown has 21 options                                                                           0.38s  
+  ✓ faculty dropdown has 31 options                                                                              0.57s  
+  ✓ giant banner location dropdown returns only building b                                                       0.10s  
+  ✓ d502 shows auditorium section and hp401 does not                                                             0.82s  
+  ✓ b352 shows under renovation and cannot be booked                                                             0.21s  
+  ⨯ room details setup response banner detail and real photo files exist                                         0.14s  
 
    PASS  Tests\Feature\UserManagementTest
-  ✓ a itd deactivates requester and is active becomes zero                                                       0.07s  
-  ✓ b deactivated user signing in via google callback is rejected with message                                   0.06s  
-  ✓ c deactivated user with active session is logged out on next request                                         0.58s  
-  ✓ d itd cannot deactivate their own account                                                                    0.09s  
-  ✓ e itd cannot deactivate last active itd admin                                                                0.07s  
-  ✓ f reactivate restores sign in                                                                                0.07s  
-  ✓ g delete succeeds for user with no activity                                                                  0.08s  
+  ✓ a itd deactivates requester and is active becomes zero                                                       0.05s  
+  ✓ b deactivated user signing in via google callback is rejected with message                                   0.04s  
+  ✓ c deactivated user with active session is logged out on next request                                         0.10s  
+  ✓ d itd cannot deactivate their own account                                                                    0.04s  
+  ✓ e itd cannot deactivate last active itd admin                                                                0.05s  
+  ✓ f reactivate restores sign in                                                                                0.05s  
+  ✓ g delete succeeds for user with no activity                                                                  0.07s  
   ✓ h delete is refused for user with activity and row stays                                                     0.06s  
   ✓ i ga staff and requester get 403 on all admin user routes                                                    0.13s  
-  ✓ j admin users page shows active users before deactivated users                                               0.07s  
-  ✓ k deactivated user appears only under deactivated users without role dropdown                                0.10s  
-  ✓ l role change via assign role still works for active users                                                   0.06s  
+  ✓ j admin users page shows active users before deactivated users                                               0.06s  
+  ✓ k deactivated user appears only under deactivated users without role dropdown                                0.06s  
+  ✓ l role change via assign role still works for active users                                                   0.07s  
   ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
    FAILED  Tests\Feature\GaPartBFixTest > b4 ga rooms and equipment pages render real photos                            
   Expected: <!DOCTYPE html>\n
@@ -257,13 +303,13 @@
     <meta charset="UTF-8">\n
     <meta name="viewport" content="width=device-width, initial-scale=1.0">\n
     <title>Manage Equipment — MySpace UPH</title>\n
-    <link rel="icon" href="http://127.0.0.1:8000/favicon.ico" sizes="any">\n
-    <link rel="icon" type="image/png" sizes="32x32" href="http://127.0.0.1:8000/assets/img/brand/favicon-32x32.png">\n
-    <link rel="apple-touch-icon" href="http://127.0.0.1:8000/assets/img/brand/apple-touch-icon.png">\n
+    <link rel="icon" href="https://cir-chester-shoulder-painted.trycloudflare.com/favicon.ico" sizes="any">\n
+    <link rel="icon" type="image/png" sizes="32x32" href="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/favicon-32x32.png">\n
+    <link rel="apple-touch-icon" href="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/apple-touch-icon.png">\n
     <link rel="preconnect" href="https://fonts.googleapis.com">\n
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n
-            <link rel="preload" as="style" href="http://127.0.0.1:8000/build/assets/app-Bz1KydaB.css" /><link rel="modulepreload" as="script" href="http://127.0.0.1:8000/build/assets/app-CQvaNtDZ.js" /><link rel="stylesheet" href="http://127.0.0.1:8000/build/assets/app-Bz1KydaB.css" /><script type="module" src="http://127.0.0.1:8000/build/assets/app-CQvaNtDZ.js"></script>        <link rel="stylesheet" href="http://127.0.0.1:8000/css/myspace.css">\n
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n
+            <link rel="preload" as="style" href="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CmjAChrC.css" /><link rel="modulepreload" as="script" href="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CQvaNtDZ.js" /><link rel="stylesheet" href="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CmjAChrC.css" /><script type="module" src="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CQvaNtDZ.js"></script>        <link rel="stylesheet" href="https://cir-chester-shoulder-painted.trycloudflare.com/css/myspace.css">\n
     <script>\n
         (function () {\n
             function disableAutocomplete(root) {\n
@@ -298,8 +344,8 @@
 <body class="bg-[#F6F7FB] text-[#1F0B3D] antialiased min-h-screen flex flex-col md:flex-row">\n
     \n
     <div class="md:hidden bg-[#1F0B3D] text-white px-4 h-14 flex items-center justify-between sticky top-0 z-30">\n
-    <a href="http://127.0.0.1:8000" class="inline-flex flex-col justify-center leading-none">\n
-        <img src="http://127.0.0.1:8000/assets/img/brand/myspace-logo-transparent.png" alt="MySpace" class="h-7 w-auto">\n
+    <a href="https://cir-chester-shoulder-painted.trycloudflare.com" class="inline-flex flex-col justify-center leading-none">\n
+        <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/myspace-logo-transparent.png" alt="MySpace" class="h-7 w-auto">\n
         <span class="block text-[9px] font-bold tracking-widest uppercase text-purple-300 mt-0.5">\n
              GA STAFF PORTAL\n
                     </span>\n
@@ -319,8 +365,8 @@
     <div>\n
         \n
         <div class="px-5 pt-6 pb-5 border-b border-white/10 flex items-center justify-between">\n
-            <a href="http://127.0.0.1:8000" class="inline-flex flex-col items-start group min-w-0">\n
-                <img src="http://127.0.0.1:8000/assets/img/brand/myspace-logo-transparent.png" alt="MySpace" class="h-9 w-auto">\n
+            <a href="https://cir-chester-shoulder-painted.trycloudflare.com" class="inline-flex flex-col items-start group min-w-0">\n
+                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/myspace-logo-transparent.png" alt="MySpace" class="h-9 w-auto">\n
                 <div class="text-[10px] font-bold tracking-widest uppercase text-purple-300 mt-1.5">\n
                      GA STAFF PORTAL\n
                                     </div>\n
@@ -332,19 +378,20 @@
 \n
         \n
         <nav class="px-3 py-4 space-y-1" aria-label="Main Navigation">\n
-                            <a href="http://127.0.0.1:8000/ga/dashboard" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">\n
+                            <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/dashboard" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">\n
                     <span>Dashboard</span>\n
+                                            <span class="px-2 py-0.5 text-[11px] rounded-full bg-[#FF6B1A] text-white font-bold">7</span>\n
                                     </a>\n
-                <a href="http://127.0.0.1:8000/ga/availability" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Availability</a>\n
-                <a href="http://127.0.0.1:8000/ga/verification" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/availability" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Availability</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/verification" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">\n
                     <span>Verify Classrooms</span>\n
+                                            <span class="px-2 py-0.5 text-[11px] rounded-full bg-red-500 text-white font-bold">1</span>\n
                                     </a>\n
-                <a href="http://127.0.0.1:8000/ga/rooms" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Rooms</a>\n
-                <a href="http://127.0.0.1:8000/ga/equipment" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#3B1878] text-white border-l-4 border-[#FF6B1A] pl-2.5 font-bold">Equipment</a>\n
-                <a href="http://127.0.0.1:8000/ga/templates" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Templates</a>\n
-                <a href="http://127.0.0.1:8000/ga/penalties" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Penalties</a>\n
-                <a href="http://127.0.0.1:8000/ga/decision-history" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Decision History</a>\n
-                <a href="http://127.0.0.1:8000/ga/email-log" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Email Log</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/rooms" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Rooms</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#3B1878] text-white border-l-4 border-[#FF6B1A] pl-2.5 font-bold">Equipment</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/templates" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Templates</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/penalties" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Penalties</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/decision-history" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Decision History</a>\n
 \n
                     </nav>\n
     </div>\n
@@ -358,7 +405,7 @@
             </span>\n
         </div>\n
         <div class="flex items-center justify-between gap-2.5">\n
-            <a href="http://127.0.0.1:8000/profile" class="flex items-center gap-2.5 min-w-0 flex-1 group">\n
+            <a href="https://cir-chester-shoulder-painted.trycloudflare.com/profile" class="flex items-center gap-2.5 min-w-0 flex-1 group">\n
                 <div class="w-9 h-9 rounded-full bg-[#5B2BD6] text-white font-bold text-xs flex items-center justify-center shrink-0 ring-2 ring-purple-400/30">\n
                     D-\n
                 </div>\n
@@ -369,8 +416,8 @@
                                             </div>\n
                 </div>\n
             </a>\n
-                            <form autocomplete="off" action="http://127.0.0.1:8000/logout" method="POST" class="shrink-0">\n
-                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                    <button type="submit" class="p-2 rounded-lg text-purple-300 hover:text-white hover:bg-white/10 transition-colors" title="Sign out" aria-label="Sign out">\n
+                            <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/logout" method="POST" class="shrink-0">\n
+                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                    <button type="submit" class="p-2 rounded-lg text-purple-300 hover:text-white hover:bg-white/10 transition-colors" title="Sign out" aria-label="Sign out">\n
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">\n
                             <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>\n
                         </svg>\n
@@ -387,7 +434,7 @@
         <header class="bg-white border-b border-[#E6E8F0] px-4 sm:px-8 h-16 flex items-center justify-between gap-4 sticky top-0 z-20">\n
             <div class="flex items-center gap-3 min-w-0">\n
                 <span class="text-lg sm:text-xl font-extrabold text-[#1F0B3D] truncate">\n
-                    Manage Equipment                </span>\n
+                                            Manage Equipment                                    </span>\n
                             </div>\n
 \n
             <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">\n
@@ -397,7 +444,7 @@
                     <span class="inline-flex items-center px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold bg-[#FFF3EC] text-[#FF6B1A] border border-[#FFD8B8]">\n
                         WIB Zone (UTC+7)\n
                     </span>\n
-                    <a href="http://127.0.0.1:8000/profile" class="flex items-center gap-2.5 pl-1 hover:opacity-90 transition-opacity" title="Edit Profile">\n
+                    <a href="https://cir-chester-shoulder-painted.trycloudflare.com/profile" class="flex items-center gap-2.5 pl-1 hover:opacity-90 transition-opacity" title="Edit Profile">\n
                         <div class="hidden lg:block text-right leading-tight">\n
                             <div class="text-xs font-bold text-[#1F0B3D]">Dep - GA</div>\n
                             <div class="text-[11px] text-[#6B7280]">GA Staff</div>\n
@@ -417,14 +464,14 @@
             <h1 style="font-size: 26px; font-weight: 800; color: #1e293b;">Equipment Master Data</h1>\n
             <p style="color: #64748b; font-size: 14px;">Manage borrowable audiovisual, electrical, and furniture equipment inventory.</p>\n
         </div>\n
-        <a href="http://127.0.0.1:8000/ga/equipment/create" class="btn btn-primary">\n
+        <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/create" class="btn btn-primary">\n
             + Add Equipment Item\n
         </a>\n
     </div>\n
 \n
     \n
     <div class="card" style="padding: 16px 20px; margin-bottom: 14px;">\n
-        <form autocomplete="off" method="GET" action="http://127.0.0.1:8000/ga/equipment" id="gaEquipmentSearchForm" class="flex flex-col sm:flex-row items-center gap-3">\n
+        <form autocomplete="off" method="GET" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment" id="gaEquipmentSearchForm" class="flex flex-col sm:flex-row items-center gap-3">\n
             <div class="relative flex-1 min-w-0 w-full">\n
                 <svg class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">\n
                     <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>\n
@@ -462,7 +509,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/036-besek-bambu-anyaman.jpg" alt="Besek Bambu Anyaman" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/036-besek-bambu-anyaman.jpg" alt="Besek Bambu Anyaman" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Besek Bambu Anyaman</strong>\n
                                 </div>\n
@@ -479,9 +526,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/36/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/36/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/36/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/36/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -498,7 +545,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/094-bunga-bulat.jpg" alt="Bunga Bulat" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/094-bunga-bulat.jpg" alt="Bunga Bulat" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Bunga Bulat</strong>\n
                                 </div>\n
@@ -515,9 +562,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/94/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/94/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/94/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/94/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -534,7 +581,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/095-bunga-panjang-40cm.jpg" alt="Bunga Panjang 40cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/095-bunga-panjang-40cm.jpg" alt="Bunga Panjang 40cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Bunga Panjang 40cm</strong>\n
                                 </div>\n
@@ -551,9 +598,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/95/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/95/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/95/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/95/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -570,7 +617,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/096-bunga-panjang-60cm.jpg" alt="Bunga Panjang 60cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/096-bunga-panjang-60cm.jpg" alt="Bunga Panjang 60cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Bunga Panjang 60cm</strong>\n
                                 </div>\n
@@ -587,9 +634,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/96/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/96/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/96/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/96/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -606,7 +653,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/055-center-piece-batik-177x30cm.jpg" alt="Center Piece Batik 177x30cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/055-center-piece-batik-177x30cm.jpg" alt="Center Piece Batik 177x30cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Center Piece Batik 177x30cm</strong>\n
                                 </div>\n
@@ -623,9 +670,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/55/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/55/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/55/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/55/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -642,7 +689,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/010-mini-garden.jpg" alt="Mini Garden" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/010-mini-garden.jpg" alt="Mini Garden" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Mini Garden</strong>\n
                                 </div>\n
@@ -659,9 +706,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/10/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/10/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/10/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/10/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -678,7 +725,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/046-stand-flower-hitam-120cm.jpg" alt="Stand Flower Hitam 120cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/046-stand-flower-hitam-120cm.jpg" alt="Stand Flower Hitam 120cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Stand Flower Hitam 120cm</strong>\n
                                 </div>\n
@@ -695,9 +742,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/46/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/46/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/46/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/46/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -735,9 +782,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/894/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/894/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/894/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/894/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-secondary whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -754,7 +801,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/013-dispenser.jpg" alt="Dispenser" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/013-dispenser.jpg" alt="Dispenser" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Dispenser</strong>\n
                                 </div>\n
@@ -771,9 +818,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/13/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/13/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/13/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/13/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -790,7 +837,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/005-heater-20-l.jpg" alt="Heater 20 L" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/005-heater-20-l.jpg" alt="Heater 20 L" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Heater 20 L</strong>\n
                                 </div>\n
@@ -807,9 +854,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/5/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/5/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/5/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/5/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -826,7 +873,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/017-kabel-extension-akreditasi-putih.jpg" alt="Kabel Extension Akreditasi Putih" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/017-kabel-extension-akreditasi-putih.jpg" alt="Kabel Extension Akreditasi Putih" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Kabel Extension Akreditasi Putih</strong>\n
                                 </div>\n
@@ -843,9 +890,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/17/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/17/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/17/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/17/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -862,7 +909,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/016-kabel-extension-hitam-kotak.jpg" alt="Kabel Extension Hitam Kotak" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/016-kabel-extension-hitam-kotak.jpg" alt="Kabel Extension Hitam Kotak" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Kabel Extension Hitam Kotak</strong>\n
                                 </div>\n
@@ -879,9 +926,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/16/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/16/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/16/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/16/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -898,7 +945,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/100-mic.jpg" alt="Mic" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/100-mic.jpg" alt="Mic" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Mic</strong>\n
                                 </div>\n
@@ -915,9 +962,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/100/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/100/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/100/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/100/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -934,7 +981,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/008-cermin-160x60.jpg" alt="Cermin 160x60" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/008-cermin-160x60.jpg" alt="Cermin 160x60" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Cermin 160x60</strong>\n
                                 </div>\n
@@ -951,9 +998,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/8/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/8/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/8/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/8/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -970,7 +1017,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/018-karpet-abu-abu.jpg" alt="Karpet Abu-Abu" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/018-karpet-abu-abu.jpg" alt="Karpet Abu-Abu" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Karpet Abu-Abu</strong>\n
                                 </div>\n
@@ -987,9 +1034,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/18/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/18/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/18/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/18/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -1006,7 +1053,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/045-karpet-hijau.jpg" alt="Karpet Hijau" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/045-karpet-hijau.jpg" alt="Karpet Hijau" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Karpet Hijau</strong>\n
                                 </div>\n
@@ -1023,9 +1070,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/45/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/45/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/45/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/45/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -1042,7 +1089,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/003-kursi-futura.jpg" alt="Kursi Futura" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/003-kursi-futura.jpg" alt="Kursi Futura" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Kursi Futura</strong>\n
                                 </div>\n
@@ -1059,9 +1106,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/3/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/3/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/3/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/3/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -1078,7 +1125,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/004-kursi-sebel.jpg" alt="Kursi Sebel" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/004-kursi-sebel.jpg" alt="Kursi Sebel" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Kursi Sebel</strong>\n
                                 </div>\n
@@ -1095,9 +1142,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/4/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/4/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/4/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/4/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -1114,7 +1161,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/012-kursi-tiffany-putih.jpg" alt="Kursi Tiffany Putih" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/012-kursi-tiffany-putih.jpg" alt="Kursi Tiffany Putih" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Kursi Tiffany Putih</strong>\n
                                 </div>\n
@@ -1131,9 +1178,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/12/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/12/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/12/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/12/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -1150,7 +1197,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/044-level-panggung-merah-120x80cm.jpg" alt="Level Panggung Merah 120x80cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/044-level-panggung-merah-120x80cm.jpg" alt="Level Panggung Merah 120x80cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Level Panggung Merah 120x80cm</strong>\n
                                 </div>\n
@@ -1167,9 +1214,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/44/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/44/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="vGfR1e7LwHFdIVsZrXjsIDCgGdQAoOtdebAHpKEQ" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/44/edit" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/44/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="NHrGwlmRO4VM2mNllLgulwGSHL9Qbjfno2J0qxAf" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -1195,7 +1242,7 @@
                     &laquo; Previous\n
                 </span>\n
             \n
-                            <a href="http://127.0.0.1:8000/ga/equipment?page=2" rel="next" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-800 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-800 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-200 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 dark:hover:text-gray-200">\n
+                            <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=2" rel="next" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-800 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-800 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-200 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 dark:hover:text-gray-200">\n
                     Next &raquo;\n
                 </a>\n
             \n
@@ -1234,24 +1281,24 @@
                                                                                                                         <span aria-current="page">\n
                                         <span class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-gray-200 border border-gray-300 cursor-default leading-5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">1</span>\n
                                     </span>\n
-                                                                                                                                <a href="http://127.0.0.1:8000/ga/equipment?page=2" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 2">\n
+                                                                                                                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=2" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 2">\n
                                         2\n
                                     </a>\n
-                                                                                                                                <a href="http://127.0.0.1:8000/ga/equipment?page=3" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 3">\n
+                                                                                                                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=3" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 3">\n
                                         3\n
                                     </a>\n
-                                                                                                                                <a href="http://127.0.0.1:8000/ga/equipment?page=4" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 4">\n
+                                                                                                                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=4" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 4">\n
                                         4\n
                                     </a>\n
-                                                                                                                                <a href="http://127.0.0.1:8000/ga/equipment?page=5" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 5">\n
+                                                                                                                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=5" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 5">\n
                                         5\n
                                     </a>\n
-                                                                                                                                <a href="http://127.0.0.1:8000/ga/equipment?page=6" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 6">\n
+                                                                                                                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=6" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 6">\n
                                         6\n
                                     </a>\n
                                                                                                         \n
                     \n
-                                            <a href="http://127.0.0.1:8000/ga/equipment?page=2" rel="next" class="inline-flex items-center px-2 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md leading-5 hover:text-gray-400 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-gray-300" aria-label="Next &amp;raquo;">\n
+                                            <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment?page=2" rel="next" class="inline-flex items-center px-2 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md leading-5 hover:text-gray-400 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-gray-300" aria-label="Next &amp;raquo;">\n
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">\n
                                 <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />\n
                             </svg>\n
@@ -1360,13 +1407,13 @@
     <meta charset="UTF-8">\n
     <meta name="viewport" content="width=device-width, initial-scale=1.0">\n
     <title>Manage Equipment — MySpace UPH</title>\n
-    <link rel="icon" href="http://127.0.0.1:8000/favicon.ico" sizes="any">\n
-    <link rel="icon" type="image/png" sizes="32x32" href="http://127.0.0.1:8000/assets/img/brand/favicon-32x32.png">\n
-    <link rel="apple-touch-icon" href="http://127.0.0.1:8000/assets/img/brand/apple-touch-icon.png">\n
+    <link rel="icon" href="https://cir-chester-shoulder-painted.trycloudflare.com/favicon.ico" sizes="any">\n
+    <link rel="icon" type="image/png" sizes="32x32" href="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/favicon-32x32.png">\n
+    <link rel="apple-touch-icon" href="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/apple-touch-icon.png">\n
     <link rel="preconnect" href="https://fonts.googleapis.com">\n
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n
-            <link rel="preload" as="style" href="http://127.0.0.1:8000/build/assets/app-Bz1KydaB.css" /><link rel="modulepreload" as="script" href="http://127.0.0.1:8000/build/assets/app-CQvaNtDZ.js" /><link rel="stylesheet" href="http://127.0.0.1:8000/build/assets/app-Bz1KydaB.css" /><script type="module" src="http://127.0.0.1:8000/build/assets/app-CQvaNtDZ.js"></script>        <link rel="stylesheet" href="http://127.0.0.1:8000/css/myspace.css">\n
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n
+            <link rel="preload" as="style" href="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CmjAChrC.css" /><link rel="modulepreload" as="script" href="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CQvaNtDZ.js" /><link rel="stylesheet" href="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CmjAChrC.css" /><script type="module" src="https://cir-chester-shoulder-painted.trycloudflare.com/build/assets/app-CQvaNtDZ.js"></script>        <link rel="stylesheet" href="https://cir-chester-shoulder-painted.trycloudflare.com/css/myspace.css">\n
     <script>\n
         (function () {\n
             function disableAutocomplete(root) {\n
@@ -1401,8 +1448,8 @@
 <body class="bg-[#F6F7FB] text-[#1F0B3D] antialiased min-h-screen flex flex-col md:flex-row">\n
     \n
     <div class="md:hidden bg-[#1F0B3D] text-white px-4 h-14 flex items-center justify-between sticky top-0 z-30">\n
-    <a href="http://127.0.0.1:8000" class="inline-flex flex-col justify-center leading-none">\n
-        <img src="http://127.0.0.1:8000/assets/img/brand/myspace-logo-transparent.png" alt="MySpace" class="h-7 w-auto">\n
+    <a href="https://cir-chester-shoulder-painted.trycloudflare.com" class="inline-flex flex-col justify-center leading-none">\n
+        <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/myspace-logo-transparent.png" alt="MySpace" class="h-7 w-auto">\n
         <span class="block text-[9px] font-bold tracking-widest uppercase text-purple-300 mt-0.5">\n
              GA STAFF PORTAL\n
                     </span>\n
@@ -1422,8 +1469,8 @@
     <div>\n
         \n
         <div class="px-5 pt-6 pb-5 border-b border-white/10 flex items-center justify-between">\n
-            <a href="http://127.0.0.1:8000" class="inline-flex flex-col items-start group min-w-0">\n
-                <img src="http://127.0.0.1:8000/assets/img/brand/myspace-logo-transparent.png" alt="MySpace" class="h-9 w-auto">\n
+            <a href="https://cir-chester-shoulder-painted.trycloudflare.com" class="inline-flex flex-col items-start group min-w-0">\n
+                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/brand/myspace-logo-transparent.png" alt="MySpace" class="h-9 w-auto">\n
                 <div class="text-[10px] font-bold tracking-widest uppercase text-purple-300 mt-1.5">\n
                      GA STAFF PORTAL\n
                                     </div>\n
@@ -1435,19 +1482,20 @@
 \n
         \n
         <nav class="px-3 py-4 space-y-1" aria-label="Main Navigation">\n
-                            <a href="http://127.0.0.1:8000/ga/dashboard" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">\n
+                            <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/dashboard" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">\n
                     <span>Dashboard</span>\n
+                                            <span class="px-2 py-0.5 text-[11px] rounded-full bg-[#FF6B1A] text-white font-bold">7</span>\n
                                     </a>\n
-                <a href="http://127.0.0.1:8000/ga/availability" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Availability</a>\n
-                <a href="http://127.0.0.1:8000/ga/verification" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/availability" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Availability</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/verification" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">\n
                     <span>Verify Classrooms</span>\n
+                                            <span class="px-2 py-0.5 text-[11px] rounded-full bg-red-500 text-white font-bold">1</span>\n
                                     </a>\n
-                <a href="http://127.0.0.1:8000/ga/rooms" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Rooms</a>\n
-                <a href="http://127.0.0.1:8000/ga/equipment" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#3B1878] text-white border-l-4 border-[#FF6B1A] pl-2.5 font-bold">Equipment</a>\n
-                <a href="http://127.0.0.1:8000/ga/templates" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Templates</a>\n
-                <a href="http://127.0.0.1:8000/ga/penalties" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Penalties</a>\n
-                <a href="http://127.0.0.1:8000/ga/decision-history" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Decision History</a>\n
-                <a href="http://127.0.0.1:8000/ga/email-log" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Email Log</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/rooms" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Rooms</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#3B1878] text-white border-l-4 border-[#FF6B1A] pl-2.5 font-bold">Equipment</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/templates" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Templates</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/penalties" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Penalties</a>\n
+                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/decision-history" class="flex items-center px-3.5 py-2.5 rounded-xl text-sm font-semibold text-purple-200 hover:bg-[#2D1259]">Decision History</a>\n
 \n
                     </nav>\n
     </div>\n
@@ -1461,7 +1509,7 @@
             </span>\n
         </div>\n
         <div class="flex items-center justify-between gap-2.5">\n
-            <a href="http://127.0.0.1:8000/profile" class="flex items-center gap-2.5 min-w-0 flex-1 group">\n
+            <a href="https://cir-chester-shoulder-painted.trycloudflare.com/profile" class="flex items-center gap-2.5 min-w-0 flex-1 group">\n
                 <div class="w-9 h-9 rounded-full bg-[#5B2BD6] text-white font-bold text-xs flex items-center justify-center shrink-0 ring-2 ring-purple-400/30">\n
                     D-\n
                 </div>\n
@@ -1472,8 +1520,8 @@
                                             </div>\n
                 </div>\n
             </a>\n
-                            <form autocomplete="off" action="http://127.0.0.1:8000/logout" method="POST" class="shrink-0">\n
-                    <input type="hidden" name="_token" value="6IusvrKuRxMJDkNw83snS502eBNZAJtJSO46LDzE" autocomplete="off">                    <button type="submit" class="p-2 rounded-lg text-purple-300 hover:text-white hover:bg-white/10 transition-colors" title="Sign out" aria-label="Sign out">\n
+                            <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/logout" method="POST" class="shrink-0">\n
+                    <input type="hidden" name="_token" value="D2CNLXdmccDhGVRRzwzQYt20FsEU8nNuDSlyYdFV" autocomplete="off">                    <button type="submit" class="p-2 rounded-lg text-purple-300 hover:text-white hover:bg-white/10 transition-colors" title="Sign out" aria-label="Sign out">\n
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">\n
                             <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>\n
                         </svg>\n
@@ -1490,7 +1538,7 @@
         <header class="bg-white border-b border-[#E6E8F0] px-4 sm:px-8 h-16 flex items-center justify-between gap-4 sticky top-0 z-20">\n
             <div class="flex items-center gap-3 min-w-0">\n
                 <span class="text-lg sm:text-xl font-extrabold text-[#1F0B3D] truncate">\n
-                    Manage Equipment                </span>\n
+                                            Manage Equipment                                    </span>\n
                             </div>\n
 \n
             <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">\n
@@ -1500,7 +1548,7 @@
                     <span class="inline-flex items-center px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold bg-[#FFF3EC] text-[#FF6B1A] border border-[#FFD8B8]">\n
                         WIB Zone (UTC+7)\n
                     </span>\n
-                    <a href="http://127.0.0.1:8000/profile" class="flex items-center gap-2.5 pl-1 hover:opacity-90 transition-opacity" title="Edit Profile">\n
+                    <a href="https://cir-chester-shoulder-painted.trycloudflare.com/profile" class="flex items-center gap-2.5 pl-1 hover:opacity-90 transition-opacity" title="Edit Profile">\n
                         <div class="hidden lg:block text-right leading-tight">\n
                             <div class="text-xs font-bold text-[#1F0B3D]">Dep - GA</div>\n
                             <div class="text-[11px] text-[#6B7280]">GA Staff</div>\n
@@ -1520,14 +1568,14 @@
             <h1 style="font-size: 26px; font-weight: 800; color: #1e293b;">Equipment Master Data</h1>\n
             <p style="color: #64748b; font-size: 14px;">Manage borrowable audiovisual, electrical, and furniture equipment inventory.</p>\n
         </div>\n
-        <a href="http://127.0.0.1:8000/ga/equipment/create" class="btn btn-primary">\n
+        <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/create" class="btn btn-primary">\n
             + Add Equipment Item\n
         </a>\n
     </div>\n
 \n
     \n
     <div class="card" style="padding: 16px 20px; margin-bottom: 14px;">\n
-        <form autocomplete="off" method="GET" action="http://127.0.0.1:8000/ga/equipment" id="gaEquipmentSearchForm" class="flex flex-col sm:flex-row items-center gap-3">\n
+        <form autocomplete="off" method="GET" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment" id="gaEquipmentSearchForm" class="flex flex-col sm:flex-row items-center gap-3">\n
             <div class="relative flex-1 min-w-0 w-full">\n
                 <svg class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">\n
                     <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>\n
@@ -1540,7 +1588,7 @@
                        maxlength="100"\n
                        placeholder="Search equipment by name, detail, or category..."\n
                        class="w-full h-11 pl-10 pr-10 rounded-xl border border-[#E6E8F0] bg-white text-sm font-medium text-[#1F0B3D] focus:border-[#5B2BD6] focus:ring-2 focus:ring-[#5B2BD6]/20 focus:outline-none">\n
-                                    <a href="http://127.0.0.1:8000/ga/equipment"\n
+                                    <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment"\n
                        title="Clear search"\n
                        aria-label="Clear search"\n
                        class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-gray-100 font-bold text-base leading-none no-underline">\n
@@ -1571,7 +1619,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/094-bunga-bulat.jpg" alt="Bunga Bulat" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/094-bunga-bulat.jpg" alt="Bunga Bulat" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Bunga Bulat</strong>\n
                                 </div>\n
@@ -1588,9 +1636,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/94/edit?q=bunga" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/94/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="6IusvrKuRxMJDkNw83snS502eBNZAJtJSO46LDzE" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/94/edit?q=bunga" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/94/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="D2CNLXdmccDhGVRRzwzQYt20FsEU8nNuDSlyYdFV" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -1607,7 +1655,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/095-bunga-panjang-40cm.jpg" alt="Bunga Panjang 40cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/095-bunga-panjang-40cm.jpg" alt="Bunga Panjang 40cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Bunga Panjang 40cm</strong>\n
                                 </div>\n
@@ -1624,9 +1672,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/95/edit?q=bunga" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/95/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="6IusvrKuRxMJDkNw83snS502eBNZAJtJSO46LDzE" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/95/edit?q=bunga" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/95/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="D2CNLXdmccDhGVRRzwzQYt20FsEU8nNuDSlyYdFV" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -1643,7 +1691,7 @@
                                     <tr>\n
                         <td>\n
                             <div class="flex items-center gap-3">\n
-                                <img src="http://127.0.0.1:8000/assets/img/equipment/096-bunga-panjang-60cm.jpg" alt="Bunga Panjang 60cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
+                                <img src="https://cir-chester-shoulder-painted.trycloudflare.com/assets/img/equipment/096-bunga-panjang-60cm.jpg" alt="Bunga Panjang 60cm" loading="lazy" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E6E8F0] bg-gray-50">\n
                                 <div>\n
                                     <strong>Bunga Panjang 60cm</strong>\n
                                 </div>\n
@@ -1660,9 +1708,9 @@
                                                     </td>\n
                         <td class="whitespace-nowrap" style="text-align: right; white-space: nowrap; min-width: 175px;">\n
                             <div class="whitespace-nowrap" style="display: inline-flex; gap: 6px; white-space: nowrap; flex-wrap: nowrap;">\n
-                                <a href="http://127.0.0.1:8000/ga/equipment/96/edit?q=bunga" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
-                                <form autocomplete="off" action="http://127.0.0.1:8000/ga/equipment/96/deactivate" method="POST" style="display: inline;">\n
-                                    <input type="hidden" name="_token" value="6IusvrKuRxMJDkNw83snS502eBNZAJtJSO46LDzE" autocomplete="off">                                    <button type="submit"\n
+                                <a href="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/96/edit?q=bunga" class="btn btn-sm btn-secondary whitespace-nowrap" style="white-space: nowrap; min-width: 64px; justify-content: center;">Edit</a>\n
+                                <form autocomplete="off" action="https://cir-chester-shoulder-painted.trycloudflare.com/ga/equipment/96/deactivate" method="POST" style="display: inline;">\n
+                                    <input type="hidden" name="_token" value="D2CNLXdmccDhGVRRzwzQYt20FsEU8nNuDSlyYdFV" autocomplete="off">                                    <button type="submit"\n
                                             class="btn btn-sm btn-danger whitespace-nowrap"\n
                                             style="padding: 6px 10px; white-space: nowrap; min-width: 92px; justify-content: center;"\n
                                             data-confirm\n
@@ -1786,7 +1834,23 @@
 
   1   tests\Feature\SchemaMappingTest.php:29
 
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\UiMasterDataTest > room details setup response banner detail and real photo files exist        
+  Expected response status code [200] but received 403.
+Failed asserting that 403 is identical to 200.
 
-  Tests:    3 failed, 188 passed (2044 assertions)
-  Duration: 23.17s
+  at tests\Feature\UiMasterDataTest.php:263
+    259▕         $banner = \App\Models\BannerRequest::first();
+    260▕         if ($banner) {
+    261▕             $bannerOwner = $banner->request->requester;
+    262▕             $bannerRes = $this->actingAs($bannerOwner)->get(route('banners.show', $banner));
+  ➜ 263▕             $bannerRes->assertStatus(200);
+    264▕             $bannerRes->assertSee($banner->bannerType->name);
+    265▕             $bannerRes->assertSee($banner->bannerLocation->name);
+    266▕             if ($banner->getRawOriginal('banner_size')) {
+    267▕                 $bannerRes->assertSee($banner->getRawOriginal('banner_size'));
+
+
+  Tests:    4 failed, 221 passed (2916 assertions)
+  Duration: 36.21s
 

@@ -10,7 +10,7 @@
         subtitle="Manage your UPH identification details used to pre-fill space booking forms." />
 
     <x-card padding="p-6">
-        <form autocomplete="off" action="{{ route('profile.update') }}" method="POST" class="space-y-5">
+        <form autocomplete="off" action="{{ route('profile.update') }}" method="POST" class="space-y-5" novalidate>
             @csrf
             @method('PUT')
 

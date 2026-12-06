@@ -87,7 +87,7 @@ waktu file dijalankan, sehingga:
   `room_bookings` (id yang sama) → `COMMIT`.
 - Saat approve (UC-11 S-7), ulangi cek yang sama dengan mengabaikan request yang sedang direview.
 - Blacklist aktif: `CURDATE() BETWEEN start_date AND end_date`. Pelanggaran berikutnya: `sequence_no = MAX + 1`;
-  1 → `WARNING`, ≥ 2 → `BLACKLIST` (end_date = `semester_configs.end_date`).
+  1 → `WARNING`, ≥ 2 → `BLACKLIST` selama satu periode semester penuh (`DATEDIFF(semester_configs.end_date, semester_configs.start_date) + 1` hari inklusif dari tanggal pelanggaran: `end_date = DATE_ADD(violation_date, INTERVAL (period_days - 1) DAY)`). Bila blacklist masih aktif, pertahankan satu baris aktif dan perpanjang `end_date = GREATEST(existing_end_date, new_end_date)`. Blacklist hanya memblokir room booking (banner request tidak diblokir).
 - Hari kerja (daily recap 08:00): bukan Sabtu/Minggu dan tidak ada di `holidays`.
 - Banner request hanya memakai status `PENDING` / `APPROVED` / `REJECTED`.
 - Konstanta yang dulu ada di tabel `system_settings` sekarang cukup ditaruh di `config.php`:

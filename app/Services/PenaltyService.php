@@ -36,6 +36,33 @@ class PenaltyService
             ->first();
     }
 
+    /**
+     * Reference semester length in days (inclusive): DATEDIFF(end_date, start_date) + 1.
+     */
+    public function calculateSemesterPeriodDays(SemesterConfig $semester): int
+    {
+        $semStart = Carbon::parse($semester->start_date, 'Asia/Jakarta')->startOfDay();
+        $semEnd = Carbon::parse($semester->end_date, 'Asia/Jakarta')->startOfDay();
+
+        return ((int) $semStart->diffInDays($semEnd)) + 1;
+    }
+
+    /**
+     * Blacklist end date (inclusive count from violation date):
+     * violation_date + periodLengthDays - 1 day.
+     */
+    public function calculateBlacklistEndDate(Carbon|string $violationDate, SemesterConfig $semester): Carbon
+    {
+        $vDate = ($violationDate instanceof Carbon
+            ? $violationDate->copy()
+            : Carbon::parse($violationDate, 'Asia/Jakarta')
+        )->startOfDay();
+
+        $periodLengthDays = $this->calculateSemesterPeriodDays($semester);
+
+        return $vDate->addDays($periodLengthDays - 1)->startOfDay();
+    }
+
     public function determineOutcome(User $user): string
     {
         $previousConfirmedCount = Violation::where('user_id', $user->id)->count();
@@ -132,13 +159,11 @@ class PenaltyService
             ]);
 
             if ($outcome === Violation::BLACKLIST) {
-                // R10e. Blacklist length in days = reference semester end_date - start_date.
-                $semStart = Carbon::parse($referenceSemester->start_date, 'Asia/Jakarta')->startOfDay();
-                $semEnd = Carbon::parse($referenceSemester->end_date, 'Asia/Jakarta')->startOfDay();
-                $periodDays = (int) $semStart->diffInDays($semEnd);
-                $newEnd = $todayCarbon->copy()->addDays($periodDays)->startOfDay();
+                // R10e. Reference semester length in days (inclusive) = DATEDIFF(end_date, start_date) + 1.
+                // Inclusive blacklist end date = violation_date + periodLengthDays - 1 day.
+                $newEnd = $this->calculateBlacklistEndDate($todayCarbon, $referenceSemester);
 
-                // R10f & R10g. If the user already has a blacklist with end_date >= today, keep ONE row
+                // R10f & R10g. If the user already has an active blacklist (end_date >= today), keep ONE row
                 // and set end_date = max(existing end_date, new end_date).
                 $existingBlacklist = Blacklist::where('user_id', $lockedUser->id)
                     ->whereDate('end_date', '>=', $today)
@@ -186,11 +211,11 @@ class PenaltyService
             ? Carbon::parse($violation->confirmed_at, 'Asia/Jakarta')->toDateString()
             : Carbon::now('Asia/Jakarta')->toDateString();
         $referenceSemester = $this->resolveReferenceSemester($confirmedDate);
-        $semesterEndFormatted = $referenceSemester
-            ? Carbon::parse($referenceSemester->end_date, 'Asia/Jakarta')->format('d M Y')
+        $projectedEndFormatted = $referenceSemester
+            ? $this->calculateBlacklistEndDate($confirmedDate, $referenceSemester)->format('d M Y')
             : '';
 
-        return "Warning: this cancellation is recorded as a violation. Your next violation will result in a blacklist until {$semesterEndFormatted}.";
+        return "Warning: this cancellation is recorded as a violation. Your next violation will result in a blacklist until {$projectedEndFormatted}.";
     }
 
     public function buildPenaltyBlockForRequest(?int $requestId, ?User $user = null): ?string

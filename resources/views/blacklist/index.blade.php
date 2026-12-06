@@ -25,6 +25,9 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start gap-4">
                 @if($status === 'blacklisted' && $activeBlacklist)
+                    @php
+                        $blPeriodDays = ((int) $activeBlacklist->start_date->copy()->startOfDay()->diffInDays($activeBlacklist->end_date->copy()->startOfDay())) + 1;
+                    @endphp
                     <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
                         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                             <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
@@ -34,6 +37,9 @@
                         <h2 class="text-lg font-extrabold text-red-800">
                             Blacklisted until {{ $activeBlacklist->end_date->format('d M Y') }}.
                         </h2>
+                        <p class="text-xs font-bold text-red-700 mt-0.5">
+                            {{ $blPeriodDays }} {{ \Illuminate\Support\Str::plural('day', $blPeriodDays) }}, from {{ $activeBlacklist->start_date->format('d M Y') }} to {{ $activeBlacklist->end_date->format('d M Y') }}
+                        </p>
                         <p class="text-sm text-[#6B7280] mt-0.5">{{ $latestReasonText }}</p>
                     </div>
                 @elseif($status === 'WARNING')
@@ -44,7 +50,7 @@
                     </div>
                     <div>
                         <h2 class="text-lg font-extrabold text-amber-900">You have a warning.</h2>
-                        <p class="text-sm text-[#6B7280] mt-0.5">{{ $latestReasonText }} Next violation triggers a semester blacklist.</p>
+                        <p class="text-sm text-[#6B7280] mt-0.5">{{ $latestReasonText }} Next violation triggers a blacklist for one semester period.</p>
                     </div>
                 @else
                     <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
@@ -182,7 +188,7 @@
                             <td class="py-3.5 px-6 text-right">
                                 <span class="inline-flex items-center gap-1.5 font-bold text-red-700 text-xs">
                                     <svg class="w-4 h-4 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-                                    <span>Blacklist to semester end</span>
+                                    <span>Blacklist for one semester period</span>
                                 </span>
                             </td>
                         </tr>

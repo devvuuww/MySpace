@@ -72,8 +72,8 @@
     }
 @endphp
 
-@section('title', $isSentState ? 'Request sent' : ($isSetupResponseView ? 'Room setup' : 'Booking ' . $booking->reference_no))
-@section('topbar-title', $isSentState ? 'New booking' : ($isSetupResponseView ? 'Room setup' : 'Booking Detail'))
+@section('title', $isSentState ? 'Request sent' : ($isSetupResponseView ? 'Setup response' : 'Booking ' . $booking->reference_no))
+@section('topbar-title', $isSentState ? 'New booking' : ($isSetupResponseView ? 'Setup response' : 'Booking Detail'))
 
 @section('content')
 @if($isSetupResponseView)
@@ -208,9 +208,8 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
-                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">CURRENT SETUP REQUESTED</div>
-                    <div class="text-sm font-extrabold text-[#1F0B3D] mt-1">{{ ucfirst($booking->room_setup) }}</div>
-                    <p class="text-xs text-[#6B7280] mt-1">{{ $booking->setup_note ?: 'Standard requested floor layout.' }}</p>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">SETUP NOTE</div>
+                    <p class="text-xs font-semibold text-[#1F0B3D] mt-1">{{ $booking->setup_note ?: 'None' }}</p>
                 </div>
                 <div class="p-4 rounded-xl bg-[#FFF3EC] border border-[#FFD8B8]">
                     <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#FF6B1A]">PROPOSED SETUP BY GA</div>
@@ -243,11 +242,11 @@
                         <dt class="text-[#6B7280] font-medium">Participants</dt>
                         <dd class="font-bold text-[#1F0B3D]">{{ $booking->participant_count }} attendees (Max {{ $booking->room->capacity }})</dd>
                     </div>
+                    <div class="py-3 flex items-center justify-between gap-4">
+                        <dt class="text-[#6B7280] font-medium">Setup note</dt>
+                        <dd class="font-bold text-[#1F0B3D] text-right">{{ $booking->setup_note ?: 'None' }}</dd>
+                    </div>
                     @if($booking->status !== 'REJECTED')
-                        <div class="py-3 flex items-center justify-between gap-4">
-                            <dt class="text-[#6B7280] font-medium">Setup</dt>
-                            <dd class="font-bold text-[#1F0B3D]">{{ ucfirst($booking->room_setup) }}</dd>
-                        </div>
                         <div class="py-3 flex items-center justify-between gap-4">
                             <dt class="text-[#6B7280] font-medium">Activity</dt>
                             <dd class="flex flex-wrap justify-end gap-1.5">

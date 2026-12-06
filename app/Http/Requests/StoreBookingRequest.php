@@ -3,8 +3,11 @@
 namespace App\Http\Requests;
 
 use App\Models\AuditoriumRequirement;
+use App\Models\Room;
 use App\Models\RoomBooking;
+use App\Support\UploadedDocumentValidator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -20,6 +23,16 @@ class StoreBookingRequest extends FormRequest
         'ktp_doc' => 'ktp',
         'ktp_docs' => 'ktp',
         'goods_in_out_doc' => 'goods_in_out',
+    ];
+
+    public const KEY_TO_INPUT = [
+        'room_permission' => 'room_permission_form',
+        'event_layout' => 'event_layout',
+        'event_rundown' => 'event_rundown',
+        'work_permit' => 'work_permit_doc',
+        'jsa' => 'jsa_doc',
+        'ktp' => 'ktp_doc',
+        'goods_in_out' => 'goods_in_out_doc',
     ];
 
     public function authorize(): bool
@@ -64,6 +77,31 @@ class StoreBookingRequest extends FormRequest
         $this->stashValidUploadedFilesToDraft();
     }
 
+    protected function deleteDraftEntryFiles(?array $entry): void
+    {
+        if (! is_array($entry)) {
+            return;
+        }
+
+        $paths = [];
+        if (! empty($entry['path']) && is_string($entry['path'])) {
+            $paths[] = $entry['path'];
+        }
+        if (! empty($entry['items']) && is_array($entry['items'])) {
+            foreach ($entry['items'] as $it) {
+                if (! empty($it['path']) && is_string($it['path'])) {
+                    $paths[] = $it['path'];
+                }
+            }
+        }
+
+        foreach (array_unique($paths) as $p) {
+            if (Storage::disk('local')->exists($p)) {
+                Storage::disk('local')->delete($p);
+            }
+        }
+    }
+
     protected function stashValidUploadedFilesToDraft(): void
     {
         if (! $this->hasSession() || ! auth()->check()) {
@@ -77,8 +115,8 @@ class StoreBookingRequest extends FormRequest
 
         $userId = (int) auth()->id();
         $draftDir = "draft_documents/{$userId}/{$roomId}";
-        $allowedExts = ['pdf', 'jpg', 'jpeg', 'png'];
-        $maxBytes = 5120 * 1024;
+        $wrongTypeMsg = __('errors_myspace.documents.wrong_file_type');
+        $tooLargeMsg = __('errors_myspace.documents.file_too_large');
 
         $singleInputs = [
             'room_permission_form' => 'room_permission',
@@ -92,65 +130,75 @@ class StoreBookingRequest extends FormRequest
         foreach ($singleInputs as $inputName => $draftKey) {
             if ($this->hasFile($inputName)) {
                 $file = $this->file($inputName);
-                if ($file && $file->isValid()) {
-                    $ext = strtolower($file->getClientOriginalExtension() ?: $file->guessExtension() ?: '');
+                if ($file instanceof UploadedFile && UploadedDocumentValidator::validate($file, $wrongTypeMsg, $tooLargeMsg) === null) {
+                    $oldEntry = $this->session()->get("booking_draft_docs.{$roomId}.{$draftKey}");
+                    $this->deleteDraftEntryFiles(is_array($oldEntry) ? $oldEntry : null);
+
+                    $ext = strtolower((string) $file->getClientOriginalExtension());
                     $size = (int) $file->getSize();
-                    if (in_array($ext, $allowedExts, true) && $size <= $maxBytes) {
-                        $storedPath = $file->store($draftDir, 'local');
-                        $this->session()->put("booking_draft_docs.{$roomId}.{$draftKey}", [
-                            'path' => $storedPath,
-                            'name' => $file->getClientOriginalName(),
-                            'ext' => substr($ext, 0, 10),
-                            'size' => $size,
-                            'size_kb' => round($size / 1024, 1) . ' KB',
-                            'count' => 1,
-                        ]);
-                    }
+                    $storedPath = $file->storeAs($draftDir, bin2hex(random_bytes(16)) . '.' . $ext, 'local');
+
+                    $this->session()->put("booking_draft_docs.{$roomId}.{$draftKey}", [
+                        'owner_id' => $userId,
+                        'path' => $storedPath,
+                        'name' => $file->getClientOriginalName(),
+                        'ext' => substr($ext, 0, 10),
+                        'size' => $size,
+                        'size_kb' => UploadedDocumentValidator::formatSizeLabel($size),
+                        'count' => 1,
+                    ]);
                 }
             }
         }
 
         // KTP single or multiple
         $ktpFiles = [];
-        if ($this->hasFile('ktp_doc') && $this->file('ktp_doc')->isValid()) {
+        if ($this->hasFile('ktp_doc') && $this->file('ktp_doc') instanceof UploadedFile) {
             $ktpFiles[] = $this->file('ktp_doc');
         }
         if ($this->hasFile('ktp_docs') && is_array($this->file('ktp_docs'))) {
             foreach ($this->file('ktp_docs') as $kf) {
-                if ($kf && $kf->isValid()) {
+                if ($kf instanceof UploadedFile) {
                     $ktpFiles[] = $kf;
                 }
             }
         }
 
         if (! empty($ktpFiles)) {
-            $storedItems = [];
             $allValid = true;
             foreach ($ktpFiles as $kf) {
-                $ext = strtolower($kf->getClientOriginalExtension() ?: $kf->guessExtension() ?: '');
-                $size = (int) $kf->getSize();
-                if (! in_array($ext, $allowedExts, true) || $size > $maxBytes) {
+                if (UploadedDocumentValidator::validate($kf, $wrongTypeMsg, $tooLargeMsg) !== null) {
                     $allValid = false;
                     break;
                 }
-                $storedPath = $kf->store($draftDir, 'local');
-                $storedItems[] = [
-                    'path' => $storedPath,
-                    'name' => $kf->getClientOriginalName(),
-                    'ext' => substr($ext, 0, 10),
-                    'size' => $size,
-                ];
             }
 
-            if ($allValid && ! empty($storedItems)) {
+            if ($allValid) {
+                $oldKtp = $this->session()->get("booking_draft_docs.{$roomId}.ktp");
+                $this->deleteDraftEntryFiles(is_array($oldKtp) ? $oldKtp : null);
+
+                $storedItems = [];
+                foreach ($ktpFiles as $kf) {
+                    $ext = strtolower((string) $kf->getClientOriginalExtension());
+                    $size = (int) $kf->getSize();
+                    $storedPath = $kf->storeAs($draftDir, bin2hex(random_bytes(16)) . '.' . $ext, 'local');
+                    $storedItems[] = [
+                        'path' => $storedPath,
+                        'name' => $kf->getClientOriginalName(),
+                        'ext' => substr($ext, 0, 10),
+                        'size' => $size,
+                    ];
+                }
+
                 $first = $storedItems[0];
                 $this->session()->put("booking_draft_docs.{$roomId}.ktp", [
+                    'owner_id' => $userId,
                     'items' => $storedItems,
                     'path' => $first['path'],
                     'name' => $first['name'],
                     'ext' => $first['ext'],
                     'size' => $first['size'],
-                    'size_kb' => round($first['size'] / 1024, 1) . ' KB',
+                    'size_kb' => UploadedDocumentValidator::formatSizeLabel((int) $first['size']),
                     'count' => count($storedItems),
                 ]);
             }
@@ -173,6 +221,10 @@ class StoreBookingRequest extends FormRequest
             return false;
         }
 
+        if (isset($entry['owner_id']) && auth()->check() && (int) $entry['owner_id'] !== (int) auth()->id()) {
+            return false;
+        }
+
         if (! empty($entry['items']) && is_array($entry['items'])) {
             foreach ($entry['items'] as $it) {
                 if (empty($it['path']) || ! Storage::disk('local')->exists($it['path'])) {
@@ -186,12 +238,25 @@ class StoreBookingRequest extends FormRequest
         return ! empty($entry['path']) && Storage::disk('local')->exists($entry['path']);
     }
 
+    protected function selectedRoom(): ?Room
+    {
+        $roomId = (int) $this->input('room_id', 0);
+
+        return $roomId > 0 ? Room::find($roomId) : null;
+    }
+
     public function rules(): array
     {
         $hasDraftRoomPerm = $this->hasDraftDoc('room_permission');
         $hasDraftWorkPermit = $this->hasDraftDoc('work_permit');
         $hasDraftJsa = $this->hasDraftDoc('jsa');
         $hasDraftGoods = $this->hasDraftDoc('goods_in_out');
+        $room = $this->selectedRoom();
+
+        $participantRules = ['required', 'integer', 'min:1'];
+        if ($room) {
+            $participantRules[] = 'max:' . (int) $room->capacity;
+        }
 
         return [
             'room_id' => ['required', 'integer', 'exists:rooms,id'],
@@ -219,23 +284,23 @@ class StoreBookingRequest extends FormRequest
             'event_type_id' => ['nullable', 'integer', 'exists:event_types,id'],
             'activities' => ['required', 'array', 'min:1'],
             'activities.*' => ['required'],
-            'description' => ['nullable', 'string'],
-            'participant_count' => ['required', 'integer', 'min:1'],
+            'description' => ['required', 'string'],
+            'participant_count' => $participantRules,
             'event_date' => ['required', 'date', 'after_or_equal:today'],
             'start_time' => ['required', 'string'],
             'end_time' => ['required', 'string'],
-            'room_setup' => ['required', 'string', 'max:40'],
-            'setup_note' => ['nullable', 'string', 'max:255'],
+            'setup_note' => ['nullable', 'string', 'max:500'],
 
-            // Room permission form document (Mandatory unless already stored in server draft)
-            'room_permission_form' => [$hasDraftRoomPerm ? 'nullable' : 'required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-            'event_layout' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-            'event_rundown' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
+            // Documents (content & size validated via UploadedDocumentValidator in withValidator)
+            'room_permission_form' => [$hasDraftRoomPerm ? 'nullable' : 'required', 'file'],
+            'event_layout' => ['nullable', 'file'],
+            'event_rundown' => ['nullable', 'file'],
 
             // Equipment list
             'equipment' => ['nullable', 'array'],
             'equipment.*.id' => ['required_with:equipment', 'integer', 'exists:equipment_items,id'],
-            'equipment.*.quantity' => ['nullable', 'integer', 'min:0'],
+            'equipment.*.quantity' => ['required_with:equipment', 'integer', 'min:1'],
+            'equipment.*.location_mode' => ['nullable', 'string', 'in:in_room,other_campus'],
             'equipment.*.usage_location' => ['nullable', 'string', 'max:150'],
 
             // Auditorium specific
@@ -257,41 +322,105 @@ class StoreBookingRequest extends FormRequest
             'has_vendor' => ['nullable', 'boolean'],
             'vendor_company' => ['required_if:has_vendor,1,true', 'nullable', 'string', 'max:150'],
             'pic_name' => ['required_if:has_vendor,1,true', 'nullable', 'string', 'max:100'],
+            'pic_phone' => ['nullable', 'string', 'regex:/^\+?[0-9][0-9\s\-()]{5,24}$/'],
             'rules_confirmed' => ['required_if:has_vendor,1,true'],
-            'work_permit_doc' => [$hasDraftWorkPermit ? 'nullable' : 'required_if:has_vendor,1,true', 'nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-            'jsa_doc' => [$hasDraftJsa ? 'nullable' : 'required_if:has_vendor,1,true', 'nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-            'ktp_doc' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
+            'work_permit_doc' => [$hasDraftWorkPermit ? 'nullable' : 'required_if:has_vendor,1,true', 'nullable', 'file'],
+            'jsa_doc' => [$hasDraftJsa ? 'nullable' : 'required_if:has_vendor,1,true', 'nullable', 'file'],
+            'ktp_doc' => ['nullable', 'file'],
             'ktp_docs' => ['nullable', 'array'],
-            'ktp_docs.*' => ['file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
+            'ktp_docs.*' => ['file'],
             'has_goods_in_out' => ['nullable', 'boolean'],
-            'goods_in_out_doc' => [$hasDraftGoods ? 'nullable' : 'required_if:has_goods_in_out,1,true', 'nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
+            'goods_in_out_doc' => [$hasDraftGoods ? 'nullable' : 'required_if:has_goods_in_out,1,true', 'nullable', 'file'],
         ];
     }
 
     public function withValidator(Validator $validator): void
     {
-        $validator->after(function ($validator) {
+        $validator->after(function (Validator $validator) {
+            if (! $this->filled('event_type_id') && ! $this->filled('event_type')) {
+                $validator->errors()->add('event_type_id', __('errors_myspace.event.event_type_required'));
+            }
+
+            $wrongTypeMsg = __('errors_myspace.documents.wrong_file_type');
+            $tooLargeMsg = __('errors_myspace.documents.file_too_large');
+
+            $docFields = [
+                'room_permission_form',
+                'event_layout',
+                'event_rundown',
+                'work_permit_doc',
+                'jsa_doc',
+                'ktp_doc',
+                'goods_in_out_doc',
+            ];
+
+            foreach ($docFields as $field) {
+                if ($this->hasFile($field)) {
+                    $f = $this->file($field);
+                    if ($f instanceof UploadedFile) {
+                        $err = UploadedDocumentValidator::validate($f, $wrongTypeMsg, $tooLargeMsg);
+                        if ($err !== null) {
+                            $validator->errors()->forget($field);
+                            $validator->errors()->add($field, $err);
+                        }
+                    }
+                }
+            }
+
+            if ($this->hasFile('ktp_docs') && is_array($this->file('ktp_docs'))) {
+                foreach ($this->file('ktp_docs') as $idx => $kf) {
+                    if ($kf instanceof UploadedFile) {
+                        $err = UploadedDocumentValidator::validate($kf, $wrongTypeMsg, $tooLargeMsg);
+                        if ($err !== null) {
+                            $validator->errors()->forget("ktp_docs.{$idx}");
+                            $validator->errors()->add("ktp_docs.{$idx}", $err);
+                            $validator->errors()->add('ktp_doc', $err);
+                        }
+                    }
+                }
+            }
+
             $hasVendor = filter_var($this->input('has_vendor'), FILTER_VALIDATE_BOOLEAN);
 
             if ($hasVendor) {
-                $hasSingleKtp = $this->hasFile('ktp_doc') && $this->file('ktp_doc')->isValid();
-                $hasMultipleKtps = $this->hasFile('ktp_docs') && is_array($this->file('ktp_docs')) && count($this->file('ktp_docs')) > 0;
-                $hasDraftKtp = $this->hasDraftDoc('ktp');
-
-                if (! $hasSingleKtp && ! $hasMultipleKtps && ! $hasDraftKtp) {
-                    $validator->errors()->add('ktp_doc', 'The vendor PIC KTP document scan is mandatory.');
+                if (array_key_exists('pic_phone', $this->all()) && trim((string) $this->input('pic_phone')) === '') {
+                    $validator->errors()->add('pic_phone', __('errors_myspace.vendor.pic_phone_invalid'));
                 }
 
-                if (! $this->boolean('rules_confirmed')) {
-                    $validator->errors()->add('rules_confirmed', 'You must confirm that the vendor has agreed to UPH safety and security rules.');
+                $hasSingleKtp = $this->hasFile('ktp_doc') && ! $validator->errors()->has('ktp_doc');
+                $hasMultipleKtps = $this->hasFile('ktp_docs')
+                    && is_array($this->file('ktp_docs'))
+                    && count($this->file('ktp_docs')) > 0
+                    && ! $validator->errors()->has('ktp_doc');
+                $hasDraftKtp = $this->hasDraftDoc('ktp');
+
+                if (! $hasSingleKtp && ! $hasMultipleKtps && ! $hasDraftKtp && ! $validator->errors()->has('ktp_doc')) {
+                    $validator->errors()->add(
+                        'ktp_doc',
+                        __('errors_myspace.documents.vendor_doc_required', ['document' => 'KTP per worker'])
+                    );
+                }
+
+                if (! $this->boolean('rules_confirmed') && ! $validator->errors()->has('rules_confirmed')) {
+                    $validator->errors()->add('rules_confirmed', __('errors_myspace.vendor.rules_not_confirmed'));
                 }
             }
 
             if ($this->has('equipment') && is_array($this->input('equipment'))) {
                 foreach ($this->input('equipment') as $index => $item) {
-                    $qty = (int) ($item['quantity'] ?? 0);
-                    if ($qty > 0 && empty(trim($item['usage_location'] ?? ''))) {
-                        $validator->errors()->add("equipment.{$index}.usage_location", 'Usage location is required when borrowing equipment.');
+                    $locMode = trim((string) ($item['location_mode'] ?? ''));
+                    $locVal = trim((string) ($item['usage_location'] ?? ''));
+
+                    if ($locMode === 'other_campus' && $locVal === '') {
+                        $validator->errors()->add(
+                            "equipment.{$index}.usage_location",
+                            __('errors_myspace.equipment.other_campus_area_required')
+                        );
+                    } elseif ($locVal === '') {
+                        $validator->errors()->add(
+                            "equipment.{$index}.usage_location",
+                            __('errors_myspace.equipment.location_required')
+                        );
                     }
                 }
             }
@@ -300,22 +429,80 @@ class StoreBookingRequest extends FormRequest
 
     public function messages(): array
     {
+        $room = $this->selectedRoom();
+        $capacity = $room ? (int) $room->capacity : 0;
+
         return [
-            'room_permission_form.required' => 'The Room Permission Form document is mandatory.',
-            'room_permission_form.mimes' => 'The Room Permission Form must be a PDF, JPG, or PNG file.',
-            'room_permission_form.max' => 'The Room Permission Form may not be larger than 5 MB.',
-            'work_permit_doc.required_if' => 'The Work Permit document is mandatory when engaging external vendors.',
-            'work_permit_doc.mimes' => 'The Work Permit document must be a PDF, JPG, or PNG file.',
-            'work_permit_doc.max' => 'The Work Permit document may not be larger than 5 MB.',
-            'jsa_doc.required_if' => 'The Job Safety Analysis (JSA) document is mandatory when engaging external vendors.',
-            'jsa_doc.mimes' => 'The Job Safety Analysis (JSA) document must be a PDF, JPG, or PNG file.',
-            'jsa_doc.max' => 'The Job Safety Analysis (JSA) document may not be larger than 5 MB.',
-            'goods_in_out_doc.required_if' => 'The Goods In/Out Permission document is mandatory when loading goods.',
-            'goods_in_out_doc.mimes' => 'The Goods In/Out Permission document must be a PDF, JPG, or PNG file.',
-            'goods_in_out_doc.max' => 'The Goods In/Out Permission document may not be larger than 5 MB.',
-            'rules_confirmed.required_if' => 'You must confirm that the vendor has read and agreed to UPH safety rules.',
-            'end_time.after' => 'The event end time must be after the start time.',
-            'activities.min' => 'Please select at least one activity.',
+            'room_id.required' => __('errors_myspace.event.room_unavailable'),
+            'room_id.exists' => __('errors_myspace.event.room_unavailable'),
+
+            'name.required' => __('errors_myspace.profile.name_required'),
+            'npm_nik.required' => __('errors_myspace.profile.npm_nik_required'),
+            'faculty_unit_id.integer' => __('errors_myspace.profile.faculty_required'),
+            'faculty_unit_id.exists' => __('errors_myspace.profile.faculty_required'),
+            'phone.required' => __('errors_myspace.profile.phone_required'),
+
+            'requester_type.required' => __('errors_myspace.event.requester_type_required'),
+            'requester_type.in' => __('errors_myspace.event.requester_type_required'),
+            'event_name.required' => __('errors_myspace.event.event_name_required'),
+            'event_type_id.integer' => __('errors_myspace.event.event_type_required'),
+            'event_type_id.exists' => __('errors_myspace.event.event_type_required'),
+            'activities.required' => __('errors_myspace.event.activity_required'),
+            'activities.array' => __('errors_myspace.event.activity_required'),
+            'activities.min' => __('errors_myspace.event.activity_required'),
+            'activities.*.required' => __('errors_myspace.event.activity_required'),
+            'description.required' => __('errors_myspace.event.description_required'),
+
+            'participant_count.required' => __('errors_myspace.event.participants_required'),
+            'participant_count.integer' => __('errors_myspace.event.participants_min'),
+            'participant_count.min' => __('errors_myspace.event.participants_min'),
+            'participant_count.max' => __('errors_myspace.event.participants_max', ['capacity' => $capacity]),
+
+            'event_date.required' => __('errors_myspace.event.date_required'),
+            'event_date.date' => __('errors_myspace.event.date_required'),
+            'event_date.after_or_equal' => __('errors_myspace.event.date_past'),
+            'start_time.required' => __('errors_myspace.event.time_required'),
+            'end_time.required' => __('errors_myspace.event.time_required'),
+            'end_time.after' => __('errors_myspace.event.end_after_start'),
+            'setup_note.max' => __('errors_myspace.event.setup_note_max'),
+
+            'equipment.*.quantity.required_with' => __('errors_myspace.equipment.quantity_min'),
+            'equipment.*.quantity.integer' => __('errors_myspace.equipment.quantity_min'),
+            'equipment.*.quantity.min' => __('errors_myspace.equipment.quantity_min'),
+            'equipment.*.location_mode.in' => __('errors_myspace.equipment.location_required'),
+
+            'vendor_company.required_if' => __('errors_myspace.vendor.company_required'),
+            'pic_name.required_if' => __('errors_myspace.vendor.pic_name_required'),
+            'pic_phone.regex' => __('errors_myspace.vendor.pic_phone_invalid'),
+            'rules_confirmed.required_if' => __('errors_myspace.vendor.rules_not_confirmed'),
+
+            'room_permission_form.required' => __('errors_myspace.documents.room_permission_required'),
+            'room_permission_form.file' => __('errors_myspace.documents.wrong_file_type'),
+            'room_permission_form.uploaded' => __('errors_myspace.documents.file_too_large'),
+
+            'event_layout.file' => __('errors_myspace.documents.wrong_file_type'),
+            'event_layout.uploaded' => __('errors_myspace.documents.file_too_large'),
+
+            'event_rundown.file' => __('errors_myspace.documents.wrong_file_type'),
+            'event_rundown.uploaded' => __('errors_myspace.documents.file_too_large'),
+
+            'work_permit_doc.required_if' => __('errors_myspace.documents.vendor_doc_required', ['document' => 'Work Permit Form']),
+            'work_permit_doc.file' => __('errors_myspace.documents.wrong_file_type'),
+            'work_permit_doc.uploaded' => __('errors_myspace.documents.file_too_large'),
+
+            'jsa_doc.required_if' => __('errors_myspace.documents.vendor_doc_required', ['document' => 'JSA']),
+            'jsa_doc.file' => __('errors_myspace.documents.wrong_file_type'),
+            'jsa_doc.uploaded' => __('errors_myspace.documents.file_too_large'),
+
+            'ktp_doc.file' => __('errors_myspace.documents.wrong_file_type'),
+            'ktp_doc.uploaded' => __('errors_myspace.documents.file_too_large'),
+
+            'ktp_docs.*.file' => __('errors_myspace.documents.wrong_file_type'),
+            'ktp_docs.*.uploaded' => __('errors_myspace.documents.file_too_large'),
+
+            'goods_in_out_doc.required_if' => __('errors_myspace.documents.vendor_doc_required', ['document' => 'Goods In/Out Form']),
+            'goods_in_out_doc.file' => __('errors_myspace.documents.wrong_file_type'),
+            'goods_in_out_doc.uploaded' => __('errors_myspace.documents.file_too_large'),
         ];
     }
 }

@@ -58,7 +58,11 @@
         <header class="bg-white border-b border-[#E6E8F0] px-4 sm:px-8 h-16 flex items-center justify-between gap-4 sticky top-0 z-20">
             <div class="flex items-center gap-3 min-w-0">
                 <span class="text-lg sm:text-xl font-extrabold text-[#1F0B3D] truncate">
-                    @yield('topbar-title', View::getSection('title', 'Home'))
+                    @hasSection('topbar-title')
+                        @yield('topbar-title')
+                    @else
+                        @yield('title', 'Home')
+                    @endif
                 </span>
                 @yield('topbar-left')
             </div>

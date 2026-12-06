@@ -63,11 +63,9 @@ class SemesterController extends Controller
             ->first();
 
         if ($overlap) {
-            $startFormatted = $overlap->start_date->format('d M Y');
-            $endFormatted = $overlap->end_date->format('d M Y');
-
             throw ValidationException::withMessages([
-                'start_date' => "Semester date range overlaps with existing semester: {$overlap->semester_name} ({$startFormatted} - {$endFormatted}).",
+                'overlap' => __('errors_myspace.ga.semester_overlap'),
+                'start_date' => __('errors_myspace.ga.semester_overlap'),
             ]);
         }
     }

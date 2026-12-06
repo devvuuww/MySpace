@@ -67,6 +67,11 @@
                         </div>
                     </label>
                 </div>
+                @error('response')
+                    <div class="mt-2">
+                        <x-inline-error :message="$message" />
+                    </div>
+                @enderror
                 <div id="setupChoiceError" class="hidden mt-2">
                     <x-inline-error message="Please choose whether you agree or disagree with the proposed setup." />
                 </div>
@@ -82,15 +87,11 @@
                           class="w-full p-3.5 rounded-xl border border-[#E6E8F0] bg-white text-sm font-medium text-[#1F0B3D]">{{ old('setup_note', $booking->setup_note) }}</textarea>
             </div>
 
-            {{-- Buttons: orange "Agree" and outlined purple "Disagree" --}}
-            <div class="flex flex-col sm:flex-row items-center gap-3">
-                <button type="submit" onclick="chooseAndSubmitSetup('agree')"
-                        class="w-full sm:flex-1 h-11 px-6 rounded-xl bg-[#FF6B1A] hover:bg-[#E85A0C] text-white text-sm font-extrabold transition-colors cursor-pointer">
-                    Agree
-                </button>
-                <button type="submit" onclick="chooseAndSubmitSetup('disagree')"
-                        class="w-full sm:flex-1 h-11 px-6 rounded-xl border-2 border-[#5B2BD6] text-[#5B2BD6] hover:bg-[#F3EEFF] text-sm font-extrabold transition-colors cursor-pointer">
-                    Disagree
+            {{-- Single orange full-width Submit button (disabled until a radio card is selected) --}}
+            <div>
+                <button type="submit" id="setupSubmitBtn" disabled
+                        class="w-full h-11 px-6 rounded-xl bg-[#FF6B1A] hover:bg-[#E85A0C] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-extrabold transition-colors cursor-pointer">
+                    Submit
                 </button>
             </div>
 
@@ -106,8 +107,10 @@ function selectSetupResponse(choice) {
     document.getElementById('setup_decision_input').value = choice;
     var agreeCard = document.getElementById('cardResponseAgree');
     var disagreeCard = document.getElementById('cardResponseDisagree');
+    var submitBtn = document.getElementById('setupSubmitBtn');
     var errEl = document.getElementById('setupChoiceError');
     if (errEl) errEl.classList.add('hidden');
+    if (submitBtn) submitBtn.disabled = false;
 
     if (choice === 'agree') {
         agreeCard.className = 'flex items-start gap-3 p-4 rounded-xl border-2 border-[#FF6B1A] bg-[#FFF3EC]/50 cursor-pointer transition-all';
@@ -118,11 +121,16 @@ function selectSetupResponse(choice) {
     }
 }
 
-function chooseAndSubmitSetup(choice) {
-    var radio = document.querySelector('input[name="setup_response"][value="' + choice + '"]');
-    if (radio) radio.checked = true;
-    selectSetupResponse(choice);
-}
+document.addEventListener('DOMContentLoaded', function () {
+    var checked = document.querySelector('input[name="setup_response"]:checked');
+    var submitBtn = document.getElementById('setupSubmitBtn');
+    if (submitBtn) {
+        submitBtn.disabled = !checked;
+    }
+    if (checked) {
+        selectSetupResponse(checked.value);
+    }
+});
 
 function handleSetupFormSubmit(e) {
     var checked = document.querySelector('input[name="setup_response"]:checked');

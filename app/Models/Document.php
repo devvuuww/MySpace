@@ -64,11 +64,8 @@ class Document extends Model
 
     public function getMimeTypeAttribute(): string
     {
-        return match (strtolower((string) $this->file_format)) {
-            'pdf' => 'application/pdf',
-            'png' => 'image/png',
-            'jpg', 'jpeg' => 'image/jpeg',
-            default => 'application/octet-stream',
-        };
+        $ext = strtolower((string) ($this->file_format ?: pathinfo((string) $this->file_name, PATHINFO_EXTENSION)));
+
+        return FormTemplate::DOWNLOAD_CONTENT_TYPES[$ext] ?? 'application/octet-stream';
     }
 }

@@ -104,4 +104,65 @@ class ConflictService
             ->where('room_setup', '!=', $booking->room_setup)
             ->first();
     }
+
+    /**
+     * Hardcoded room setup options used when GA proposes a room arrangement.
+     *
+     * @return array<int, string>
+     */
+    public static function setupOptions(): array
+    {
+        return [
+            'Classroom',
+            'Stage',
+            'Theater',
+            'U-Shape',
+            'Roundtable',
+            'Boardroom',
+            'Open Space',
+        ];
+    }
+
+    /**
+     * Find other PENDING or APPROVED bookings on the same room_id and event_date
+     * that have a GA setup proposal in setup_responses (single query with eager loading).
+     */
+    public function findSameRoomDateSetupProposals(RoomBooking $booking): Collection
+    {
+        return RoomBooking::with([
+                'request.requester:id,name,email',
+                'setupResponse',
+            ])
+            ->where('room_id', $booking->room_id)
+            ->whereDate('event_date', $booking->event_date)
+            ->where('request_id', '!=', $booking->request_id)
+            ->whereHas('request', function ($q) {
+                $q->whereIn('status', [RequestModel::PENDING, RequestModel::APPROVED]);
+            })
+            ->whereHas('setupResponse', function ($q) {
+                $q->whereNotNull('proposed_room_setup')
+                    ->where('proposed_room_setup', '!=', '');
+            })
+            ->orderBy('start_time', 'asc')
+            ->get();
+    }
+
+    /**
+     * Compare the current booking's GA setup proposal (if any) against same-room, same-date candidates.
+     * Returns true only when the current booking also has a GA proposal and at least one candidate's
+     * proposed setup differs (case-insensitively).
+     */
+    public function hasProposalSetupConflict(RoomBooking $booking, Collection $candidates): bool
+    {
+        $currentSetup = strtolower(trim((string) ($booking->setupResponse?->proposed_room_setup ?? '')));
+        if ($currentSetup === '' || $candidates->isEmpty()) {
+            return false;
+        }
+
+        return $candidates->contains(function (RoomBooking $candidate) use ($currentSetup): bool {
+            $candidateSetup = strtolower(trim((string) ($candidate->setupResponse?->proposed_room_setup ?? '')));
+
+            return $candidateSetup !== '' && $candidateSetup !== $currentSetup;
+        });
+    }
 }

@@ -8,7 +8,7 @@
         <p class="text-sm text-[#6B7280] mt-1">First-time sign in. Please fill in your campus identification details to proceed.</p>
     </div>
 
-    <form autocomplete="off" action="{{ route('profile.update') }}" method="POST" class="space-y-4">
+    <form autocomplete="off" action="{{ route('profile.update') }}" method="POST" class="space-y-4" novalidate>
         @csrf
         @method('PUT')
 

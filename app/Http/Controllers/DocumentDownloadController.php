@@ -26,14 +26,15 @@ class DocumentDownloadController extends Controller
         }
 
         $fileName = (string) $document->file_name;
+        $headers = ['Content-Type' => $document->mime_type];
 
         if (Storage::disk('local')->exists($fileName)) {
-            return Storage::disk('local')->download($fileName, basename($fileName));
+            return Storage::disk('local')->download($fileName, basename($fileName), $headers);
         }
 
         $demoPath = base_path('database/myspace_db/storage/' . ltrim($fileName, '/'));
         if (file_exists($demoPath)) {
-            return response()->download($demoPath, basename($fileName));
+            return response()->download($demoPath, basename($fileName), $headers);
         }
 
         abort(404, 'File not found on private storage.');

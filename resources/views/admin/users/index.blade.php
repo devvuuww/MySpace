@@ -57,38 +57,42 @@
                             </td>
                             <td style="color: #334155;">{{ $user->email }}</td>
                             <td>
-                                <form autocomplete="off" action="{{ route('admin.users.role', $user) }}" method="POST" style="display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                                    @csrf
-                                    @method('PUT')
-                                    <select autocomplete="off"
-                                            name="role"
-                                            data-initial-role="{{ $user->role }}"
-                                            onchange="
-                                                var form = this.form;
-                                                var btn = form.querySelector('[data-confirm]');
-                                                var note = form.querySelector('[data-unsaved-note]');
-                                                var changed = this.value !== this.getAttribute('data-initial-role');
-                                                if (note) note.style.display = changed ? 'inline-block' : 'none';
-                                                if (btn) btn.setAttribute('data-confirm-message', btn.getAttribute('data-confirm-role-user') + ' will get the ' + this.options[this.selectedIndex].text.trim() + ' role on the next sign-in.');
-                                            "
-                                            style="padding: 6px 10px; font-size: 12.5px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff;">
-                                        <option value="REQUESTER" {{ $user->role === 'REQUESTER' ? 'selected' : '' }}>Requester</option>
-                                        <option value="GA_STAFF" {{ $user->role === 'GA_STAFF' ? 'selected' : '' }}>GA Staff</option>
-                                        <option value="ITD_ADMIN" {{ $user->role === 'ITD_ADMIN' ? 'selected' : '' }}>ITD Admin</option>
-                                    </select>
-                                    <button type="submit"
-                                            class="btn btn-secondary btn-sm whitespace-nowrap"
-                                            style="padding: 5px 10px; white-space: nowrap; min-width: 104px; justify-content: center;"
-                                            data-confirm
-                                            data-confirm-role-user="{{ $user->name }}"
-                                            data-confirm-title="Change user role?"
-                                            data-confirm-message="{{ $user->name }} will get the {{ $initialRoleLabel }} role on the next sign-in."
-                                            data-confirm-label="Save changes"
-                                            data-confirm-variant="default">
-                                        Save changes
-                                    </button>
-                                    <span data-unsaved-note style="display: none; font-size: 11px; font-weight: 700; color: #d97706;">1 unsaved change</span>
-                                </form>
+                                @if(! $isOwnRow)
+                                    <form autocomplete="off" action="{{ route('admin.users.role', $user) }}" method="POST" style="display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                        @csrf
+                                        @method('PUT')
+                                        <select autocomplete="off"
+                                                name="role"
+                                                data-initial-role="{{ $user->role }}"
+                                                onchange="
+                                                    var form = this.form;
+                                                    var btn = form.querySelector('[data-confirm]');
+                                                    var note = form.querySelector('[data-unsaved-note]');
+                                                    var changed = this.value !== this.getAttribute('data-initial-role');
+                                                    if (note) note.style.display = changed ? 'inline-block' : 'none';
+                                                    if (btn) btn.setAttribute('data-confirm-message', btn.getAttribute('data-confirm-role-user') + ' will get the ' + this.options[this.selectedIndex].text.trim() + ' role on the next sign-in.');
+                                                "
+                                                style="padding: 6px 10px; font-size: 12.5px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff;">
+                                            <option value="REQUESTER" {{ $user->role === 'REQUESTER' ? 'selected' : '' }}>Requester</option>
+                                            <option value="GA_STAFF" {{ $user->role === 'GA_STAFF' ? 'selected' : '' }}>GA Staff</option>
+                                            <option value="ITD_ADMIN" {{ $user->role === 'ITD_ADMIN' ? 'selected' : '' }}>ITD Admin</option>
+                                        </select>
+                                        <button type="submit"
+                                                class="btn btn-secondary btn-sm whitespace-nowrap"
+                                                style="padding: 5px 10px; white-space: nowrap; min-width: 104px; justify-content: center;"
+                                                data-confirm
+                                                data-confirm-role-user="{{ $user->name }}"
+                                                data-confirm-title="Change user role?"
+                                                data-confirm-message="{{ $user->name }} will get the {{ $initialRoleLabel }} role on the next sign-in."
+                                                data-confirm-label="Save changes"
+                                                data-confirm-variant="default">
+                                            Save changes
+                                        </button>
+                                        <span data-unsaved-note style="display: none; font-size: 11px; font-weight: 700; color: #d97706;">1 unsaved change</span>
+                                    </form>
+                                @else
+                                    <span style="color: #334155; font-weight: 600;">{{ $initialRoleLabel }}</span>
+                                @endif
                             </td>
                             <td>
                                 <span class="badge" style="background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0;">Active</span>

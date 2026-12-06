@@ -31,10 +31,8 @@
         title="New banner"
         subtitle="Submit outdoor or indoor banner placement request across UPH campus." />
 
-    @if($errors->has('approval_letter_doc'))
-        <x-inline-error message="Attach the signed approval letter." :box="true" class="mb-5" />
-    @elseif($errors->has('artwork_doc'))
-        <x-inline-error message="Attach the banner artwork file." :box="true" class="mb-5" />
+    @if($errors->has('general'))
+        <x-inline-error :message="$errors->first('general')" :box="true" class="mb-5" />
     @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -159,44 +157,91 @@
                         @enderror
                     </div>
 
-                    {{-- Artwork File * Dropzone --}}
+                    {{-- Required Documents (per-row Upload / View file (size) / Replace / Remove) --}}
+                    @php
+                        $bannerAcceptList = '.pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png';
+                        $bannerRowErrors = [
+                            'artwork' => $errors->first('artwork_doc'),
+                            'approval_letter' => $errors->first('approval_letter_doc'),
+                        ];
+                    @endphp
                     <div>
-                        <label class="block text-xs font-bold text-[#1F0B3D] mb-1.5">
-                            Artwork File <span class="text-[#FF6B1A]">*</span>
-                        </label>
-                        <input autocomplete="off" type="file" id="artwork_doc" name="artwork_doc" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="onBannerFileChange('artwork', this)">
-                        <div onclick="document.getElementById('artwork_doc').click()"
-                             class="border-2 border-dashed border-[#CBD5E1] hover:border-[#5B2BD6] rounded-xl bg-[#F9FAFC] p-5 text-center cursor-pointer transition-colors">
-                            <div class="w-9 h-9 rounded-full bg-[#F3EEFF] text-[#5B2BD6] mx-auto mb-2 flex items-center justify-center">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div>
+                                <label class="block text-xs font-bold text-[#1F0B3D]">
+                                    Required Documents <span class="text-[#FF6B1A]">*</span>
+                                </label>
+                                <p class="text-[11px] text-[#6B7280] mt-0.5">PDF, Word, Excel, JPG, or PNG · Max 5 MB per file.</p>
                             </div>
-                            <div class="text-xs font-extrabold text-[#1F0B3D]">Drop file or browse</div>
-                            <p class="text-[11px] text-[#6B7280] mt-0.5">PDF, JPG, PNG · Max 5 MB</p>
-                            <div id="artworkFileDisplay" class="hidden mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800"></div>
+                            <span id="bannerDocCounterChip" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-[#F3EEFF] text-[#5B2BD6]">
+                                0 of 2 attached.
+                            </span>
                         </div>
-                        @error('artwork_doc')
-                            <x-inline-error :message="$message" />
-                        @enderror
-                    </div>
 
-                    {{-- Faculty Approval Letter * Dropzone --}}
-                    <div>
-                        <label class="block text-xs font-bold text-[#1F0B3D] mb-1.5">
-                            Faculty Approval Letter <span class="text-[#FF6B1A]">*</span>
-                        </label>
-                        <input autocomplete="off" type="file" id="approval_letter_doc" name="approval_letter_doc" accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="onBannerFileChange('approval', this)">
-                        <div onclick="document.getElementById('approval_letter_doc').click()"
-                             class="border-2 border-dashed border-[#CBD5E1] hover:border-[#5B2BD6] rounded-xl bg-[#F9FAFC] p-5 text-center cursor-pointer transition-colors">
-                            <div class="w-9 h-9 rounded-full bg-[#F3EEFF] text-[#5B2BD6] mx-auto mb-2 flex items-center justify-center">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        <input autocomplete="off" type="file" id="artwork_doc" name="artwork_doc" accept="{{ $bannerAcceptList }}" class="hidden" onchange="onBannerDocSelected('artwork', this)">
+                        <input autocomplete="off" type="file" id="approval_letter_doc" name="approval_letter_doc" accept="{{ $bannerAcceptList }}" class="hidden" onchange="onBannerDocSelected('approval_letter', this)">
+
+                        <div class="rounded-xl border border-[#E6E8F0] bg-white overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-[#E6E8F0] bg-[#F9FAFC] text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
+                                            <th class="py-3 px-4">Document</th>
+                                            <th class="py-3 px-3">Required</th>
+                                            <th class="py-3 px-3">Status</th>
+                                            <th class="py-3 px-4 text-right">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-[#F1F2F6] text-sm">
+                                        {{-- 1. Artwork File --}}
+                                        <tr data-banner-doc-row="artwork" data-document-type="BANNER_ARTWORK">
+                                            <td class="py-3.5 px-4">
+                                                <div class="font-bold text-[#1F0B3D]">Artwork File</div>
+                                                <div class="text-xs text-[#6B7280] mt-0.5">High-resolution banner graphic</div>
+                                                <div id="banner_doc_err_artwork" class="{{ !empty($bannerRowErrors['artwork']) ? 'block' : 'hidden' }} mt-1.5">
+                                                    <x-inline-error :message="$bannerRowErrors['artwork'] ?: ''" />
+                                                </div>
+                                            </td>
+                                            <td class="py-3.5 px-3">
+                                                <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">Yes</span>
+                                            </td>
+                                            <td class="py-3.5 px-3" id="banner_doc_status_artwork">
+                                                <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Missing</span>
+                                            </td>
+                                            <td class="py-3.5 px-4 text-right" id="banner_doc_action_artwork">
+                                                <button type="button" onclick="triggerBannerDocUpload('artwork')"
+                                                        class="px-3.5 py-1.5 rounded-lg border border-[#E6E8F0] bg-white hover:border-[#5B2BD6] text-xs font-bold text-[#1F0B3D] cursor-pointer">
+                                                    Upload
+                                                </button>
+                                            </td>
+                                        </tr>
+
+                                        {{-- 2. Faculty Approval Letter --}}
+                                        <tr data-banner-doc-row="approval_letter" data-document-type="BANNER_APPROVAL_LETTER">
+                                            <td class="py-3.5 px-4">
+                                                <div class="font-bold text-[#1F0B3D]">Faculty Approval Letter</div>
+                                                <div class="text-xs text-[#6B7280] mt-0.5">Official approval letter signed by Dean/Head</div>
+                                                <div id="banner_doc_err_approval_letter" class="{{ !empty($bannerRowErrors['approval_letter']) ? 'block' : 'hidden' }} mt-1.5">
+                                                    <x-inline-error :message="$bannerRowErrors['approval_letter'] ?: ''" />
+                                                </div>
+                                            </td>
+                                            <td class="py-3.5 px-3">
+                                                <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">Yes</span>
+                                            </td>
+                                            <td class="py-3.5 px-3" id="banner_doc_status_approval_letter">
+                                                <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Missing</span>
+                                            </td>
+                                            <td class="py-3.5 px-4 text-right" id="banner_doc_action_approval_letter">
+                                                <button type="button" onclick="triggerBannerDocUpload('approval_letter')"
+                                                        class="px-3.5 py-1.5 rounded-lg border border-[#E6E8F0] bg-white hover:border-[#5B2BD6] text-xs font-bold text-[#1F0B3D] cursor-pointer">
+                                                    Upload
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
-                            <div class="text-xs font-extrabold text-[#1F0B3D]">Drop file or browse</div>
-                            <p class="text-[11px] text-[#6B7280] mt-0.5">Drop approval letter signed by Dean/Head · PDF, JPG, PNG · Max 5 MB</p>
-                            <div id="approvalFileDisplay" class="hidden mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800"></div>
                         </div>
-                        @error('approval_letter_doc')
-                            <x-inline-error message="Attach the signed approval letter." />
-                        @enderror
                     </div>
 
                     {{-- Orange Submit request button --}}
@@ -255,8 +300,204 @@
 var locationsMap = @json($locationsByType);
 var dimensionsMap = @json($dimensionsByType);
 var initialOldLocation = @json(old('placement_location', ''));
-var hasArtworkFile = false;
-var hasApprovalFile = false;
+var initialBannerDraftDocs = @json($draftDocs ?? []);
+var bannerDraftUploadUrl = @json(route('banners.draft-documents.store'));
+var bannerDraftRowBaseUrl = @json(url('/banners/draft-documents'));
+var bannerCsrfToken = @json(csrf_token());
+
+var bannerErrMessages = {
+    wrongType: @json(__('errors_myspace.documents.wrong_file_type')),
+    tooLarge: @json(__('errors_myspace.documents.file_too_large')),
+    artworkRequired: @json(__('errors_myspace.documents.artwork_required')),
+    approvalRequired: @json(__('errors_myspace.documents.approval_letter_required')),
+};
+
+var uploadedBannerDocs = {
+    artwork: null,
+    approval_letter: null
+};
+
+function escapeBannerAttr(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+function setBannerRowError(key, text) {
+    var wrap = document.getElementById('banner_doc_err_' + key);
+    if (!wrap) return;
+    var span = wrap.querySelector('[data-inline-error-text]');
+    if (text && String(text).trim() !== '') {
+        if (span) span.textContent = text;
+        wrap.classList.remove('hidden');
+        wrap.classList.add('block');
+    } else {
+        if (span) span.textContent = '';
+        wrap.classList.add('hidden');
+        wrap.classList.remove('block');
+    }
+}
+
+function getBannerInputId(key) {
+    return key === 'artwork' ? 'artwork_doc' : 'approval_letter_doc';
+}
+
+function triggerBannerDocUpload(key) {
+    var input = document.getElementById(getBannerInputId(key));
+    if (input) {
+        input.value = '';
+        input.click();
+    }
+}
+
+function formatBannerBytes(bytes) {
+    if (bytes >= 1048576) {
+        return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+    return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+}
+
+function markBannerDocAttached(key, docInfo) {
+    uploadedBannerDocs[key] = docInfo;
+    var sizeKb = docInfo.size_kb || docInfo.size || 'Attached';
+    var fileName = docInfo.name || key;
+    var viewUrl = docInfo.view_url || (bannerDraftRowBaseUrl + '/' + encodeURIComponent(key));
+
+    var statusCell = document.getElementById('banner_doc_status_' + key);
+    var actionCell = document.getElementById('banner_doc_action_' + key);
+    if (statusCell) {
+        statusCell.innerHTML = '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Attached</span>';
+    }
+    if (actionCell) {
+        actionCell.innerHTML =
+            '<div class="inline-flex flex-wrap items-center justify-end gap-2">' +
+                '<a href="' + escapeBannerAttr(viewUrl) + '" target="_blank" class="text-xs font-bold text-[#5B2BD6] hover:underline whitespace-nowrap" title="' + escapeBannerAttr(fileName) + '">View file (' + escapeBannerAttr(sizeKb) + ')</a>' +
+                '<button type="button" onclick="triggerBannerDocUpload(\'' + key + '\')" class="px-2.5 py-1 rounded-lg border border-[#E6E8F0] bg-white hover:border-[#5B2BD6] text-xs font-bold text-[#1F0B3D] cursor-pointer">Replace</button>' +
+                '<button type="button" onclick="removeBannerDocRow(\'' + key + '\')" class="px-2.5 py-1 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-xs font-bold text-red-700 cursor-pointer">Remove</button>' +
+            '</div>';
+    }
+
+    setBannerRowError(key, '');
+    updateBannerChecklist();
+}
+
+function markBannerDocMissing(key) {
+    uploadedBannerDocs[key] = null;
+    var input = document.getElementById(getBannerInputId(key));
+    if (input) input.value = '';
+
+    var statusCell = document.getElementById('banner_doc_status_' + key);
+    var actionCell = document.getElementById('banner_doc_action_' + key);
+    if (statusCell) {
+        statusCell.innerHTML = '<span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Missing</span>';
+    }
+    if (actionCell) {
+        actionCell.innerHTML =
+            '<button type="button" onclick="triggerBannerDocUpload(\'' + key + '\')" class="px-3.5 py-1.5 rounded-lg border border-[#E6E8F0] bg-white hover:border-[#5B2BD6] text-xs font-bold text-[#1F0B3D] cursor-pointer">Upload</button>';
+    }
+    updateBannerChecklist();
+}
+
+function removeBannerDocRow(key) {
+    var deleteUrl = bannerDraftRowBaseUrl + '/' + encodeURIComponent(key);
+    var reqMsg = key === 'artwork' ? bannerErrMessages.artworkRequired : bannerErrMessages.approvalRequired;
+
+    if (typeof window.fetch === 'function') {
+        fetch(deleteUrl, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': bannerCsrfToken,
+                'Accept': 'application/json'
+            }
+        }).then(function(res) {
+            if (!res.ok) {
+                return res.json().then(function(errData) {
+                    var msg = (errData && errData.message) ? errData.message : 'Unable to remove document.';
+                    setBannerRowError(key, msg);
+                });
+            }
+            markBannerDocMissing(key);
+            setBannerRowError(key, reqMsg);
+        }).catch(function() {});
+    } else {
+        markBannerDocMissing(key);
+        setBannerRowError(key, reqMsg);
+    }
+}
+
+function onBannerDocSelected(key, inputEl) {
+    if (!inputEl.files || inputEl.files.length === 0) return;
+    var allowedExts = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'jpg', 'jpeg', 'png'];
+    var maxBytes = 5242880; // 5 MB
+
+    var f = inputEl.files[0];
+    var parts = f.name.split('.');
+    var ext = parts.length > 1 ? (parts.pop() || '').toLowerCase() : '';
+
+    if (allowedExts.indexOf(ext) === -1) {
+        setBannerRowError(key, bannerErrMessages.wrongType);
+        inputEl.value = '';
+        return;
+    }
+    if (f.size > maxBytes) {
+        setBannerRowError(key, bannerErrMessages.tooLarge);
+        inputEl.value = '';
+        return;
+    }
+
+    setBannerRowError(key, '');
+
+    if (typeof window.fetch === 'function' && bannerDraftUploadUrl) {
+        var fd = new FormData();
+        fd.append('doc_key', key);
+        fd.append('file', f);
+
+        var actionCell = document.getElementById('banner_doc_action_' + key);
+        var prevHtml = actionCell ? actionCell.innerHTML : '';
+        if (actionCell) {
+            actionCell.innerHTML = '<span class="text-xs font-bold text-[#6B7280]">Uploading…</span>';
+        }
+
+        fetch(bannerDraftUploadUrl, {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': bannerCsrfToken,
+                'Accept': 'application/json'
+            },
+            body: fd
+        }).then(function(res) {
+            return res.json().then(function(payload) {
+                return { ok: res.ok, payload: payload };
+            });
+        }).then(function(result) {
+            if (!result.ok) {
+                if (actionCell) actionCell.innerHTML = prevHtml;
+                inputEl.value = '';
+                var msg = bannerErrMessages.wrongType;
+                if (result.payload && result.payload.errors && result.payload.errors.file && result.payload.errors.file[0]) {
+                    msg = result.payload.errors.file[0];
+                } else if (result.payload && result.payload.message) {
+                    msg = result.payload.message;
+                }
+                setBannerRowError(key, msg);
+                return;
+            }
+            inputEl.value = '';
+            markBannerDocAttached(key, result.payload.doc);
+        }).catch(function() {
+            if (actionCell) actionCell.innerHTML = prevHtml;
+        });
+    } else {
+        markBannerDocAttached(key, {
+            name: f.name,
+            size_kb: formatBannerBytes(f.size),
+            view_url: bannerDraftRowBaseUrl + '/' + encodeURIComponent(key)
+        });
+    }
+}
 
 function onBannerTypeChange(typeVal) {
     var locSelect = document.getElementById('placement_location');
@@ -276,30 +517,6 @@ function onBannerTypeChange(typeVal) {
 
     if (dimInput && dimensionsMap[typeVal]) {
         dimInput.value = dimensionsMap[typeVal];
-    }
-    updateBannerChecklist();
-}
-
-function onBannerFileChange(kind, inputEl) {
-    var hasFile = inputEl.files && inputEl.files.length > 0;
-    var dispId = kind === 'artwork' ? 'artworkFileDisplay' : 'approvalFileDisplay';
-    var dispEl = document.getElementById(dispId);
-
-    if (hasFile) {
-        var f = inputEl.files[0];
-        var sizeStr = f.size >= 1048576
-            ? (f.size / 1048576).toFixed(1) + ' MB'
-            : Math.max(1, Math.round(f.size / 1024)) + ' KB';
-        if (dispEl) {
-            dispEl.classList.remove('hidden');
-            dispEl.textContent = '✓ ' + f.name + ' (' + sizeStr + ')';
-        }
-        if (kind === 'artwork') hasArtworkFile = (f.size <= 5 * 1024 * 1024);
-        if (kind === 'approval') hasApprovalFile = (f.size <= 5 * 1024 * 1024);
-    } else {
-        if (dispEl) dispEl.classList.add('hidden');
-        if (kind === 'artwork') hasArtworkFile = false;
-        if (kind === 'approval') hasApprovalFile = false;
     }
     updateBannerChecklist();
 }
@@ -329,6 +546,14 @@ function updateBannerChecklist() {
         counter.textContent = titleLen > 0 ? (titleLen + '/80 · Max 80 chars') : 'Max 80 chars';
     }
 
+    var hasArtwork = !!uploadedBannerDocs.artwork;
+    var hasApproval = !!uploadedBannerDocs.approval_letter;
+    var attachedCount = (hasArtwork ? 1 : 0) + (hasApproval ? 1 : 0);
+    var docChip = document.getElementById('bannerDocCounterChip');
+    if (docChip) {
+        docChip.textContent = attachedCount + ' of 2 attached.';
+    }
+
     var chk1 = titleLen > 0 && titleLen <= 80;
     var chk2 = locEl && locEl.value.trim().length > 0;
     var chk3 = startEl && endEl && startEl.value && endEl.value && (endEl.value >= startEl.value);
@@ -336,14 +561,46 @@ function updateBannerChecklist() {
     setChecklistState(1, chk1);
     setChecklistState(2, chk2);
     setChecklistState(3, chk3);
-    setChecklistState(4, hasArtworkFile);
-    setChecklistState(5, hasApprovalFile);
+    setChecklistState(4, hasArtwork);
+    setChecklistState(5, hasApproval);
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+    if (initialBannerDraftDocs && typeof initialBannerDraftDocs === 'object') {
+        ['artwork', 'approval_letter'].forEach(function(k) {
+            if (initialBannerDraftDocs[k]) {
+                markBannerDocAttached(k, initialBannerDraftDocs[k]);
+            }
+        });
+    }
+
     var typeSel = document.getElementById('banner_type');
     if (typeSel) {
         onBannerTypeChange(typeSel.value);
+    }
+
+    var formEl = document.getElementById('newBannerForm');
+    if (formEl) {
+        formEl.addEventListener('submit', function(e) {
+            var artInput = document.getElementById('artwork_doc');
+            var appInput = document.getElementById('approval_letter_doc');
+            var hasArt = !!uploadedBannerDocs.artwork || (artInput && artInput.files && artInput.files.length > 0);
+            var hasApp = !!uploadedBannerDocs.approval_letter || (appInput && appInput.files && appInput.files.length > 0);
+
+            if (!hasArt || !hasApp) {
+                e.preventDefault();
+                if (!hasArt) {
+                    setBannerRowError('artwork', bannerErrMessages.artworkRequired);
+                }
+                if (!hasApp) {
+                    setBannerRowError('approval_letter', bannerErrMessages.approvalRequired);
+                }
+                var firstErr = document.getElementById(!hasArt ? 'banner_doc_err_artwork' : 'banner_doc_err_approval_letter');
+                if (firstErr && firstErr.scrollIntoView) {
+                    firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
     }
 });
 </script>

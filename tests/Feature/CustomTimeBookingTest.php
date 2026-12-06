@@ -211,7 +211,7 @@ class CustomTimeBookingTest extends TestCase
 
         $rules = app(BookingTimeRules::class);
         $this->assertSame(
-            'Choose an end time after the start time.',
+            'End time must be after start time.',
             $rules->validate($room, '14:00', '12:00', null, '2026-12-05')
         );
 
@@ -223,7 +223,7 @@ class CustomTimeBookingTest extends TestCase
 
         $response = $this->actingAs($requester)->post(route('bookings.store'), $payload);
         $response->assertSessionHasErrors('end_time');
-        $this->assertSame('Choose an end time after the start time.', session('errors')->first('end_time'));
+        $this->assertSame('End time must be after start time.', session('errors')->first('end_time'));
         $this->assertNull(RoomBooking::where('event_name', 'End Before Start Event')->first());
     }
 
@@ -240,7 +240,7 @@ class CustomTimeBookingTest extends TestCase
 
         $rules = app(BookingTimeRules::class);
         $this->assertSame(
-            'Outside operating hours (07:00–22:00).',
+            'Outside operating hours (07:00 - 22:00).',
             $rules->validate($room, '20:30', '22:30', null, '2026-12-05')
         );
 
@@ -252,7 +252,7 @@ class CustomTimeBookingTest extends TestCase
 
         $response = $this->actingAs($requester)->post(route('bookings.store'), $payload);
         $response->assertSessionHasErrors('start_time');
-        $this->assertSame('Outside operating hours (07:00–22:00).', session('errors')->first('start_time'));
+        $this->assertSame('Outside operating hours (07:00 - 22:00).', session('errors')->first('start_time'));
         $this->assertNull(RoomBooking::where('event_name', 'Past Closing Time Event')->first());
     }
 
@@ -324,7 +324,7 @@ class CustomTimeBookingTest extends TestCase
 
         $rules = app(BookingTimeRules::class);
         $error = $rules->validate($room, '10:00', '12:00', null, '2026-12-05');
-        $this->assertSame('This time overlaps another booking.', $error);
+        $this->assertSame('This time overlaps another booking. Choose another time.', $error);
         $this->assertStringNotContainsString('SecretExistingOwnerName', $error);
 
         // Room detail page for Requester also does not show the other requester's name
@@ -335,7 +335,7 @@ class CustomTimeBookingTest extends TestCase
             'end' => '12:00',
         ]));
         $showRes->assertStatus(200);
-        $showRes->assertSee('This time overlaps another booking.');
+        $showRes->assertSee('This time overlaps another booking. Choose another time.');
         $showRes->assertDontSee('SecretExistingOwnerName');
         $showRes->assertDontSee('SecretPrivateEventTitle');
 
@@ -350,7 +350,7 @@ class CustomTimeBookingTest extends TestCase
         $submitRes = $this->actingAs($requester)->post(route('bookings.store'), $payload);
         $submitRes->assertSessionHasErrors('start_time');
         $msg = session('errors')->first('start_time');
-        $this->assertSame('This time overlaps another booking.', $msg);
+        $this->assertSame('This time overlaps another booking. Choose another time.', $msg);
         $this->assertStringNotContainsString('SecretExistingOwnerName', $msg);
     }
 
@@ -472,7 +472,7 @@ class CustomTimeBookingTest extends TestCase
         $this->assertSame('available', $cellsByStart->get('14:30')['status']);
 
         // BookingTimeRules rejects 10:00–11:00 (overlaps pending) and accepts 13:00–15:00 (overlaps rejected)
-        $this->assertSame('This time overlaps another booking.', $rules->validate($room, '10:00', '11:00', $cells));
+        $this->assertSame('This time overlaps another booking. Choose another time.', $rules->validate($room, '10:00', '11:00', $cells));
         $this->assertNull($rules->validate($room, '13:00', '15:00', $cells));
     }
 

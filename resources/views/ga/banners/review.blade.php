@@ -99,21 +99,24 @@
                     GA Decision & Approval
                 </h3>
 
-                <form autocomplete="off" action="{{ route('ga.banners.status', $banner) }}" method="POST">
+                <form autocomplete="off" action="{{ route('ga.banners.status', $banner) }}" method="POST" novalidate>
                     @csrf
 
                     <div class="form-group">
                         <label for="status">Decision Status <span style="color: #ef4444;">*</span></label>
                         <select autocomplete="off" id="status" name="status" onchange="toggleRejectionReason(this.value)" style="font-weight: 600;" required>
-                            <option value="APPROVED" {{ $banner->status === 'APPROVED' ? 'selected' : '' }}>Approve Banner Request</option>
-                            <option value="REJECTED" {{ $banner->status === 'REJECTED' ? 'selected' : '' }}>Reject Banner Request</option>
-                            <option value="PENDING" {{ $banner->status === 'PENDING' ? 'selected' : '' }}>Keep Pending</option>
+                            <option value="APPROVED" {{ old('status', $banner->status) === 'APPROVED' ? 'selected' : '' }}>Approve Banner Request</option>
+                            <option value="REJECTED" {{ old('status', $banner->status) === 'REJECTED' ? 'selected' : '' }}>Reject Banner Request</option>
+                            <option value="PENDING" {{ old('status', $banner->status) === 'PENDING' ? 'selected' : '' }}>Keep Pending</option>
                         </select>
                     </div>
 
-                    <div class="form-group" id="rejection-reason-group" style="display: none;">
+                    <div class="form-group" id="rejection-reason-group" style="display: {{ $errors->has('rejection_reason') || old('status', $banner->status) === 'REJECTED' ? 'block' : 'none' }};">
                         <label for="rejection_reason">Rejection Reason <span style="color: #ef4444;">*</span></label>
                         <textarea autocomplete="off" id="rejection_reason" name="rejection_reason" rows="3" placeholder="Provide clear explanation for rejection...">{{ old('rejection_reason', $banner->rejection_reason) }}</textarea>
+                        @error('rejection_reason')
+                            <x-inline-error :message="$message" />
+                        @enderror
                     </div>
 
                     <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 15px;">

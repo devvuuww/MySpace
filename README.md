@@ -54,6 +54,15 @@ In order to ensure that the Laravel community is welcoming to all, please review
 
 If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
+## MySpace Penalty & Blacklist Policy
+
+- **Cancel on H-1 or earlier**: No penalty.
+- **Cancel on D-Day**: Violation.
+- **Confirmed no-show**: Violation.
+- **First violation**: Warning only (no blacklist row).
+- **Later violations**: Blacklist for one semester period (`DATEDIFF(end_date, start_date) + 1` days inclusive from the violation date, so `end_date = violation_date + period_length - 1 day`), using the reference semester containing the violation date (or the nearest upcoming semester; if no semester is configured, no penalty is recorded and `"Semester dates are not configured"` is shown). If an active blacklist already exists, keep one row and set `end_date` to the later of the existing `end_date` and the new calculated `end_date`.
+- **Scope**: Blacklist blocks room bookings only; banner requests are not blocked.
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

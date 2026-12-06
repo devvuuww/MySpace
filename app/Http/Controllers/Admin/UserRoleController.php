@@ -51,13 +51,30 @@ class UserRoleController extends Controller
         ));
     }
 
+    private function refuseIfSelf(User $target, string $message): ?RedirectResponse
+    {
+        if (auth()->check() && (int) $target->id === (int) auth()->id()) {
+            return back()->with('error', $message);
+        }
+
+        return null;
+    }
+
     public function assignRole(Request $request, User $user): RedirectResponse
     {
+        if ($refusal = $this->refuseIfSelf($user, 'You cannot change your own role.')) {
+            return $refusal;
+        }
+
         return $this->updateRole($request, $user);
     }
 
     public function updateRole(Request $request, User $user): RedirectResponse
     {
+        if ($refusal = $this->refuseIfSelf($user, 'You cannot change your own role.')) {
+            return $refusal;
+        }
+
         if ($request->has('role') && is_string($request->input('role'))) {
             $request->merge(['role' => strtoupper($request->input('role'))]);
         }
@@ -96,8 +113,8 @@ class UserRoleController extends Controller
 
     public function deactivate(Request $request, User $user): RedirectResponse
     {
-        if ((int) $user->id === (int) auth()->id()) {
-            return back()->with('error', 'You cannot deactivate your own account.');
+        if ($refusal = $this->refuseIfSelf($user, 'You cannot deactivate your own account.')) {
+            return $refusal;
         }
 
         if ($user->role === User::ITD_ADMIN && $user->isActive()) {
@@ -123,6 +140,10 @@ class UserRoleController extends Controller
 
     public function reactivate(Request $request, User $user): RedirectResponse
     {
+        if ($refusal = $this->refuseIfSelf($user, 'You cannot reactivate your own account.')) {
+            return $refusal;
+        }
+
         $user->update([
             'is_active' => true,
         ]);
@@ -139,8 +160,8 @@ class UserRoleController extends Controller
 
     public function destroy(Request $request, User $user): RedirectResponse
     {
-        if ((int) $user->id === (int) auth()->id()) {
-            return back()->with('error', 'You cannot deactivate your own account.');
+        if ($refusal = $this->refuseIfSelf($user, 'You cannot delete your own account.')) {
+            return $refusal;
         }
 
         if ($user->role === User::ITD_ADMIN && $user->isActive()) {
